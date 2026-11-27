@@ -1,0 +1,205 @@
+{
+  "evidence_origin": "existing_artifact_replay",
+  "source_branch": "aperture-coarse/candidate-2",
+  "source_glb_sha256": "ba155cdc20ea10f537f4b5b724e56cecd6a482a73d747e973e5270f737cf1d57",
+  "phase9_source_version": "m_cf93c7c959d14b489728140b",
+  "new_reconstruction_calls": 0,
+  "reopened_slots": 28,
+  "through_at_slot_center_after_smoothing": 24,
+  "wrapping_offset_mm": 1.15,
+  "voxel_pitch_mm": 0.38,
+  "main_structure": {
+    "accepted": true,
+    "method": "continuous_structure_gaps_v1",
+    "sample_pitch_mm": 0.5859375232830644,
+    "tolerance_mm": 2.5,
+    "missing": []
+  },
+  "geometry": {
+    "mesh_version": "m_d12f2621b8bc4e5685d55795",
+    "dimensions_mm": [
+      140.10053128004074,
+      64.21859562397003,
+      150.00000596046448
+    ],
+    "component_count": 1,
+    "boundary_edge_count": 0,
+    "non_manifold_edge_count": 0,
+    "non_manifold_vertex_count": 0,
+    "watertight": true,
+    "checks": [
+      {
+        "name": "finite_coordinates",
+        "status": "pass",
+        "value": true,
+        "threshold": null
+      },
+      {
+        "name": "components",
+        "status": "pass",
+        "value": 1,
+        "threshold": 1
+      },
+      {
+        "name": "boundary_edges",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "name": "non_manifold_edges",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "name": "non_manifold_vertices",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "value": true,
+        "threshold": true
+      },
+      {
+        "name": "normals",
+        "status": "pass",
+        "value": true,
+        "threshold": true
+      },
+      {
+        "name": "self_intersection",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "name": "wall_thickness",
+        "status": "pass",
+        "value": 0.5,
+        "threshold": 0.5
+      },
+      {
+        "name": "overhang",
+        "status": "warn",
+        "value": 10494,
+        "threshold": 45.0
+      },
+      {
+        "name": "dimensions",
+        "status": "pass",
+        "value": 5.9604644775390625e-06,
+        "threshold": 1.5
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "value": true,
+        "threshold": [
+          220.0,
+          220.0,
+          250.0
+        ]
+      },
+      {
+        "name": "bed_contact",
+        "status": "pass",
+        "value": true,
+        "threshold": 0.01
+      }
+    ]
+  },
+  "export": {
+    "artifact_id": "t_7e8763284a574b7a_glb",
+    "stl_artifact_id": "t_7e8763284a574b7a_stl",
+    "mesh_version": "m_d12f2621b8bc4e5685d55795",
+    "dimensions_mm": [
+      140.10053128004074,
+      64.21859562397003,
+      150.00000596046448
+    ],
+    "face_count": 129786,
+    "independent_readback": true,
+    "artifact_frames": {
+      "t_7e8763284a574b7a_glb": "y_up",
+      "t_7e8763284a574b7a_stl": "z_up"
+    },
+    "appearance": {
+      "status": "print_geometry",
+      "pbr_available": false,
+      "rebaked": false,
+      "warning": "打印副本允许必要重网格、填实内腔、有限厚度补偿/底部切平，不含原UV/PBR；原始彩色GLB后台保留，未经重烘焙。"
+    },
+    "print_certified": false,
+    "seconds": 1.3018095344305038
+  },
+  "supports": {
+    "status": "generated",
+    "artifact_id": "t_9071b48a2af340ae_supported_stl",
+    "pillar_count": 1,
+    "blocked_samples": 52,
+    "top_gap_mm": 0.2,
+    "artifact_frames": {
+      "t_9071b48a2af340ae_supported_stl": "z_up"
+    },
+    "seconds": 0.6122614741325378
+  },
+  "files": {
+    "rack.glb": {
+      "sha256": "d930a326c575cc9e7d2cd45f4fc4635b797feb509498483c04fcfb8c4c24fcf4",
+      "bytes": 4152600,
+      "mesh_version": "m_d12f2621b8bc4e5685d55795"
+    },
+    "rack-body.stl": {
+      "sha256": "6f47669230513c3bb77bebdcc9323b7ce1a5eb145317e2ddc8775e02aa554b02",
+      "bytes": 6489384,
+      "mesh_version": "m_d12f2621b8bc4e5685d55795"
+    },
+    "rack-supported.stl": {
+      "sha256": "5478501f5933f500c281a0c3e3f38c0074945fc045629bd12323356f319448d3",
+      "bytes": 6489984,
+      "mesh_version": "m_d12f2621b8bc4e5685d55795"
+    }
+  },
+  "slicer": "PrusaSlicer 2.9.6",
+  "slices": {
+    "body": {
+      "passed": true,
+      "layers": 781,
+      "first_z_mm": 0.2,
+      "last_z_mm": 150.0,
+      "has_extrusion_moves": true,
+      "physical_print": false,
+      "slicer_auto_support": true,
+      "brim_mm": 0,
+      "warning": null
+    },
+    "supported": {
+      "passed": true,
+      "layers": 781,
+      "first_z_mm": 0.2,
+      "last_z_mm": 150.0,
+      "has_extrusion_moves": true,
+      "physical_print": false,
+      "slicer_auto_support": true,
+      "brim_mm": 4,
+      "warning": null
+    },
+    "prebuilt-only": {
+      "passed": true,
+      "layers": 750,
+      "first_z_mm": 0.2,
+      "last_z_mm": 150.0,
+      "has_extrusion_moves": true,
+      "physical_print": false,
+      "slicer_auto_support": false,
+      "brim_mm": 0,
+      "warning": "Collapsing overhang, Long bridging extrusions"
+    }
+  },
+  "physical_print": "not_run",
+  "deployed_aperture_restoration": false
+}
