@@ -291,7 +291,7 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                 if name=='print_repair' and code not in {'STATE_CONFLICT','BUDGET_NOT_CONFIGURED'}:
                     attempted=ctx['operations'][-1] if ctx['operations'] else {}
                     details=attempted.get('result',{}).get('data',{}).get('print_copy') if attempted.get('operation')=='repair_print_copy' else None
-                    rejected=details and details.get('main_structure',{}).get('accepted') is False
+                    rejected=details and details.get('candidate_applied') is False
                     ctx['repair_attempt_log'][-1].update(status='rejected' if rejected else 'failed',
                         error={'code':code,'message':str(exc)[:300]})
                     if rejected:ctx['repair_attempt_log'][-1]['details']=details

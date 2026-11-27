@@ -37,3 +37,39 @@ def test_structure_accepts_thickening_and_removal_of_a_tiny_fragment():
     after = trimesh.util.concatenate(parts[:-1])
     after.apply_scale([1.04,1.08,1.])
     assert check_main_structure(before,after)['accepted']
+
+
+def test_thickening_accepts_submillimeter_growth():
+    from image_to_3d_print.geometry.print_structure import check_thickening_shape
+
+    reference = trimesh.util.concatenate(frame_parts()[:-1])
+    candidate = reference.copy()
+    candidate.apply_scale([1.01, 1.02, 1.])
+    assert check_thickening_shape(reference, candidate)['accepted']
+
+
+def test_thickening_rejects_filling_one_opening_even_with_high_iou():
+    from image_to_3d_print.geometry.print_structure import check_thickening_shape
+
+    parts = frame_parts()[:-1]
+    panel = trimesh.creation.box(extents=[40, 4, 100])
+    panel.apply_translation([53, 0, 50])
+    reference = trimesh.util.concatenate([*parts, panel])
+    filler = trimesh.creation.box(extents=[45, 4, 8])
+    filler.apply_translation([0, 0, 49])
+    candidate = trimesh.util.concatenate([reference, filler])
+    result = check_thickening_shape(reference, candidate)
+    front = result['views']['xz']
+    assert front['iou'] > .93
+    assert front['damaged_openings']
+    assert not result['accepted']
+
+
+def test_thickening_rejects_widespread_added_material():
+    from image_to_3d_print.geometry.print_structure import check_thickening_shape
+
+    reference = trimesh.creation.box(extents=[30, 10, 30])
+    candidate = trimesh.creation.box(extents=[34, 14, 30])
+    result = check_thickening_shape(reference, candidate)
+    assert not result['accepted']
+    assert result['views']['yz']['far_added_fraction'] > .03

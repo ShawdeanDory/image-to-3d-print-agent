@@ -1,0 +1,77 @@
+{
+  "reference_source": "scaled_mesh_of_b378eb8b-91ce-4d81-b02f-7466c68b638a",
+  "original_mm": [
+    136.01639866828918,
+    54.91393990814686,
+    150.00000596046448
+  ],
+  "candidates": {
+    "flower-rack-structure": {
+      "stl_sha256": "8219b9053bdaac8b1150211d57bcc4f1366a296d6b33d820f132507e5a1f6a46",
+      "size_mm": [
+        139.52898406982422,
+        62.73580360412598,
+        150.0
+      ],
+      "old_structure_check": true,
+      "new_thickening_acceptance": false,
+      "outward_growth_by_side_xyz_mm": [
+        1.7632927298545837,
+        3.954426631331444,
+        1.7288668157548773e-22
+      ],
+      "views": {
+        "xz": {
+          "iou": 0.7158699936533387,
+          "far_added_fraction": 0.24993171264681782,
+          "checked_opening_count": 32,
+          "damaged_opening_count": 32
+        },
+        "yz": {
+          "iou": 0.709419763680771,
+          "far_added_fraction": 0.2984741347227391,
+          "checked_opening_count": 0,
+          "damaged_opening_count": 0
+        }
+      }
+    },
+    "flower-rack-openings": {
+      "stl_sha256": "6f47669230513c3bb77bebdcc9323b7ce1a5eb145317e2ddc8775e02aa554b02",
+      "size_mm": [
+        140.10053253173828,
+        64.21859550476074,
+        150.0
+      ],
+      "old_structure_check": true,
+      "new_thickening_acceptance": false,
+      "outward_growth_by_side_xyz_mm": [
+        2.055292546749115,
+        4.711216792464256,
+        0.0
+      ],
+      "views": {
+        "xz": {
+          "iou": 0.7284392530173146,
+          "far_added_fraction": 0.22536825204362396,
+          "checked_opening_count": 32,
+          "damaged_opening_count": 32
+        },
+        "yz": {
+          "iou": 0.683742413253426,
+          "far_added_fraction": 0.3514328247115742,
+          "checked_opening_count": 0,
+          "damaged_opening_count": 0
+        }
+      }
+    }
+  },
+  "new_repair_executed": false,
+  "guard_parameters": {
+    "method": "bounded_thickening_v1",
+    "sample_pitch_mm": 0.2929687616415322,
+    "edge_allowance_mm": 0.9,
+    "max_extent_growth_mm": 2.5,
+    "max_far_added_fraction": 0.03,
+    "min_opening_core_retention": 0.65
+  }
+}

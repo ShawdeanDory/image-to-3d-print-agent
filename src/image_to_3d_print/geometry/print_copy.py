@@ -62,13 +62,15 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         if path.is_file():session.add(label,path,'log')
     record={'phase':phase,'method':facts,'shape':shape,'source_mesh_version':version,'reference_version':reference_version}
     if print_first:
-        from .print_structure import check_main_structure
+        from .print_structure import check_main_structure, check_thickening_shape
         baseline=mesh if version==reference_version else load_mesh(Path(root)/reference.relative_path)
         structure=check_main_structure(baseline,candidate)
         previous_structure=structure if version==reference_version else check_main_structure(mesh,candidate)
         record.update(acceptance_basis='main_structure_and_print_inspection',
             main_structure={'original':structure,'previous':previous_structure,
                             'accepted':structure['accepted'] and previous_structure['accepted']})
+        if facts.get('offset_mm', 0) > 0:
+            record['thickening_shape'] = check_thickening_shape(baseline, candidate)
     details=session.directory/'acceptance.json';details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     # 保存拒绝候选供诊断，禁止覆盖有效版本。
     file=session.directory/'candidate.glb';write_plain_glb(candidate,file,'mm')
@@ -76,12 +78,16 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
     if len(reread.faces)!=len(candidate.faces) or not np.allclose(reread.extents,candidate.extents,atol=.01):
         return session.fail('INVALID_ARGUMENT','打印候选独立读回不一致')
     session.add('candidate',file,'repaired_mesh','mm')
+    rejection = None
     if print_first and not record['main_structure']['accepted']:
+        rejection = '候选缺失连续主结构，保留上一有效版本'
+    elif 'thickening_shape' in record and not record['thickening_shape']['accepted']:
+        rejection = '加厚候选改变外形或封闭原有开口，保留上一有效版本'
+    if rejection:
         record['candidate_applied']=False
         details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
         session.add('acceptance',details,'inspection_report')
-        return session.fail('INVALID_ARGUMENT','候选缺失连续主结构，保留上一有效版本',
-                            {'print_copy':record})
+        return session.fail('INVALID_ARGUMENT',rejection,{'print_copy':record})
     retained=False
     if shape is not None and not shape['accepted']:
         if config.policy!='wall05-components-v2' or phase!=1:

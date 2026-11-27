@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import binary_opening, distance_transform_edt, find_objects, label
+from scipy.ndimage import binary_fill_holes, binary_opening, distance_transform_edt, find_objects, label
 
 
 def _project(mesh, horizontal, corner, pitch, size):
@@ -71,3 +71,55 @@ def check_main_structure(reference, candidate):
     return {'accepted': not missing, 'method': 'continuous_structure_gaps_v1',
             'sample_pitch_mm': pitch, 'tolerance_mm': tolerance,
             'missing': sorted(missing, key=lambda part: -part['area_mm2'])[:24]}
+
+
+def check_thickening_shape(reference, candidate):
+    """从同一原件限制累积外扩，并逐个检查贯穿开口的核心区域。"""
+    pitch = max(.12, float(max(reference.extents)) / 512)
+    allowance_mm = .9
+    max_extent_growth_mm = 2.5
+    max_far_added_fraction = .03
+    min_opening_retention = .65
+    outward_growth = np.maximum(reference.bounds[0] - candidate.bounds[0],
+                                candidate.bounds[1] - reference.bounds[1])
+    views = {}
+    for horizontal, plane in ((0, 'xz'), (1, 'yz')):
+        low, high = reference.bounds[:, [horizontal, 2]]
+        padding = max_extent_growth_mm + pitch
+        corner = low - padding
+        size = tuple(np.ceil((high - low + 2 * padding) / pitch).astype(int) + 1)
+        original = _project(reference, horizontal, corner, pitch, size)
+        proposed = _project(candidate, horizontal, corner, pitch, size)
+        distance = distance_transform_edt(~original) * pitch
+        far_added_fraction = np.count_nonzero(proposed & (distance > allowance_mm)) / np.count_nonzero(original)
+        openings, count = label(binary_fill_holes(original) & ~original)
+        core = (openings > 0) & (distance > allowance_mm)
+        area = np.bincount(openings.ravel(), minlength=count + 1)
+        core_area = np.bincount(openings[core], minlength=count + 1)
+        remaining = np.bincount(openings[core & ~proposed], minlength=count + 1)
+        significant = np.flatnonzero((area[1:] * pitch**2 >= 12) & (core_area[1:] * pitch**2 >= 3)) + 1
+        damaged = []
+        for index in significant:
+            retention = float(remaining[index] / core_area[index])
+            if retention < min_opening_retention:
+                damaged.append({'opening': int(index), 'area_mm2': float(area[index] * pitch**2),
+                                'retained_core_fraction': retention})
+        views[plane] = {
+            'iou': np.count_nonzero(original & proposed) / np.count_nonzero(original | proposed),
+            'far_added_fraction': far_added_fraction,
+            'checked_opening_count': len(significant),
+            'damaged_openings': damaged,
+        }
+    return {
+        'method': 'bounded_thickening_v1',
+        'accepted': bool(np.max(outward_growth) <= max_extent_growth_mm and all(
+            view['far_added_fraction'] <= max_far_added_fraction and not view['damaged_openings']
+            for view in views.values())),
+        'sample_pitch_mm': pitch,
+        'edge_allowance_mm': allowance_mm,
+        'max_extent_growth_mm': max_extent_growth_mm,
+        'outward_growth_xyz_mm': np.maximum(0, outward_growth).tolist(),
+        'max_far_added_fraction': max_far_added_fraction,
+        'min_opening_core_retention': min_opening_retention,
+        'views': views,
+    }

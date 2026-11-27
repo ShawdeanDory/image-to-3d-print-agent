@@ -177,16 +177,17 @@ def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch
         calls.append(phase)
         candidate=mesh.copy()
         if phase==1:candidate.apply_scale([1.,1.,.75])
+        if phase==2:candidate.apply_scale([1.10,1.,1.])
         if phase==3:
-            candidate.apply_scale([1.10,1.,1.])
+            candidate.apply_scale([1.005,1.,1.])
             backup=directory/'post-local-repair'/'before-component-removal.stl'
             backup.parent.mkdir()
             mesh.export(backup)
             tools.thin=False
-        return candidate,{'evidence_origin':'test_fixture','phase':phase}
+        return candidate,{'evidence_origin':'test_fixture','phase':phase,'offset_mm':0 if phase==1 else .35}
 
     def reject_iou(*args):
-        pytest.fail('打印优先策略不计算或使用IoU')
+        pytest.fail('打印优先策略不调用旧的全局保形门槛')
 
     monkeypatch.setattr('image_to_3d_print.print_demo.native_call',native)
     monkeypatch.setattr('image_to_3d_print.print_demo.shape_gate',reject_iou)
@@ -196,11 +197,14 @@ def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch
     delivery=row['response']['delivery']
     assert calls==[1,2,3] and delivery['repair_attempts']==3
     attempts=row['context']['repair_attempt_log']
-    assert attempts[0]['status']=='rejected'
-    assert attempts[0]['mesh_version']==attempts[1]['mesh_version']
+    assert [a['status'] for a in attempts] == ['rejected','rejected','applied']
+    assert len({a['mesh_version'] for a in attempts}) == 1
     assert attempts[0]['details']['main_structure']['accepted'] is False
+    assert 'thickening_shape' not in attempts[0]['details']
+    assert attempts[1]['details']['thickening_shape']['accepted'] is False
+    assert attempts[2]['details']['thickening_shape']['accepted'] is True
     assert row['response']['data']['state']['repair_round']==3
-    assert delivery['print_check']=='passed' and delivery['dimensions_mm'][0]==pytest.approx(132)
+    assert delivery['print_check']=='passed' and delivery['dimensions_mm'][0]==pytest.approx(120.6)
     assert delivery['stl_support']['status']=='not_required'
     assert delivery['stl_support']['artifact_id']==delivery['stl_artifact_id']
     assert any(a['artifact_id'].endswith('_pre_local_removal') for a in row['response']['artifacts'])
