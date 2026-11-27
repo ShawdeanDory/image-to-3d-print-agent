@@ -175,10 +175,10 @@ def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch
 
     def native(mesh,directory,phase,*args):
         calls.append(phase)
-        if phase==1:raise ToolFailure('TOOL_UNAVAILABLE','test_fixture闭合失败')
         candidate=mesh.copy()
+        if phase==1:candidate.apply_scale([1.,1.,.75])
         if phase==3:
-            candidate.apply_scale([.8,1.,1.])
+            candidate.apply_scale([1.10,1.,1.])
             backup=directory/'post-local-repair'/'before-component-removal.stl'
             backup.parent.mkdir()
             mesh.export(backup)
@@ -195,8 +195,12 @@ def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch
     assert row['status']=='succeeded',row['context'].get('error')
     delivery=row['response']['delivery']
     assert calls==[1,2,3] and delivery['repair_attempts']==3
+    attempts=row['context']['repair_attempt_log']
+    assert attempts[0]['status']=='rejected'
+    assert attempts[0]['mesh_version']==attempts[1]['mesh_version']
+    assert attempts[0]['details']['main_structure']['accepted'] is False
     assert row['response']['data']['state']['repair_round']==3
-    assert delivery['print_check']=='passed' and delivery['dimensions_mm'][0]==pytest.approx(96)
+    assert delivery['print_check']=='passed' and delivery['dimensions_mm'][0]==pytest.approx(132)
     assert delivery['stl_support']['status']=='not_required'
     assert delivery['stl_support']['artifact_id']==delivery['stl_artifact_id']
     assert any(a['artifact_id'].endswith('_pre_local_removal') for a in row['response']['artifacts'])
@@ -204,13 +208,16 @@ def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch
     assert digest(tools.original)==tools.original_sha
 
 
-def test_print_first_reports_exhaustion_and_blocks_support(setup_service,monkeypatch):
+@pytest.mark.parametrize('last_round_passes', [False, True])
+def test_print_first_runs_ninth_candidate_and_checks_support(setup_service,monkeypatch,last_round_passes):
     service,settings,request=print_first_service(setup_service)
     tools=TexturedFixture(monkeypatch,thin=True)
     calls=[]
 
     def native(mesh,directory,phase,*args):
         calls.append(phase)
+        if phase==9 and last_round_passes:
+            tools.thin=False
         return mesh.copy(),{'evidence_origin':'test_fixture','phase':phase}
 
     monkeypatch.setattr('image_to_3d_print.print_demo.native_call',native)
@@ -218,8 +225,13 @@ def test_print_first_reports_exhaustion_and_blocks_support(setup_service,monkeyp
     row=pump(service,settings,run,tools)
     assert row['status']=='succeeded',row['context'].get('error')
     delivery=row['response']['delivery']
-    assert calls==list(range(1,9)) and delivery['repair_attempts']==8
-    assert delivery['print_check']=='failed' and delivery['stl_support']['status']=='blocked'
-    assert delivery['stl_support']['artifact_id'] is None
-    assert 'add_print_supports' not in tools.calls
-    assert any('方案均已尝试' in warning for warning in delivery['warnings'])
+    assert calls==list(range(1,10)) and delivery['repair_attempts']==9
+    if last_round_passes:
+        assert delivery['print_check']=='passed'
+        assert delivery['stl_support']['artifact_id']==delivery['stl_artifact_id']
+        assert tools.calls.count('add_print_supports')==1
+    else:
+        assert delivery['print_check']=='failed' and delivery['stl_support']['status']=='blocked'
+        assert delivery['stl_support']['artifact_id'] is None
+        assert 'add_print_supports' not in tools.calls
+        assert any('方案均已尝试' in warning for warning in delivery['warnings'])

@@ -5,7 +5,7 @@ from pydantic import Field
 from .schemas.common import ContractModel
 
 PRINT_FIRST_POLICY = 'print-first-v3'
-PRINT_FIRST_ATTEMPTS = 8
+PRINT_FIRST_ATTEMPTS = 9
 PrintRepairPolicy = Literal['legacy','wall05-components-v2','print-first-v3']
 
 class PrintRepairConfig(ContractModel):

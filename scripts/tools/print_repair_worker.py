@@ -14,7 +14,7 @@ from image_to_3d_print.print_config import PRINT_FIRST_ATTEMPTS,PRINT_FIRST_POLI
 # 包裹依次扩大半径并测试不同体素分辨率，较细体素用于顽固薄壁。
 PRINT_FIRST_OFFSETS = {
     2: (.35,.2), 3: (.50,.2), 4: (.65,.2), 5: (.80,.2),
-    6: (.90,.15), 7: (1.0,.15), 8: (1.15,.2),
+    6: (.90,.15), 7: (1.0,.15), 8: (1.15,.2), 9: (2.10,.28),
 }
 
 
@@ -107,7 +107,7 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
         selected=folder/'retained-body.stl';retained.export(selected);native=mm.loadMesh(str(selected))
     if print_first and phase>=5 and offset:
         relaxation=mm.MeshRelaxParams()
-        relaxation.iterations=4*(phase-4)
+        relaxation.iterations=4*(min(phase,8)-4)
         relaxation.limitNearInitial=True
         relaxation.maxInitialDist=min(.5,.15*(phase-4))
         if not mm.relaxKeepVolume(native,relaxation):raise ValueError('打印副本平滑未完成')

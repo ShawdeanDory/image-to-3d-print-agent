@@ -289,7 +289,12 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
             except (ToolFailure,ValueError,OSError,KeyError,StopIteration) as exc:
                 code=exc.code if isinstance(exc,ToolFailure) else 'TOOL_UNAVAILABLE'
                 if name=='print_repair' and code not in {'STATE_CONFLICT','BUDGET_NOT_CONFIGURED'}:
-                    ctx['repair_attempt_log'][-1].update(status='failed',error={'code':code,'message':str(exc)[:300]})
+                    attempted=ctx['operations'][-1] if ctx['operations'] else {}
+                    details=attempted.get('result',{}).get('data',{}).get('print_copy') if attempted.get('operation')=='repair_print_copy' else None
+                    rejected=details and details.get('main_structure',{}).get('accepted') is False
+                    ctx['repair_attempt_log'][-1].update(status='rejected' if rejected else 'failed',
+                        error={'code':code,'message':str(exc)[:300]})
+                    if rejected:ctx['repair_attempt_log'][-1]['details']=details
                     ctx['warnings'].append('打印副本修复失败，保留最佳有效版本：'+str(exc)[:200])
                     if print_first:
                         ctx['next']='plan'

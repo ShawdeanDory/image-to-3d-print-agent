@@ -62,6 +62,8 @@ def native_call(mesh,directory,phase,config,inspection,height,min_wall):
         except BaseException:stop_process_group(process);raise
     if code:raise ToolFailure('TOOL_UNAVAILABLE','原生打印修复失败，保留本轮日志和之前版本')
     facts=json.loads((directory/'native-result.json').read_text(encoding='utf-8'))
+    if config.policy!='legacy' and facts.get('policy')!=config.policy:
+        raise ToolFailure('STATE_CONFLICT','原生修复回报的策略与本轮请求不一致')
     if facts['input_sha256']!=digest(input) or facts['output_sha256']!=digest(output):raise ToolFailure('STATE_CONFLICT','原生修复输入输出摘要不符')
     data=np.load(output,allow_pickle=False);candidate=trimesh.Trimesh(data['vertices'],data['faces'],process=False)
     if not len(candidate.faces) or not np.isfinite(candidate.vertices).all():raise ToolFailure('INVALID_ARGUMENT','修复网格为空或坐标无效')

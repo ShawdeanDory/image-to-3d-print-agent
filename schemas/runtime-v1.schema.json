@@ -605,7 +605,7 @@
         },
         "repair_attempts": {
           "default": 0,
-          "maximum": 8,
+          "maximum": 9,
           "minimum": 0,
           "title": "Repair Attempts",
           "type": "integer"
@@ -907,7 +907,7 @@
         },
         "repair_round": {
           "default": 0,
-          "maximum": 8,
+          "maximum": 9,
           "minimum": 0,
           "title": "Repair Round",
           "type": "integer"
