@@ -157,3 +157,69 @@ def test_v2_rejected_first_candidate_retains_mesh_and_still_tries_second_round(s
             import json
             record=json.loads((settings.root/artifact['relative_path']).read_text(encoding='utf-8'))
             assert record['candidate_applied']==(record['phase']==2)
+
+
+def print_first_service(setup_service):
+    _,settings,request=configured(setup_service)
+    native=settings.tools.print_repair.model_copy(update={'policy':'print-first-v3'})
+    settings=settings.model_copy(update={
+        'profile_files':[Path('config/printer-profile-wall05.json')],
+        'tools':settings.tools.model_copy(update={'print_repair':native})})
+    return TaskService(settings),settings,{**request,'printer_profile_id':'demo_wall05_v2'}
+
+
+def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch):
+    service,settings,request=print_first_service(setup_service)
+    tools=TexturedFixture(monkeypatch,thin=True)
+    calls=[]
+
+    def native(mesh,directory,phase,*args):
+        calls.append(phase)
+        if phase==1:raise ToolFailure('TOOL_UNAVAILABLE','test_fixture闭合失败')
+        candidate=mesh.copy()
+        if phase==3:
+            candidate.apply_scale([.8,1.,1.])
+            backup=directory/'post-local-repair'/'before-component-removal.stl'
+            backup.parent.mkdir()
+            mesh.export(backup)
+            tools.thin=False
+        return candidate,{'evidence_origin':'test_fixture','phase':phase}
+
+    def reject_iou(*args):
+        pytest.fail('打印优先策略不计算或使用IoU')
+
+    monkeypatch.setattr('image_to_3d_print.print_demo.native_call',native)
+    monkeypatch.setattr('image_to_3d_print.print_demo.shape_gate',reject_iou)
+    run=service.create(CreateTask(request=request))['run_id']
+    row=pump(service,settings,run,tools)
+    assert row['status']=='succeeded',row['context'].get('error')
+    delivery=row['response']['delivery']
+    assert calls==[1,2,3] and delivery['repair_attempts']==3
+    assert row['response']['data']['state']['repair_round']==3
+    assert delivery['print_check']=='passed' and delivery['dimensions_mm'][0]==pytest.approx(96)
+    assert delivery['stl_support']['status']=='not_required'
+    assert delivery['stl_support']['artifact_id']==delivery['stl_artifact_id']
+    assert any(a['artifact_id'].endswith('_pre_local_removal') for a in row['response']['artifacts'])
+    assert tools.calls.count('add_print_supports')==1
+    assert digest(tools.original)==tools.original_sha
+
+
+def test_print_first_reports_exhaustion_and_blocks_support(setup_service,monkeypatch):
+    service,settings,request=print_first_service(setup_service)
+    tools=TexturedFixture(monkeypatch,thin=True)
+    calls=[]
+
+    def native(mesh,directory,phase,*args):
+        calls.append(phase)
+        return mesh.copy(),{'evidence_origin':'test_fixture','phase':phase}
+
+    monkeypatch.setattr('image_to_3d_print.print_demo.native_call',native)
+    run=service.create(CreateTask(request=request))['run_id']
+    row=pump(service,settings,run,tools)
+    assert row['status']=='succeeded',row['context'].get('error')
+    delivery=row['response']['delivery']
+    assert calls==list(range(1,9)) and delivery['repair_attempts']==8
+    assert delivery['print_check']=='failed' and delivery['stl_support']['status']=='blocked'
+    assert delivery['stl_support']['artifact_id'] is None
+    assert 'add_print_supports' not in tools.calls
+    assert any('方案均已尝试' in warning for warning in delivery['warnings'])

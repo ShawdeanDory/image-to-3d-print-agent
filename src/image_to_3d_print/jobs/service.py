@@ -8,6 +8,7 @@ from ..schemas.task import ModelTaskRequest
 from ..schemas.validation import validate_request_references, resolve_artifact_path
 from ..image.assets import AssetStore
 from ..tools import ToolFailure, ToolSession
+from ..print_config import PRINT_FIRST_POLICY
 from ..workflow.state import initial_context, response_for, save_context
 from .store import Store, dumps
 
@@ -73,7 +74,7 @@ class TaskService:
         except ValueError as exc: raise ToolFailure('REFERENCE_NOT_FOUND', '图片、打印配置或测量依据未注册') from exc
         profile = self.profiles[req.printer_profile_id]
         if (automatic and self.settings.tools.print_repair is not None
-                and self.settings.tools.print_repair.policy=='wall05-components-v2'
+                and self.settings.tools.print_repair.policy in {'wall05-components-v2',PRINT_FIRST_POLICY}
                 and (profile.profile_id!='demo_wall05_v2' or profile.version!='2.0.0' or profile.min_wall_mm!=.5)):
             raise ToolFailure('STATE_CONFLICT','新打印修复政策需要选择0.5mm的v2打印配置')
         ctx = initial_context(uuid4(), req.model_dump(mode='json'), profile.model_dump(mode='json'),
@@ -85,6 +86,8 @@ class TaskService:
             ctx['gpu_hole_policy']=None if self.settings.tools.print_repair is not None else 'gpu-boundary-fill-v1'
             if self.settings.tools.print_repair is not None:
                 ctx['print_repair_policy']=self.settings.tools.print_repair.policy
+                if ctx['print_repair_policy']==PRINT_FIRST_POLICY:
+                    ctx['auto_stl_supports']=True
         ctx['workflow_policy']=self.settings.workflow_policy
         if automatic:ctx['face_budget_policy']='image-complexity-v1'
         ctx['orientation_source']=orientation_source

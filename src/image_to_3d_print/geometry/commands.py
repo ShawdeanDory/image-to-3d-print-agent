@@ -18,7 +18,7 @@ from .core import MeshStore
 from .structure import StructureRequest,propose,confirm,apply_proposal
 from .view import measure_view
 from ..export_options import ExportTargetFaces,TextureSize
-from ..print_config import PrintRepairConfig
+from ..print_config import PRINT_FIRST_ATTEMPTS, PrintRepairConfig, PrintRepairPolicy
 
 class Call(ContractModel):run_id:UUID
 class ImportCall(Call):
@@ -65,11 +65,11 @@ class PrintRepairCall(Call):
     operation:Literal['repair_print_copy']
     mesh_version:Id
     reference_version:Id
-    phase:Annotated[int,Field(strict=True,ge=1,le=2)]
+    phase:Annotated[int,Field(strict=True,ge=1,le=PRINT_FIRST_ATTEMPTS)]
     inspection:MeshInspection
-    height_mm:float=Field(ge=100,le=150)
+    height_mm:float=Field(gt=0,le=1000)
     min_wall_mm:float=Field(gt=0,le=1.4)
-    policy:Literal['legacy','wall05-components-v2']='legacy'
+    policy:PrintRepairPolicy='legacy'
 class PrintSupportCall(Call):
     operation:Literal['add_print_supports']
     mesh_version:Id

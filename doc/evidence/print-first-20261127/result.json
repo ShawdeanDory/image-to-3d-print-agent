@@ -1,0 +1,796 @@
+{
+  "generation_run_id": "7ecd7f14-5855-41cc-b64e-a747a5b34db4",
+  "generation_model": {
+    "seed": 89644015,
+    "face_count": 99604,
+    "parameters": {
+      "decimation_target": 100000,
+      "export_target_source": "task_budget",
+      "official_pbr_video": false,
+      "pipeline_type": "1024_cascade",
+      "remesh": true,
+      "remesh_band": 1,
+      "remesh_project": 0,
+      "seed": 89644015,
+      "texture_size": 2048,
+      "texture_size_source": "default"
+    },
+    "seconds": {
+      "geometry_uv_texture_export": 39.44664469361305,
+      "independent_readback": 0.022629182785749435,
+      "inference": 56.25100812315941,
+      "load_and_prepare": 142.1178482696414,
+      "native_export": 1.769526220858097,
+      "preprocess": 0.20618172362446785,
+      "total": 239.81383821368217
+    }
+  },
+  "replay_run_id": "6a605aa3-4fb9-4a92-b485-514286609bfc",
+  "source_sha256": "e032f547f9c034fe9fe6dad2fd3393e284c2d4e2770a5d1fd1f95642300d9c57",
+  "source_unchanged": true,
+  "profile": {
+    "build_volume_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "layer_height_mm": 0.2,
+    "material": "PLA",
+    "min_wall_mm": 0.5,
+    "nozzle_mm": 0.4,
+    "process": "FDM",
+    "profile_id": "demo_wall05_v2",
+    "profile_kind": "demo",
+    "slicer_version": "2.9.6",
+    "supports_policy": "human_review",
+    "version": "2.0.0"
+  },
+  "inspections": [
+    {
+      "mesh_version": "m_d5398408f57344b3842266c1",
+      "dimensions_mm": [
+        51.276976242661476,
+        104.78811338543892,
+        119.99999731779099
+      ],
+      "component_count": 314,
+      "watertight": false,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "warn",
+          "value": 314
+        },
+        "boundary_edges": {
+          "status": "fail",
+          "value": 958
+        },
+        "non_manifold_edges": {
+          "status": "fail",
+          "value": 1841
+        },
+        "non_manifold_vertices": {
+          "status": "fail",
+          "value": 2800
+        },
+        "watertight": {
+          "status": "fail",
+          "value": false
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "fail",
+          "value": 143
+        },
+        "wall_thickness": {
+          "status": "not_run",
+          "value": null
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 20181
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "fail",
+          "value": false
+        }
+      }
+    },
+    {
+      "mesh_version": "m_36b8a19d17bc40fd8b87f911",
+      "dimensions_mm": [
+        51.24134384095669,
+        104.78811338543892,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 12865
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 5173
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "fail",
+          "value": false
+        }
+      }
+    },
+    {
+      "mesh_version": "m_df36ca730e424e75ba032a5d",
+      "dimensions_mm": [
+        51.825959235429764,
+        105.3004190325737,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 597
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 66343
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    },
+    {
+      "mesh_version": "m_2abafd05ee68486fad85d881",
+      "dimensions_mm": [
+        52.60586179792881,
+        105.85799440741539,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "fail",
+          "value": 16
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 603
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 50315
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    },
+    {
+      "mesh_version": "m_9532ea68525e44009c8e02e9",
+      "dimensions_mm": [
+        52.76854149997234,
+        105.89421540498734,
+        119.99999730298865
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 638
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 48915
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.6970113538027363e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    },
+    {
+      "mesh_version": "m_6816bc52e2084dd8b7ccaf44",
+      "dimensions_mm": [
+        52.916793152689934,
+        105.87794706225395,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 218
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 51732
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    },
+    {
+      "mesh_version": "m_0bb1839cf6624bf0a6926896",
+      "dimensions_mm": [
+        54.08757925033569,
+        106.5065860748291,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 64
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 44819
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    },
+    {
+      "mesh_version": "m_a2829cc3f4514ee1bbf0ab30",
+      "dimensions_mm": [
+        55.32936938107014,
+        107.135821133852,
+        119.99999731779099
+      ],
+      "component_count": 1,
+      "watertight": true,
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "pass",
+          "value": 0.5
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 13652
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 2.682209014892578e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      }
+    }
+  ],
+  "repair_rounds": [
+    {
+      "attempt": 1,
+      "status": "applied",
+      "source_mesh_version": "m_d5398408f57344b3842266c1",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": null,
+      "voxel_mm": null,
+      "offset_mode": null,
+      "relax_iterations": null,
+      "remesh_target_edge_mm": null,
+      "removed": 0
+    },
+    {
+      "attempt": 2,
+      "status": "applied",
+      "source_mesh_version": "m_36b8a19d17bc40fd8b87f911",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 0.35,
+      "voxel_mm": 0.2,
+      "offset_mode": null,
+      "relax_iterations": null,
+      "remesh_target_edge_mm": null,
+      "removed": 23
+    },
+    {
+      "attempt": 3,
+      "status": "applied",
+      "source_mesh_version": "m_df36ca730e424e75ba032a5d",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 0.5,
+      "voxel_mm": 0.2,
+      "offset_mode": null,
+      "relax_iterations": null,
+      "remesh_target_edge_mm": null,
+      "removed": 8
+    },
+    {
+      "attempt": 4,
+      "status": "applied",
+      "source_mesh_version": "m_df36ca730e424e75ba032a5d",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 0.65,
+      "voxel_mm": 0.2,
+      "offset_mode": "Standard",
+      "relax_iterations": null,
+      "remesh_target_edge_mm": null,
+      "removed": 6
+    },
+    {
+      "attempt": 5,
+      "status": "applied",
+      "source_mesh_version": "m_df36ca730e424e75ba032a5d",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 0.8,
+      "voxel_mm": 0.2,
+      "offset_mode": "Smooth",
+      "relax_iterations": 4,
+      "remesh_target_edge_mm": null,
+      "removed": 20
+    },
+    {
+      "attempt": 6,
+      "status": "applied",
+      "source_mesh_version": "m_6816bc52e2084dd8b7ccaf44",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 0.9,
+      "voxel_mm": 0.1704154215629047,
+      "offset_mode": "Smooth",
+      "relax_iterations": 8,
+      "remesh_target_edge_mm": null,
+      "removed": 19
+    },
+    {
+      "attempt": 7,
+      "status": "applied",
+      "source_mesh_version": "m_0bb1839cf6624bf0a6926896",
+      "acceptance_basis": "print_inspection",
+      "offset_mm": 1.0,
+      "voxel_mm": 0.1723606824109734,
+      "offset_mode": "Smooth",
+      "relax_iterations": 12,
+      "remesh_target_edge_mm": 0.75,
+      "removed": 8
+    }
+  ],
+  "final_delivery": {
+    "artifact_id": "t_57f5455ed6c44b41_glb",
+    "dimensions_mm": [
+      55.32936938107014,
+      107.135821133852,
+      119.99999731779099
+    ],
+    "geometry_policy": "print_copy",
+    "independent_readback": true,
+    "mesh_version": "m_a2829cc3f4514ee1bbf0ab30",
+    "original_artifact_id": "t_5891e06eb01d4244_original_glb",
+    "print_certified": false,
+    "print_check": "passed",
+    "repair_attempts": 7,
+    "stl_artifact_id": "t_57f5455ed6c44b41_stl",
+    "stl_support": {
+      "artifact_id": "t_c0bd42fe5c8547c6_supported_stl",
+      "blocked_samples": 7,
+      "pillar_count": 9,
+      "reason": null,
+      "status": "generated",
+      "top_gap_mm": 0.2
+    },
+    "warnings": [
+      "末轮融合后删除仍分离的副壳体23个，原件和删除前候选后台保留。",
+      "末轮融合后删除仍分离的副壳体8个，原件和删除前候选后台保留。",
+      "末轮融合后删除仍分离的副壳体6个，原件和删除前候选后台保留。",
+      "末轮融合后删除仍分离的副壳体20个，原件和删除前候选后台保留。",
+      "末轮融合后删除仍分离的副壳体19个，原件和删除前候选后台保留。",
+      "末轮融合后删除仍分离的副壳体8个，原件和删除前候选后台保留。",
+      "彩色贴图转移失败，提供同版单色GLB与STL：最终修复几何与贴图源距离过大，拒绝不可靠颜色对应",
+      "打印副本允许必要重网格、填实内腔、有限厚度补偿/底部切平，不含原UV/PBR；原始彩色GLB后台保留，未经重烘焙。"
+    ]
+  },
+  "production": {
+    "policy": "print-first-v3",
+    "profiles": [
+      {
+        "profile_id": "demo_wall05_v2",
+        "version": "2.0.0",
+        "profile_kind": "demo",
+        "process": "FDM",
+        "material": "PLA",
+        "nozzle_mm": 0.4,
+        "layer_height_mm": 0.2,
+        "min_wall_mm": 0.5,
+        "build_volume_mm": [
+          220.0,
+          220.0,
+          250.0
+        ],
+        "slicer_version": "2.9.6",
+        "supports_policy": "human_review"
+      }
+    ],
+    "updated_files": 14,
+    "history_unchanged": 39,
+    "api": "started",
+    "worker": "started"
+  },
+  "downloads": {
+    "rack.glb": {
+      "bytes": 5056744,
+      "sha256": "92cfb9503835a3aa1017510efc6a244473c08eb948183874117d34b33c9c3483",
+      "http": 200,
+      "mesh_version": "m_a2829cc3f4514ee1bbf0ab30"
+    },
+    "rack-body.stl": {
+      "bytes": 7900784,
+      "sha256": "dda6a2ecc410934f76a8529302b88bf10e7ad6bc7ccc8d1ff922ee56d8f8317c",
+      "http": 200,
+      "mesh_version": "m_a2829cc3f4514ee1bbf0ab30",
+      "triangle_count": 158014
+    },
+    "rack-supported.stl": {
+      "bytes": 7906184,
+      "sha256": "c99773e8353af2fdfdf5b49713d49b40c10fa6146c418fa311ab5f97e246d192",
+      "http": 200,
+      "mesh_version": "m_a2829cc3f4514ee1bbf0ab30",
+      "triangle_count": 158122
+    }
+  },
+  "verification_baseline": "c7bd2e0",
+  "slicer": {
+    "body_with_slicer_support": {
+      "engine": "PrusaSlicer 2.9.6",
+      "layer_height_mm": 0.2,
+      "additional_support": true,
+      "brim_mm": 0,
+      "gcode_bytes": 32005641,
+      "warning_lines": [],
+      "passed": true,
+      "layers": 617,
+      "first_z_mm": 0.2,
+      "last_z_mm": 120.0,
+      "has_extrusion_moves": true,
+      "physical_print": false
+    },
+    "embedded_support_only": {
+      "engine": "PrusaSlicer 2.9.6",
+      "layer_height_mm": 0.2,
+      "additional_support": false,
+      "brim_mm": 0,
+      "gcode_bytes": 25596180,
+      "warning_lines": [
+        "print warning: Detected print stability issues:",
+        "Floating bridge anchors, Low bed adhesion"
+      ],
+      "passed": true,
+      "layers": 600,
+      "first_z_mm": 0.2,
+      "last_z_mm": 120.0,
+      "has_extrusion_moves": true,
+      "physical_print": false
+    },
+    "embedded_and_slicer_support_with_brim": {
+      "engine": "PrusaSlicer 2.9.6",
+      "layer_height_mm": 0.2,
+      "additional_support": true,
+      "brim_mm": 4,
+      "gcode_bytes": 33167347,
+      "warning_lines": [],
+      "passed": true,
+      "layers": 617,
+      "first_z_mm": 0.2,
+      "last_z_mm": 120.0,
+      "has_extrusion_moves": true,
+      "physical_print": false
+    }
+  },
+  "original_high_face_rack_best_probe": {
+    "thin_face_count": 6,
+    "print_check": "failed"
+  },
+  "human_review": "pending",
+  "physical_print": "not_run"
+}

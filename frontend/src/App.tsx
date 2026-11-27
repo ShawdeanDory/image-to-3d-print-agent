@@ -49,6 +49,12 @@ export default function App(){
   const original=active?.kind==='raw_mesh';
   const stlAvailable=!!(cap?.delivery_stl_download&&response?.status==='succeeded'&&response.schema_version==='generation-v1'
     &&active?.kind==='repaired_mesh'&&active.unit==='mm'&&delivery?.artifact_id===active.artifact_id);
+  const generationDelivery=response?.schema_version==='generation-v1'?response.delivery:undefined;
+  const support=generationDelivery?.stl_support;
+  const supportFile=stlAvailable&&support?.status==='generated'&&generationDelivery?.print_check==='passed'
+    ? response?.artifacts?.find(part=>part.artifact_id===support.artifact_id&&part.mesh_version===active?.mesh_version
+      &&part.kind==='candidate_stl'&&part.unit==='mm'&&part.derived_from?.length===1&&part.derived_from[0]===generationDelivery.stl_artifact_id)
+    : undefined;
   const sameInspection=!!active&&response?.data.inspection?.mesh_version===active.mesh_version;
 
   async function act(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{await fn();}catch(exc){setError(message(exc));}finally{lock.current=false;setBusy(false);}}
@@ -67,7 +73,7 @@ export default function App(){
       const body:ModelTaskRequest={schema_version:'1.0.0',image_asset_id:assetRef.current.asset_id,printer_profile_id:String(data.get('profile')),
         height_value:height,height_unit:(data.get('unit')||null) as 'mm'|'cm'|null,scale_source:(source||null) as 'user_target'|'measured_object'|null,scale_evidence_id:evidence,
         orientation:{up_axis:axis||null,confirmed:false},description:String(data.get('description')||'')};
-      const created=await api.create(body,String(data.get('backend')),createKey.current,undefined,exportOptions);setRun(created.run_id);setNotice('任务已创建，生成模型后即可预览，后台继续检查和最多2轮受控修补。');
+      const created=await api.create(body,String(data.get('backend')),createKey.current,undefined,exportOptions);setRun(created.run_id);setNotice('任务已创建，后台将生成模型并按检查结果逐轮修复。');
     });
   }
   async function submit(body:Record<string,unknown>,slicer=false){await api.input(run,body,slicer);setNotice('已提交，继续原任务。');await fetchTask();}
@@ -86,7 +92,7 @@ export default function App(){
   }
   function newTask(){setChosenBackend('');setRun('');setTask(null);setEvents([]);cursor.current=0;createKey.current=id('create');assetRef.current=null;localStorage.removeItem('i3d:last-run');history.replaceState(null,'',location.pathname);}
   return <><header><a className="brand" href="/" onClick={e=>{e.preventDefault();newTask();}}><span className="brand-mark">造</span><span>造物工坊<small>图像到3D打印模型</small></span></a><div className="connection"><span className={connected?'dot online':'dot'}/>{connected?'已连接计算服务':'计算服务未连接'}<button className="text-button" onClick={()=>void connect()}>重新连接</button></div></header>
-  <main><section className="intro"><div><p className="eyebrow">单张图片 · 简单摆件</p><h1>{run?'让每一步都有依据':'从一张图片，开始造物'}</h1><p className="lede">上传图片并填写参数，后台完成重建、定标、检查与最多2轮修复，交付最佳有效GLB并保留原始文件。</p></div><div className="scope-note">适用于非功能性简单摆件<br/><strong>GLB生成完成与打印检查结果分别展示</strong></div></section>
+  <main><section className="intro"><div><p className="eyebrow">单张图片 · 简单摆件</p><h1>{run?'让每一步都有依据':'从一张图片，开始造物'}</h1><p className="lede">上传图片并填写参数，后台重建、定标并按打印检查结果修复模型，复检通过后准备支撑STL。</p></div><div className="scope-note">适用于非功能性简单摆件<br/><strong>送印前请按设备核对切片</strong></div></section>
   {cap?.confirmation_origin==='test_fixture'&&<p className="fixture-banner">固定验证服务：表单自动提交来源为test_fixture，不作为真实人工验收。</p>}
   {error&&<div role="alert" className="error-banner"><strong>操作未完成</strong><p>{error}</p><button onClick={()=>void (run?fetchTask().catch(e=>setError(message(e))):connect())}>重新读取状态</button></div>}
   {!run?<div className="workspace create-workspace"><section className="sheet"><span className="eyebrow">01 / 新建任务</span><h2>图片与建模要求</h2><form onSubmit={create} onChange={()=>{createKey.current=id('create');setNotice('');}}><fieldset disabled={busy}>
@@ -100,7 +106,7 @@ export default function App(){
     <label>补充描述<textarea name="description" maxLength={2000} placeholder="例如：做一个高8厘米的摆件。留空则仅使用填写的约束。"/></label>
     {cap&&!cap.llm_configured&&<p className="muted">语言模型未配置。请使用结构化约束并将描述留空。</p>}
     <button className="primary wide" disabled={!connected||!draftValid||!profiles.length}>{busy?'正在保存与创建…':'创建建模任务'}<span>↗</span></button>
-  </fieldset></form></section><aside className="guide"><span className="eyebrow">工作流</span><h2>提交后自动完成</h2><ol><li><strong>准备图片</strong><p>保留清晰原图，自动进入快速重建。</p></li><li><strong>生成原始模型</strong><p>{cap?.print_copy_configured?'使用本次图片重建，原始彩色GLB独立保留。':'使用本次图片重建，保留原始材质并进入后续修复。'}</p></li><li><strong>打印检查与修复</strong><p>保留原件，在副本上定标、检查和最多2轮受限修复。</p></li><li><strong>结果与下载</strong><p>交付复检后的最佳有效GLB，明确未修好或未执行的项目。</p></li></ol><label>恢复已有任务<input id="resume-id" placeholder="输入任务UUID"/></label><button onClick={()=>{const v=(document.getElementById('resume-id') as HTMLInputElement).value.trim();if(/^[0-9a-f-]{36}$/i.test(v))setRun(v);else setError('请输入有效任务UUID');}}>读取原任务</button></aside></div>:
+  </fieldset></form></section><aside className="guide"><span className="eyebrow">工作流</span><h2>提交后自动完成</h2><ol><li><strong>准备图片</strong><p>保留清晰原图，自动进入快速重建。</p></li><li><strong>生成原始模型</strong><p>{cap?.print_copy_configured?'使用本次图片重建，原始彩色GLB独立保留。':'使用本次图片重建，保留原始材质并进入后续修复。'}</p></li><li><strong>打印检查与修复</strong><p>在打印副本上逐轮补洞、加厚和处理分离部件。</p></li><li><strong>结果与下载</strong><p>查看模型与复检结果，按需下载本体或带支撑STL。</p></li></ol><label>恢复已有任务<input id="resume-id" placeholder="输入任务UUID"/></label><button onClick={()=>{const v=(document.getElementById('resume-id') as HTMLInputElement).value.trim();if(/^[0-9a-f-]{36}$/i.test(v))setRun(v);else setError('请输入有效任务UUID');}}>读取原任务</button></aside></div>:
   <><div className="task-bar"><div><span className={'badge '+response?.status}>{statusNames[response?.status||'']||'正在读取'}</span><strong>{stageNames[response?.data.state.stage||'']||'读取任务'}</strong><small>任务：{run}</small></div><div className="actions"><button onClick={newTask}>新建任务</button>{response&&!['failed','cancelled','succeeded'].includes(response.status)&&<button disabled={busy} onClick={()=>void act(async()=>{await api.cancel(run);await fetchTask();})}>取消任务</button>}</div></div>
   {notice&&<p role="status" className="notice">{notice}</p>}
   {downloadError&&<p role="alert" className="error">下载未完成：{downloadError}。可再次点击原下载按钮重试。</p>}
@@ -123,15 +129,20 @@ export default function App(){
       {delivery?.warnings?.map((warning,index)=><p className="muted" key={index}>{warning}</p>)}
       <DeliveryDownloads busy={busy} stlAvailable={stlAvailable}
         onGLB={()=>void act(()=>downloadFile(active,`${original?'original':'repaired'}-${run}.glb`))}
-        onSTL={()=>void act(downloadBodySTL)}/>
-      <p className="muted">{stlAvailable?'STL为毫米模型本体。请打印店按实际设备切片并设置支撑。':original?'原始模型尚未完成毫米交付，STL暂不可用。':'同版本STL将在毫米文件导出完成后提供。'}</p></section>}
+        onSTL={()=>void act(downloadBodySTL)}
+        supportAvailable={!!supportFile}
+        onSupportedSTL={()=>{if(supportFile)void act(()=>downloadFile(supportFile,`supported-${run}.stl`));}}/>
+      <p className="muted">{support?.status==='generated'
+        ? `带支撑STL含${support.pillar_count}根床面支撑柱。${support.blocked_samples?`其中另有${support.blocked_samples}处采样位置未放置支撑。`:''}请切片核对悬垂覆盖。`
+        : support?.status==='not_required'?'当前模型无需自动支撑，可下载本体STL。'
+        : support?.reason??(stlAvailable?'本任务只有毫米本体STL。':'同版本STL将在毫米文件导出完成后提供。')}</p></section>}
     {task.pending&&response.schema_version==='1.0.0'&&<PendingForm key={task.pending.pending_input_id} task={task} onSubmit={submit}/>}
     <section className="sheet"><span className="eyebrow">质量与证据</span><h2>{original?'检查副本的打印报告':'交付版本的打印报告'}</h2><p className="muted">结论来自服务端检查。“未执行”表示没有取得结果，不能视为通过。</p>
     {!original&&active&&response.data.inspection?.mesh_version===active.mesh_version&&response.data.inspection&&<PrintSummary inspection={response.data.inspection} profile={response.data.printer_profile}/>}
     {response.error&&<p className="error" role="alert"><strong>{response.error.code}</strong>：{response.error.message}</p>}
     {response.data.inspection?<div className="table-scroll"><table><thead><tr><th>检查项</th><th>状态</th><th>实际值</th><th>阈值 / 原因</th></tr></thead><tbody>{(response.data.inspection.checks??[]).map(c=><tr key={c.name}><td>{checkNames[c.name]||c.name}</td><td><span className={'check-status '+c.status}>{checkLabel(c.status)}</span></td><td>{c.status==='not_run'?'未知':checkMeasure(c.name,c.value,c.unit)}</td><td>{c.status==='not_run'?display(c.details?.reason):checkMeasure(c.name,c.threshold,c.unit,true)}</td></tr>)}</tbody></table></div>:<p className="empty">打印检查尚未执行。</p>}
     </section>
-  </div><aside><section className="sheet trajectory"><span className="eyebrow">来自服务端</span><h2>任务轨迹</h2><p className="muted">后台自动处理，最多2轮修复。刷新页面可恢复本任务。</p><ol>{events.map(e=><li key={e.event_id}><span>{stageNames[e.stage]||e.stage}</span><strong>{eventNames[e.kind]||e.kind}</strong><small>{statusNames[e.status]||e.status} · {new Date(e.created_at).toLocaleTimeString('zh-CN')}</small></li>)}</ol></section><section className="sheet resource"><h3>运行记录</h3><dl><dt>活动时间</dt><dd>{display(task.resources?.active_seconds)}秒</dd><dt>工具调用</dt><dd>{display(task.resources?.tool_calls)}</dd><dt>语言模型调用</dt><dd>{display((task.resources?.llm as Record<string,unknown>)?.calls)}</dd><dt>打印配置</dt><dd>{response.data.printer_profile.profile_id}{response.data.printer_profile.profile_kind==='demo'?'（演示）':''}</dd></dl><p className="muted">等待不计入活动时间。费用未知时不填0。</p></section></aside></div>}</>}
+  </div><aside><section className="sheet trajectory"><span className="eyebrow">来自服务端</span><h2>任务轨迹</h2><p className="muted">后台自动检查与修复，刷新页面可恢复本任务。</p><ol>{events.map(e=><li key={e.event_id}><span>{stageNames[e.stage]||e.stage}</span><strong>{eventNames[e.kind]||e.kind}</strong><small>{statusNames[e.status]||e.status} · {new Date(e.created_at).toLocaleTimeString('zh-CN')}</small></li>)}</ol></section><section className="sheet resource"><h3>运行记录</h3><dl><dt>活动时间</dt><dd>{display(task.resources?.active_seconds)}秒</dd><dt>工具调用</dt><dd>{display(task.resources?.tool_calls)}</dd><dt>语言模型调用</dt><dd>{display((task.resources?.llm as Record<string,unknown>)?.calls)}</dd><dt>打印配置</dt><dd>{response.data.printer_profile.profile_id}{response.data.printer_profile.profile_kind==='demo'?'（演示）':''}</dd></dl><p className="muted">等待不计入活动时间。费用未知时不填0。</p></section></aside></div>}</>}
   <details className="access"><summary>本地服务访问设置</summary><label>服务访问令牌（仅当前页面内存）<input type="password" autoComplete="off" onChange={e=>setAccessToken(e.target.value)} placeholder="服务启用访问保护时填写"/></label><button onClick={()=>void connect()}>验证连接</button></details>
   </main><footer><strong>造物工坊</strong><span>图像重建 · 受控修复 · 打印检查</span><span>近似形状生成，不用于精密机械复原</span></footer></>;
 }

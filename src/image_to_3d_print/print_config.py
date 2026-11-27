@@ -4,12 +4,15 @@ from typing import Literal
 from pydantic import Field
 from .schemas.common import ContractModel
 
+PRINT_FIRST_POLICY = 'print-first-v3'
+PRINT_FIRST_ATTEMPTS = 8
+PrintRepairPolicy = Literal['legacy','wall05-components-v2','print-first-v3']
 
 class PrintRepairConfig(ContractModel):
     native_python:Path
     native_paths:list[Path]=Field(min_length=1,max_length=4)
     timeout_s:float=Field(default=180,gt=0,le=300)
-    policy:Literal['legacy','wall05-components-v2']='legacy'
+    policy:PrintRepairPolicy='legacy'
 
 
 def wall_probe_tolerance(profile):

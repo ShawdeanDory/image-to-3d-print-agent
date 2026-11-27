@@ -605,7 +605,7 @@
         },
         "repair_attempts": {
           "default": 0,
-          "maximum": 2,
+          "maximum": 8,
           "minimum": 0,
           "title": "Repair Attempts",
           "type": "integer"
@@ -656,6 +656,49 @@
       "title": "GenerationDelivery",
       "type": "object"
     },
+    "GenerationTaskData": {
+      "additionalProperties": false,
+      "properties": {
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeshInspection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "printer_profile": {
+          "$ref": "#/$defs/PrinterProfile"
+        },
+        "request": {
+          "$ref": "#/$defs/ModelTaskRequest"
+        },
+        "slicer_confirmation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlicerConfirmation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "$ref": "#/$defs/GenerationWorkflowState"
+        }
+      },
+      "required": [
+        "request",
+        "state",
+        "printer_profile"
+      ],
+      "title": "GenerationTaskData",
+      "type": "object"
+    },
     "GenerationTaskResponse": {
       "additionalProperties": false,
       "description": "GLB完成语义与公共1.0.0的打印成功语义分开。",
@@ -668,7 +711,7 @@
           "type": "array"
         },
         "data": {
-          "$ref": "#/$defs/TaskData"
+          "$ref": "#/$defs/GenerationTaskData"
         },
         "datasets": {
           "items": {
@@ -778,6 +821,146 @@
         "data"
       ],
       "title": "GenerationTaskResponse",
+      "type": "object"
+    },
+    "GenerationWorkflowState": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mesh_version": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mesh Version"
+        },
+        "pending_input_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pending Input Id"
+        },
+        "pending_input_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "height",
+                "height_unit",
+                "scale_source",
+                "orientation",
+                "replacement_image",
+                "repair_confirmation",
+                "slicer_confirmation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pending Input Type"
+        },
+        "repair_round": {
+          "default": 0,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Repair Round",
+          "type": "integer"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "input",
+            "preprocess",
+            "scale",
+            "reconstruct",
+            "repair",
+            "inspect",
+            "export",
+            "slicer",
+            "complete"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "waiting_for_input",
+            "cancel_requested",
+            "succeeded",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "stage",
+        "status"
+      ],
+      "title": "GenerationWorkflowState",
       "type": "object"
     },
     "ImageReviewInput": {
@@ -1336,7 +1519,7 @@
           "type": "array"
         },
         "data": {
-          "$ref": "#/$defs/TaskData"
+          "$ref": "#/$defs/GenerationTaskData"
         },
         "datasets": {
           "items": {

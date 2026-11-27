@@ -166,9 +166,17 @@ export type GenerationDelivery = {
   "warnings"?: Array<string>;
 };
 
+export type GenerationTaskData = {
+  "inspection"?: (MeshInspection | null);
+  "printer_profile": PrinterProfile;
+  "request": ModelTaskRequest;
+  "slicer_confirmation"?: (SlicerConfirmation | null);
+  "state": GenerationWorkflowState;
+};
+
 export type GenerationTaskResponse = {
   "artifacts"?: Array<ArtifactRecord>;
-  "data": TaskData;
+  "data": GenerationTaskData;
   "datasets"?: Array<string>;
   "delivery"?: (GenerationDelivery | null);
   "error"?: (ErrorInfo | null);
@@ -180,6 +188,20 @@ export type GenerationTaskResponse = {
   "schema_version"?: "generation-v1";
   "status": "queued" | "running" | "waiting_for_input" | "cancel_requested" | "succeeded" | "failed" | "cancelled";
   "task_id"?: "image_to_3d_print";
+  "warnings"?: Array<string>;
+};
+
+export type GenerationWorkflowState = {
+  "artifacts"?: Array<string>;
+  "checks"?: Array<CheckResult>;
+  "error"?: (ErrorInfo | null);
+  "mesh_version"?: (string | null);
+  "pending_input_id"?: (string | null);
+  "pending_input_type"?: ("height" | "height_unit" | "scale_source" | "orientation" | "replacement_image" | "repair_confirmation" | "slicer_confirmation" | null);
+  "repair_round"?: number;
+  "run_id": string;
+  "stage": "input" | "preprocess" | "scale" | "reconstruct" | "repair" | "inspect" | "export" | "slicer" | "complete";
+  "status": "queued" | "running" | "waiting_for_input" | "cancel_requested" | "succeeded" | "failed" | "cancelled";
   "warnings"?: Array<string>;
 };
 
@@ -270,7 +292,7 @@ export type OriginalGLBDelivery = {
 
 export type OriginalGLBTaskResponse = {
   "artifacts"?: Array<ArtifactRecord>;
-  "data": TaskData;
+  "data": GenerationTaskData;
   "datasets"?: Array<string>;
   "delivery"?: (OriginalGLBDelivery | null);
   "error"?: (ErrorInfo | null);

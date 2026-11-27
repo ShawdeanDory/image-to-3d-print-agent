@@ -73,7 +73,7 @@ def test_native_v2_wraps_thin_plate_and_keeps_original(native,tmp_path):
     np.testing.assert_array_equal(source.vertices,before)
 
 
-@pytest.mark.parametrize('thickness,expected',[(.4,True),(.5,False),(.8,False)])
+@pytest.mark.parametrize('thickness,expected',[(.4,True),(.499,True),(.5,False),(.8,False)])
 def test_linux_blender_half_mm_threshold(tmp_path,thickness,expected):
     file=os.environ.get('I3D_PRINT_INSPECTION_CONFIG')
     if not file:pytest.skip('未配置LinuxBlender原生厚度检查')

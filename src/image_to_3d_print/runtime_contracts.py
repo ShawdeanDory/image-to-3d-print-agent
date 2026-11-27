@@ -3,7 +3,8 @@ from typing import Annotated, Literal, Union
 from uuid import UUID
 from pydantic import Field, StrictBool, StrictInt, model_validator
 from .schemas.common import ContractModel, Id, Text, Orientation, Positive, Dimensions, Status
-from .schemas.task import ModelTaskRequest, ModelTaskResponse, WorkflowState
+from .schemas.task import ModelTaskRequest, ModelTaskResponse, TaskData, WorkflowState
+from .print_config import PRINT_FIRST_ATTEMPTS
 from .geometry.structure import StructureRequest
 from .export_options import ExportTargetFaces, TextureSize
 
@@ -137,7 +138,7 @@ class GenerationDelivery(ContractModel):
     independent_readback: Literal[True]
     print_check: Literal['passed','failed','not_run']
     print_certified: Literal[False] = False
-    repair_attempts: Annotated[StrictInt, Field(ge=0,le=2)] = 0
+    repair_attempts: Annotated[StrictInt, Field(ge=0,le=PRINT_FIRST_ATTEMPTS)] = 0
     dimensions_mm: Dimensions
     geometry_policy: Literal['preserve_uv','print_copy','print_copy_color'] = 'preserve_uv'
     original_artifact_id: Id | None = None
@@ -146,9 +147,18 @@ class GenerationDelivery(ContractModel):
     warnings: list[Text] = Field(default_factory=list)
 
 
+class GenerationWorkflowState(WorkflowState):
+    repair_round: Annotated[StrictInt, Field(ge=0,le=PRINT_FIRST_ATTEMPTS)] = 0
+
+
+class GenerationTaskData(TaskData):
+    state: GenerationWorkflowState
+
+
 class GenerationTaskResponse(ModelTaskResponse):
     """GLB完成语义与公共1.0.0的打印成功语义分开。"""
     schema_version: Literal['generation-v1'] = 'generation-v1'
+    data: GenerationTaskData
     delivery: GenerationDelivery | None = None
     orientation_source: Literal['user_parameter','backend_z_up'] = 'backend_z_up'
 
@@ -174,7 +184,7 @@ class GenerationTaskResponse(ModelTaskResponse):
         if delivery.print_check!=actual:raise ValueError('打印检查标签与实际证据不符')
         support = delivery.stl_support
         if support is not None:
-            if delivery.geometry_policy != 'print_copy_color' or (support.status == 'blocked') != (actual != 'passed'):
+            if delivery.geometry_policy not in {'print_copy','print_copy_color'} or (support.status == 'blocked') != (actual != 'passed'):
                 raise ValueError('STL支撑必须跟随最终彩色修复版本及复检结论')
             if support.status in {'generated','not_required'}:
                 overhang = next(c for c in inspection.checks if c.name == 'overhang')

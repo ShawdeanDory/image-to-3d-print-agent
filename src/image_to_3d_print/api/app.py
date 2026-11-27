@@ -44,6 +44,7 @@ def create_app(settings=None):
             'face_budget_policy':'image-complexity-v1' if settings.workflow_policy=='automatic_glb' else None,
             'appearance_policy':'print-copy-color-v1' if settings.tools.print_repair is not None else 'repaired-glb-v1',
             'print_copy_configured':settings.tools.print_repair is not None,
+            'print_repair_policy':settings.tools.print_repair.policy if settings.tools.print_repair is not None else None,
             'delivery_stl_download':True,
             'eye_texture_policy':None,
             'gpu_hole_policy':'gpu-boundary-fill-v1' if settings.workflow_policy=='automatic_glb' and settings.tools.print_repair is None else None,

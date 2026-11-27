@@ -1677,8 +1677,8 @@
       "additionalProperties": false,
       "properties": {
         "height_mm": {
-          "maximum": 150,
-          "minimum": 100,
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
           "title": "Height Mm",
           "type": "number"
         },
@@ -1704,7 +1704,7 @@
           "type": "string"
         },
         "phase": {
-          "maximum": 2,
+          "maximum": 8,
           "minimum": 1,
           "title": "Phase",
           "type": "integer"
@@ -1713,7 +1713,8 @@
           "default": "legacy",
           "enum": [
             "legacy",
-            "wall05-components-v2"
+            "wall05-components-v2",
+            "print-first-v3"
           ],
           "title": "Policy",
           "type": "string"
@@ -1766,7 +1767,8 @@
           "default": "legacy",
           "enum": [
             "legacy",
-            "wall05-components-v2"
+            "wall05-components-v2",
+            "print-first-v3"
           ],
           "title": "Policy",
           "type": "string"

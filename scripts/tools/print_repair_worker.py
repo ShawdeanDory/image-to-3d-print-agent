@@ -8,7 +8,14 @@ import sys
 import numpy as np
 import trimesh
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'src'))
-from image_to_3d_print.geometry.print_components import finish_components,main_component
+from image_to_3d_print.geometry.print_components import finish_components,main_component,weld_stl_coordinates
+from image_to_3d_print.print_config import PRINT_FIRST_ATTEMPTS,PRINT_FIRST_POLICY
+
+# 包裹依次扩大半径并测试不同体素分辨率，较细体素用于顽固薄壁。
+PRINT_FIRST_OFFSETS = {
+    2: (.35,.2), 3: (.50,.2), 4: (.65,.2), 5: (.80,.2),
+    6: (.90,.15), 7: (1.0,.15), 8: (1.15,.2),
+}
 
 
 def close_shells(mesh,folder,policy='legacy'):
@@ -42,41 +49,83 @@ def close_shells(mesh,folder,policy='legacy'):
         'removed_external_components':[]}
 
 
-def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy'):
+def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open_mesh=False):
     from meshlib import mrmeshpy as mm
+    print_first=policy==PRINT_FIRST_POLICY
+    modern=policy=='wall05-components-v2' or print_first
+    degenerate=0
+    if print_first:
+        mesh=mesh.copy()
+        valid=mesh.area_faces>1e-12
+        degenerate=int(np.count_nonzero(~valid))
+        if not np.any(valid):raise ValueError('没有有效三角面可修复')
+        mesh.update_faces(valid)
+        mesh.remove_unreferenced_vertices()
+        open_mesh=not mesh.is_watertight
     file=folder/'input-mm.stl';mesh.export(file);native=mm.loadMesh(str(file))
-    modern=policy=='wall05-components-v2'
     multiple=modern and main_component(mesh)[1]['component_count']>1
-    offset=thin or multiple
-    radius=min_wall/2+.1 if offset else 0.
-    if radius>.8:raise ValueError('本轮展示件只允许≤0.8mm的有限厚度补偿')
+    offset=thin or multiple or (print_first and (open_mesh or phase>2))
+    radius,voxel=PRINT_FIRST_OFFSETS[phase] if print_first else (min_wall/2+.1,.2 if modern else .35)
+    if not offset:radius=0.
+    if print_first:
+        scale=max(.2,min(1.,height/100))
+        radius*=scale
+        voxel*=scale
+        if offset and thin:radius=max(radius,min_wall/2+.1)
     facts={'algorithm':'MeshLib bounded offset/plane cut/local self-intersection repair',
         'offset_mm':radius,'voxel_mm':None,'bed_cut_mm':0.,'rebaked':False,'not_original_uv':True}
     facts.update(policy=policy,offset_scope='whole_print_copy' if offset else 'none',
-        fusion_attempted=bool(multiple))
+        fusion_attempted=bool(multiple),degenerate_input_faces_removed=degenerate)
     if offset:
-        voxel=.2 if modern else .35
         # 有限体素分辨率仍需最终厚度复检；不把偏移距离当成实测最小壁厚。
-        if modern and np.prod(np.ceil((mesh.extents+radius*2)/voxel))>150000000:
+        requested_voxel=voxel
+        padding=mesh.extents+radius*2
+        if print_first and np.prod(np.ceil(padding/voxel))>150000000:
+            voxel=max(voxel,float(np.cbrt(np.prod(padding)/145000000)))
+            while np.prod(np.ceil(padding/voxel))>150000000:voxel*=1.02
+        if modern and np.prod(np.ceil(padding/voxel))>150000000:
             raise ValueError('有界包裹体素数量超限，保留输入及失败记录')
         params=mm.GeneralOffsetParameters();params.voxelSize=voxel
         params.signDetectionMode=mm.SignDetectionMode.HoleWindingRule;params.closeHolesInHoleWindingNumber=True
+        if print_first and phase>=5 and not open_mesh:
+            params.mode=mm.GeneralOffsetParameters.Mode.Smooth
+            params.signDetectionMode=mm.SignDetectionMode.OpenVDB
         native=mm.generalOffsetMesh(mm.MeshPart(native),radius,params)
-        decimate=mm.DecimateSettings();decimate.maxError=.02 if modern else .06
+        decimate=mm.DecimateSettings();decimate.maxError=.02 if policy=='wall05-components-v2' else .06
         decimate.maxDeletedFaces=max(0,native.topology.numValidFaces()-100000);mm.decimateMesh(native,decimate)
-        facts.update(voxel_mm=voxel,decimate_max_error_mm=decimate.maxError)
+        if print_first and native.topology.numValidFaces()>500000:
+            decimate.maxError=.12
+            decimate.maxDeletedFaces=native.topology.numValidFaces()-180000
+            mm.decimateMesh(native,decimate)
+        facts.update(voxel_mm=voxel,requested_voxel_mm=requested_voxel,decimate_max_error_mm=decimate.maxError,
+            offset_mode=params.mode.name,sign_detection_mode=params.signDetectionMode.name)
     if modern:
         complete=folder/'after-fusion.stl';mm.saveMesh(native,str(complete))
         complete_mesh=trimesh.load(complete,force='mesh',process=False)
         retained,components=finish_components(complete_mesh,folder,phase=2)
         facts['components']=components
         selected=folder/'retained-body.stl';retained.export(selected);native=mm.loadMesh(str(selected))
+    if print_first and phase>=5 and offset:
+        relaxation=mm.MeshRelaxParams()
+        relaxation.iterations=4*(phase-4)
+        relaxation.limitNearInitial=True
+        relaxation.maxInitialDist=min(.5,.15*(phase-4))
+        if not mm.relaxKeepVolume(native,relaxation):raise ValueError('打印副本平滑未完成')
+        facts.update(relax_iterations=relaxation.iterations,relax_max_displacement_mm=relaxation.maxInitialDist)
+        if phase>=7:
+            remesh=mm.RemeshSettings()
+            remesh.targetEdgeLen=(.75 if phase==7 else 1.1)*scale
+            remesh.finalRelaxIters=3
+            remesh.finalRelaxNoShrinkage=True
+            if not mm.remesh(native,remesh):raise ValueError('打印副本三角面重采样未完成')
+            facts['remesh_target_edge_mm']=remesh.targetEdgeLen
     if bed or offset:
         params=mm.TrimWithPlaneParams();params.plane=mm.Plane3f(mm.Vector3f(0,0,1),float(native.computeBoundingBox().min.z)+.5)
         mm.trimWithPlane(native,params)
         loops=mm.findRightBoundary(native.topology)
-        if len(loops)!=1:raise ValueError('底部切口不是单闭环，不自动添加底座或猜测多个切口')
-        mm.fillHole(native,loops[0][0]);facts['bed_cut_mm']=.5
+        if not loops or (len(loops)!=1 and not print_first):raise ValueError('底部切口无法闭合')
+        for loop in loops:mm.fillHole(native,loop[0])
+        facts.update(bed_cut_mm=.5,bed_cut_loops=len(loops))
     intermediate=folder/'resampled.stl';mm.saveMesh(native,str(intermediate));result=trimesh.load(intermediate,force='mesh',process=False)
     result.apply_scale(height/result.extents[2]);result.apply_translation([0,0,-result.bounds[0,2]])
     scaled=folder/'scaled.stl';result.export(scaled);native=mm.loadMesh(str(scaled))
@@ -87,9 +136,10 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy'):
         mm.localFixSelfIntersections(native,settings)
     after=len(mm.findSelfCollidingTriangles(mm.MeshPart(native)))
     facts.update(native_intersection_pairs_before=before,native_intersection_pairs_after=after)
-    if after:raise ValueError('局部切口修复后仍存在自交')
+    if after and not print_first:raise ValueError('局部切口修复后仍存在自交')
     final=folder/'native-final.stl';mm.saveMesh(native,str(final))
-    result=trimesh.load(final,force='mesh',process=False);trimesh.repair.fix_normals(result,multibody=True)
+    result=weld_stl_coordinates(trimesh.load(final,force='mesh',process=False))
+    trimesh.repair.fix_normals(result,multibody=True)
     if modern and main_component(result)[1]['component_count']>1:
         last=folder/'post-local-repair';last.mkdir()
         result,removal=finish_components(result,last,phase=2)
@@ -100,13 +150,16 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy'):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--request',type=Path,required=True);args=parser.parse_args()
     req=json.loads(args.request.read_text(encoding='utf-8'));allowed={'input','output','native_paths','phase','thin','bed','min_wall','height'}
-    if not allowed<=set(req) or set(req)-allowed-{'policy'} or type(req['phase'])!=int or req['phase'] not in {1,2}:raise ValueError('未知原生算法参数')
+    if not allowed<=set(req) or set(req)-allowed-{'policy'} or type(req['phase'])!=int:raise ValueError('未知原生算法参数')
     policy=req.get('policy','legacy')
-    if policy not in {'legacy','wall05-components-v2'}:raise ValueError('未知打印修复政策')
-    if policy=='wall05-components-v2' and req['min_wall']!=.5:raise ValueError('新政策必须配合0.5mm打印配置')
+    if policy not in {'legacy','wall05-components-v2',PRINT_FIRST_POLICY}:raise ValueError('未知打印修复政策')
+    print_first=policy==PRINT_FIRST_POLICY
+    if not 1<=req['phase']<=(PRINT_FIRST_ATTEMPTS if print_first else 2):raise ValueError('未知修复轮次')
+    if policy!='legacy' and req['min_wall']!=.5:raise ValueError('新政策必须配合0.5mm打印配置')
     folder=args.request.resolve().parent;source=Path(req['input']).resolve();target=Path(req['output']).resolve()
     if source.parent!=folder or target.parent!=folder or target.exists():raise ValueError('文件不属于本轮目录或已有输出')
-    if not 100<=req['height']<=150 or not 0<req['min_wall']<=1.4:raise ValueError('超出本轮小摆件参数范围')
+    valid_height=0<req['height']<=1000 if print_first else 100<=req['height']<=150
+    if not valid_height or not 0<req['min_wall']<=1.4:raise ValueError('超出打印修复参数范围')
     for path in reversed(req['native_paths']):
         if not Path(path).is_dir():raise ValueError('原生依赖目录不存在')
         sys.path.insert(0,path)
@@ -115,10 +168,21 @@ def main():
     data=np.load(source,allow_pickle=False);v=data['vertices'];f=data['faces']
     if v.ndim!=2 or v.shape[1]!=3 or not len(v) or not np.isfinite(v).all() or f.ndim!=2 or f.shape[1]!=3 or not 0<len(f)<=5000000 or f.min()<0 or f.max()>=len(v):raise ValueError('网格输入无效')
     mesh=trimesh.Trimesh(v,f,process=False)
-    out,facts=close_shells(mesh,folder,policy) if req['phase']==1 else compensate(mesh,folder,req['thin'],req['bed'],req['min_wall'],req['height'],policy)
+    if req['phase']==1:
+        out,facts=close_shells(mesh,folder,'wall05-components-v2' if print_first else policy)
+        facts['policy']=policy
+    else:
+        out,facts=compensate(mesh,folder,req['thin'],req['bed'],req['min_wall'],req['height'],policy,
+            phase=req['phase'],open_mesh=print_first and not mesh.is_watertight)
     np.savez(target,vertices=np.asarray(out.vertices),faces=np.asarray(out.faces))
     facts.update(versions=versions,input_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
     (folder/'native-result.json').write_text(json.dumps(facts,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if print_first:
+        # 输入输出NPZ、候选GLB及删除前备份可复核，不重复留下转换用STL。
+        for name in ('input-mm.stl','retained-body.stl','resampled.stl','scaled.stl','native-final.stl'):
+            (folder/name).unlink(missing_ok=True)
+        if not facts.get('components',{}).get('removed_components'):
+            (folder/'after-fusion.stl').unlink(missing_ok=True)
 
 
 if __name__=='__main__':main()

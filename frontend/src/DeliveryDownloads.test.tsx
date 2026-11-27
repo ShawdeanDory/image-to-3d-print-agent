@@ -2,6 +2,13 @@ import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import DeliveryDownloads,{printNotice} from './DeliveryDownloads';
 
+it('显示独立的带支撑文件按钮，并在证据缺失时禁用',()=>{
+  const render=(available:boolean)=>renderToStaticMarkup(<DeliveryDownloads busy={false}
+    stlAvailable supportAvailable={available} onGLB={()=>{}} onSTL={()=>{}} onSupportedSTL={()=>{}}/>);
+  expect(render(true)).toContain('<button>下载带支撑STL</button>');
+  expect(render(false)).toContain('<button disabled="">下载带支撑STL</button>');
+});
+
 describe('同版本文件交付和打印状态',()=>{
   it('GLB和STL分别提供按钮，渲染本身不下载',()=>{
     let calls=0;

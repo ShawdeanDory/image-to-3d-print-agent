@@ -4,11 +4,13 @@ from pathlib import Path
 from uuid import uuid4
 from ..tools import ToolSession
 from ..schemas.task import ModelTaskRequest
+from ..print_config import PRINT_FIRST_POLICY
 
 
 def write_quality(store, ctx):
     session = ToolSession(store.root, ctx['run_id'], 'export', ctx.get('mesh_version'))
     req = ModelTaskRequest.model_validate(ctx['request'])
+    print_first = ctx.get('print_repair_policy') == PRINT_FIRST_POLICY
     report = {
         'schema_version': 'runtime-v1', 'run_id': ctx['run_id'], 'status': ctx['status'],
         'mesh_version': ctx.get('mesh_version'), 'evidence_origin': ctx.get('evidence_origin', 'runtime'),
@@ -19,8 +21,9 @@ def write_quality(store, ctx):
         'inspection_history': ctx.get('inspection_history', []), 'export_readback': ctx.get('export_data'),
         'pending': ctx.get('pending'), 'slicer_confirmation': ctx.get('slicer_confirmation'),
         'human_reviews': ctx.get('human_reviews', []), 'llm': ctx['llm'],
-        'delivery_target':'glb' if ctx.get('workflow_policy')=='automatic_glb' else 'print_ready_stl',
+        'delivery_target':'print_ready_stl' if print_first or ctx.get('workflow_policy')!='automatic_glb' else 'glb',
         'delivery':ctx.get('delivery'),'delivery_policy':ctx.get('delivery_policy'),'orientation_source':ctx.get('orientation_source'),
+        'print_repair_policy':ctx.get('print_repair_policy'),
         'repair_attempt_log':ctx.get('repair_attempt_log',[]),'automation_origin':'automatic_policy' if ctx.get('workflow_policy')=='automatic_glb' else None,
         'mesh_budget':ctx.get('mesh_budget'),
         'export_options':ctx.get('export_options'),
@@ -48,6 +51,12 @@ def write_quality(store, ctx):
         md.append(('GLB生成完成' if ctx['status']=='succeeded' and delivery else 'GLB生成未完成')+'；不代表实际打印合格。')
         subject='检查副本的' if ctx.get('delivery_policy')=='original-glb-v1' else '交付版本的'
         md.append(f"{subject}打印检查：{delivery.get('inspection_print_check',delivery['print_check']) if delivery else 'not_run'}；自动修复尝试：{ctx.get('repair_attempts',0)}轮。自动来源：automatic_policy；没有实际切片/打印确认。")
+        support=(delivery or {}).get('stl_support')
+        if support:
+            if support['status']=='generated':
+                md.append(f"同版支撑STL已生成，包含{support['pillar_count']}根床面支撑柱。净空不足跳过{support['blocked_samples']}处采样。")
+            else:
+                md.append(support['reason'] or '当前复检未检出需自动支撑的悬垂，可使用本体STL。')
         md.extend('交付说明：'+warning for warning in (delivery or {}).get('warnings',[]))
         if ctx.get('mesh_budget'):
             b=ctx['mesh_budget'];target=b.get('effective_target_faces',b['target_faces'])

@@ -8,7 +8,8 @@ from ..image.assets import AutomaticInputAcceptance
 from ..schemas.task import ModelTaskRequest
 from ..schemas.common import MeshInspection
 from ..tools import ToolFailure,ToolOutcome
-from ..runtime_contracts import GenerationDelivery,OriginalGLBDelivery,print_check_for
+from ..runtime_contracts import GenerationDelivery,OriginalGLBDelivery,STLSupport,print_check_for
+from ..print_config import PRINT_FIRST_ATTEMPTS, PRINT_FIRST_POLICY
 from ..reports.quality import write_quality
 from .state import save_context,fail
 from .llm import LanguageModel
@@ -72,9 +73,25 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
         tried.append(candidate)
         return {'operation':'simplify','target_faces':candidate,'min_wall_mm':float(ctx['profile']['min_wall_mm'])}
 
+    def support_result(ctx, status, body_artifact_id):
+        if ctx.get('print_repair_policy')!=PRINT_FIRST_POLICY or not ctx.get('auto_stl_supports'):
+            return None
+        if status!='passed':
+            return STLSupport(status='blocked',reason='最终几何复检未通过，支撑STL尚不可用')
+        try:
+            result=tool(ctx,'add_print_supports',mesh_version=ctx['mesh_version'],body_artifact_id=body_artifact_id,
+                        inspection=ctx['inspection'],profile=ctx['profile'])
+        except ToolFailure as exc:
+            if exc.code=='STATE_CONFLICT':raise
+            return STLSupport(status='failed',reason=str(exc)[:300])
+        data=result.tool.data
+        return STLSupport(status=data['status'],artifact_id=data['artifact_id'],pillar_count=data['pillar_count'],
+                          blocked_samples=data.get('blocked_samples',0),top_gap_mm=data.get('top_gap_mm'))
+
     def node(name):
         def execute(state):
             ctx=copy.deepcopy(state['ctx']);ctx['next']='finish'
+            print_first=ctx.get('print_repair_policy')==PRINT_FIRST_POLICY
             if ctx['status'] in {'failed','cancelled','succeeded'}:return {'ctx':ctx}
             try:
                 if store.row(ctx['run_id'])['status']=='cancel_requested':
@@ -130,7 +147,14 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     ctx['inspection']=inspection.model_dump(mode='json');ctx.setdefault('inspection_history',[]).append(ctx['inspection'])
                     faces=len(load_mesh(root/MeshStore(root).get(ctx['run_id'],ctx['mesh_version']).relative_path).faces)
                     score=(sum(c.status=='not_run' for c in inspection.checks),sum(c.status=='fail' for c in inspection.checks),inspection.boundary_edge_count+inspection.non_manifold_edge_count+inspection.non_manifold_vertex_count,faces)
-                    if ctx.get('print_repair_policy')=='wall05-components-v2':
+                    if print_first:
+                        checks={c.name:c for c in inspection.checks}
+                        wall=checks.get('wall_thickness')
+                        thin=(wall.value or {}).get('thin_face_count',0) if wall and isinstance(wall.value,dict) else 0
+                        intersections=checks.get('self_intersection')
+                        intersects=intersections.value if intersections and type(intersections.value)==int else 0
+                        score=(not inspection.ready_for_print,*score[:3],max(0,inspection.component_count-1),intersects,thin,faces)
+                    elif ctx.get('print_repair_policy')=='wall05-components-v2':
                         score=(not inspection.ready_for_print,*score[:3],max(0,inspection.component_count-1),faces)
                     if not ctx.get('best_checked') or tuple(ctx['best_checked']['score'])>score:
                         ctx['best_checked']={'score':list(score),'mesh_version':ctx['mesh_version'],'inspection':ctx['inspection']}
@@ -139,9 +163,20 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     inspection=MeshInspection.model_validate(ctx['inspection']) if ctx.get('inspection') else None
                     if ctx.get('delivery_policy') in {'print-copy-v1','print-copy-color-v1'}:
                         # 单独打印政策不做后续减面，也不先消耗GPU补片轮数。
-                        if inspection is None or inspection.ready_for_print or ctx.get('repair_attempts',0)>=2 or ctx.get('print_copy_blocked'):
+                        limit=PRINT_FIRST_ATTEMPTS if print_first else 2
+                        exhausted=ctx.get('repair_attempts',0)>=limit
+                        # 修复与复检需要2次调用，给原件、彩色/单色导出和支撑保留4次。
+                        budget_low=print_first and settings.max_tool_calls-ctx['tool_calls']<6
+                        if inspection is None or inspection.ready_for_print or exhausted or budget_low or ctx.get('print_copy_blocked'):
+                            if print_first and (inspection is None or not inspection.ready_for_print):
+                                if exhausted:ctx['warnings'].append('已有打印修复方案均已尝试，剩余缺陷见复检报告。')
+                                elif budget_low:ctx['warnings'].append('已用完本任务的修复工具调用预算，剩余缺陷见复检报告。')
                             ctx['next']='deliver'
                         else:
+                            if print_first and ctx.get('best_checked'):
+                                best=ctx['best_checked']
+                                ctx.update(mesh_version=best['mesh_version'],inspection=best['inspection'])
+                                ctx['repair_round']=MeshStore(root).get(ctx['run_id'],ctx['mesh_version']).repair_round
                             ctx.setdefault('print_copy_reference',ctx['mesh_version'])
                             ctx['repair_attempts']=ctx.get('repair_attempts',0)+1
                             ctx.setdefault('repair_attempt_log',[]).append({'attempt':ctx['repair_attempts'],
@@ -196,7 +231,16 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     original=ctx.get('delivery_policy')=='original-glb-v1'
                     print_copy=ctx.get('delivery_policy') in {'print-copy-v1','print-copy-color-v1'}
                     original_data=tool(ctx,'export_original_glb',mesh_version=ctx['mesh_version']).tool.data if print_copy else None
-                    outcome=tool(ctx,'export_original_glb' if original else ('export_print_color' if ctx.get('delivery_policy')=='print-copy-color-v1' else 'export_print_copy') if print_copy else 'export_glb',mesh_version=ctx['mesh_version']);data=outcome.tool.data
+                    colored=ctx.get('delivery_policy')=='print-copy-color-v1'
+                    operation='export_original_glb' if original else (
+                        'export_print_color' if colored else 'export_print_copy') if print_copy else 'export_glb'
+                    try:
+                        data=tool(ctx,operation,mesh_version=ctx['mesh_version']).tool.data
+                    except ToolFailure as exc:
+                        if not (print_first and colored and exc.code in {'INVALID_ARGUMENT','REFERENCE_NOT_FOUND'}):raise
+                        data=tool(ctx,'export_print_copy',mesh_version=ctx['mesh_version']).tool.data
+                        colored=False
+                        ctx['warnings'].append('彩色贴图转移失败，提供同版单色GLB与STL：'+str(exc)[:150])
                     inspected_version=data.get('inspection_mesh_version') if original else data.get('mesh_version')
                     if inspected_version!=ctx['mesh_version'] or data.get('independent_readback') is not True:
                         raise ToolFailure('STATE_CONFLICT','GLB缺少本版本独立读回证据')
@@ -205,9 +249,9 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     status=print_check_for(inspection)
                     if status!='passed':
                         checks=inspection.checks if inspection is not None else []
-                        unresolved=[f'{c.name}={c.status}' for c in checks if c.status in {'fail','not_run'}]
+                        unresolved=[f'{c.name}={c.status}' for c in checks if c.status in {'fail','not_run'} or (c.status=='warn' and c.name!='overhang')]
                         reason='、'.join(unresolved) or '未取得完整检查结果'
-                        limit='已达2轮修复上限，' if ctx.get('repair_attempts',0)>=2 else ''
+                        limit='已达2轮修复上限，' if not print_first and ctx.get('repair_attempts',0)>=2 else ''
                         ctx['warnings'].append(f'{limit}保留最佳有效GLB；打印检查未通过或未完整执行：{reason}。不能作为打印合格证明。')
                     if original:
                         ctx['warnings'].append('交付原始GLB，未应用目标毫米尺寸或副本修复；打印检查属于另一个副本版本。')
@@ -215,9 +259,11 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                             inspection_mesh_version=ctx['mesh_version'],source_sha256=data['source_sha256'],
                             independent_readback=True,inspection_print_check=status,repair_attempts=ctx.get('repair_attempts',0),warnings=ctx['warnings']).model_dump(mode='json')
                     else:
+                        support=support_result(ctx,status,data['stl_artifact_id']) if print_copy else None
                         ctx['delivery']=GenerationDelivery(artifact_id=data['artifact_id'],mesh_version=ctx['mesh_version'],
                             independent_readback=True,print_check=status,repair_attempts=ctx.get('repair_attempts',0),dimensions_mm=data['dimensions_mm'],warnings=ctx['warnings'],
-                            **({'geometry_policy':'print_copy_color' if ctx.get('delivery_policy')=='print-copy-color-v1' else 'print_copy','stl_artifact_id':data['stl_artifact_id'],
+                            stl_support=support,
+                            **({'geometry_policy':'print_copy_color' if colored else 'print_copy','stl_artifact_id':data['stl_artifact_id'],
                                 'original_artifact_id':original_data['artifact_id']} if print_copy else {})).model_dump(mode='json')
                     ctx['export_data']=data;ctx['next']='explain' if settings.llm.configured else 'finish'
                     if ctx.get('mesh_budget'):
@@ -227,7 +273,8 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                         ctx['mesh_budget'].update(actual_faces=actual,mesh_version=data['mesh_version'] if original else ctx['mesh_version'],
                             inspection_actual_faces=inspected_faces,
                             target_met=actual<=target,
-                            fallback_reason=None if actual<=target else '原始生成网格未达到目标面数，按原件交付，不用副本替代' if original else '目标面数未通过保形/缺陷门槛或已达2轮，保留检查较好的有效版本')
+                            fallback_reason=None if actual<=target else '原始生成网格未达到目标面数，按原件交付，不用副本替代' if original else
+                            '打印修复保留通过或检查较好的网格，实际面数可能高于生成目标' if print_first else '目标面数未通过保形/缺陷门槛或已达2轮，保留检查较好的有效版本')
                 elif name=='eye_texture':
                     # 只接住旧检查点，不执行原试用或重复重建。
                     ctx['stage']='export';ctx['next']='explain' if settings.llm.configured else 'finish'
@@ -244,7 +291,10 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                 if name=='print_repair' and code not in {'STATE_CONFLICT','BUDGET_NOT_CONFIGURED'}:
                     ctx['repair_attempt_log'][-1].update(status='failed',error={'code':code,'message':str(exc)[:300]})
                     ctx['warnings'].append('打印副本修复失败，保留最佳有效版本：'+str(exc)[:200])
-                    ctx['print_copy_blocked']=True;ctx['next']='deliver'
+                    if print_first:
+                        ctx['next']='plan'
+                    else:
+                        ctx['print_copy_blocked']=True;ctx['next']='deliver'
                 elif name in {'propose','confirm','apply'} and code not in {'STATE_CONFLICT','BUDGET_NOT_CONFIGURED'}:
                     ctx['repair_attempt_log'][-1].update(status='failed',error={'code':code,'message':str(exc)[:300]})
                     ctx['warnings'].append('受控修复未执行或失败：'+str(exc)[:200]);ctx['next']='plan'
@@ -274,7 +324,8 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
         elif ctx['status']=='running':fail(ctx,'TOOL_UNAVAILABLE','未取得有效GLB，不能完成生成')
         ctx['llm']['availability']='configured_unused' if settings.llm.configured and not ctx['llm']['calls'] else 'not_configured' if not settings.llm.configured else 'configured_used'
         ctx['current_active_seconds']=time.perf_counter()-started
-        write_quality(store,ctx);persist(ctx,'completed',{'target':'glb','origin':'automatic_policy'})
+        target='print_ready_stl' if ctx.get('print_repair_policy')==PRINT_FIRST_POLICY else 'glb'
+        write_quality(store,ctx);persist(ctx,'completed',{'target':target,'origin':'automatic_policy'})
         return {'ctx':ctx}
 
     builder=StateGraph(dict);nodes=['prepare','reconstruct','clean','scale','inspect','plan','propose','confirm','apply','print_repair','deliver','eye_texture','explain']

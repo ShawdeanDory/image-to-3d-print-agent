@@ -5,28 +5,35 @@ import numpy as np
 from .core import MeshStore,load_mesh
 from .glb_preserve import write_plain_glb
 from ..tools import ToolFailure,ToolSession
+from ..print_config import PRINT_FIRST_ATTEMPTS, PRINT_FIRST_POLICY
 
 
 def repair_copy(root,run,version,reference_version,phase,inspection,height,min_wall,config):
     from ..print_demo import native_call,shape_gate
     session=ToolSession(root,run,'repair',version)
     if config is None:raise ToolFailure('TOOL_UNAVAILABLE','未配置MeshFix/MeshLib打印副本工具')
-    if config.policy=='wall05-components-v2' and min_wall!=.5:
+    print_first=config.policy==PRINT_FIRST_POLICY
+    if config.policy in {'wall05-components-v2',PRINT_FIRST_POLICY} and min_wall!=.5:
         raise ToolFailure('STATE_CONFLICT','0.5mm修复政策需要同任务0.5mm配置')
     store=MeshStore(root);source=store.get(run,version);reference=store.get(run,reference_version)
     if source.unit!='mm' or reference.unit!='mm' or inspection.mesh_version!=version:
         raise ToolFailure('STATE_CONFLICT','打印修复需要同任务/同版本的毫米网格和检查')
     previous=source.parameters.get('print_copy_phase',0)
-    if phase!=previous+1 or source.repair_round>=2:
+    if print_first:
+        if not previous<phase<=PRINT_FIRST_ATTEMPTS:
+            raise ToolFailure('REPAIR_LIMIT_REACHED','打印候选轮次已使用或超出方案范围')
+    elif phase!=previous+1 or source.repair_round>=2:
         raise ToolFailure('REPAIR_LIMIT_REACHED','打印副本只允许依次执行两轮')
+    if not print_first and not 100<=height<=150:
+        raise ToolFailure('INVALID_ARGUMENT','历史打印修复策略适用高度为100至150mm')
     # 参考版本必须是当前版本祖先，避免用另一个网格绕过保形门槛。
     ancestor=source
     while ancestor.mesh_version!=reference_version and ancestor.parent:
         ancestor=store.get(run,ancestor.parent)
     if ancestor.mesh_version!=reference_version:raise ToolFailure('STATE_CONFLICT','保形参考不是当前网格祖先')
-    if phase==2 and source.parameters.get('print_copy_reference')!=reference_version:
+    if previous and source.parameters.get('print_copy_reference')!=reference_version:
         raise ToolFailure('STATE_CONFLICT','第二轮必须沿用第一轮保形参考')
-    if phase==2 and source.parameters.get('print_copy_policy','legacy')!=config.policy:
+    if previous and source.parameters.get('print_copy_policy','legacy')!=config.policy:
         raise ToolFailure('STATE_CONFLICT','第二轮必须沿用第一轮打印修复政策')
     mesh=load_mesh(Path(root)/source.relative_path)
     try:
@@ -35,8 +42,8 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         if (session.directory/'native.log').is_file():session.add('native_log',session.directory/'native.log','log')
         return session.fail(exc.code if isinstance(exc,ToolFailure) else 'TOOL_UNAVAILABLE',str(exc)[:300],
             {'phase':phase,'source_mesh_version':version,'original_unchanged':True})
-    original=load_mesh(Path(root)/reference.relative_path)
-    shape=shape_gate(original,candidate)
+    original=None if print_first else load_mesh(Path(root)/reference.relative_path)
+    shape=None if print_first else shape_gate(original,candidate)
     components=facts.get('components',{})
     if config.policy=='wall05-components-v2' and phase==2 and (components.get('removed_components') or facts.get('post_local_components',{}).get('removed_components')):
         from .print_components import main_component
@@ -46,10 +53,15 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         shape=shape_gate(body,candidate)
         shape.update(scope='末轮删除副壳体后的主体保形；完整模型变化另列',
             reference_selection=selection,whole_model_comparison=whole_shape)
-    for name in ('before-component-removal.stl','after-fusion.stl','native-result.json','post-local-repair/before-component-removal.stl'):
+    for label,name in (
+            ('pre_removal','before-component-removal.stl'),
+            ('after_fusion','after-fusion.stl'),
+            ('native_result','native-result.json'),
+            ('pre_local_removal','post-local-repair/before-component-removal.stl')):
         path=session.directory/name
-        if path.is_file():session.add(name.replace('.','_').replace('/','_'),path,'log')
+        if path.is_file():session.add(label,path,'log')
     record={'phase':phase,'method':facts,'shape':shape,'source_mesh_version':version,'reference_version':reference_version}
+    if print_first:record['acceptance_basis']='print_inspection'
     details=session.directory/'acceptance.json';details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     # 保存拒绝候选供诊断，禁止覆盖有效版本。
     file=session.directory/'candidate.glb';write_plain_glb(candidate,file,'mm')
@@ -58,7 +70,7 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         return session.fail('INVALID_ARGUMENT','打印候选独立读回不一致')
     session.add('candidate',file,'repaired_mesh','mm')
     retained=False
-    if not shape['accepted']:
+    if shape is not None and not shape['accepted']:
         if config.policy!='wall05-components-v2' or phase!=1:
             session.add('acceptance',details,'inspection_report')
             return session.fail('INVALID_ARGUMENT','打印候选外形变化超出保形门槛，保留上一有效版本')
