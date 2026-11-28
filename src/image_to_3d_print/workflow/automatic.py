@@ -147,6 +147,8 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     ctx['inspection']=inspection.model_dump(mode='json');ctx.setdefault('inspection_history',[]).append(ctx['inspection'])
                     faces=len(load_mesh(root/MeshStore(root).get(ctx['run_id'],ctx['mesh_version']).relative_path).faces)
                     score=(sum(c.status=='not_run' for c in inspection.checks),sum(c.status=='fail' for c in inspection.checks),inspection.boundary_edge_count+inspection.non_manifold_edge_count+inspection.non_manifold_vertex_count,faces)
+                    best=ctx.get('best_checked')
+                    best_score=tuple(best['score']) if best else ()
                     if print_first:
                         checks={c.name:c for c in inspection.checks}
                         wall=checks.get('wall_thickness')
@@ -156,7 +158,16 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                         score=(not inspection.ready_for_print,*score[:3],max(0,inspection.component_count-1),intersects,thin,faces)
                     elif ctx.get('print_repair_policy')=='wall05-components-v2':
                         score=(not inspection.ready_for_print,*score[:3],max(0,inspection.component_count-1),faces)
-                    if not ctx.get('best_checked') or tuple(ctx['best_checked']['score'])>score:
+                    comparison_score=score
+                    if print_first and len(best_score)==8 and wall and wall.status=='fail':
+                        old_wall=next((c for c in best['inspection']['checks'] if c['name']=='wall_thickness'),None)
+                        old_area=(old_wall.get('details') or {}).get('flagged_area_mm2') if old_wall else None
+                        area=wall.details.get('flagged_area_mm2')
+                        # 三角面加密会改变命中数。仅当两次检查均有面积时使用同单位比较。
+                        if type(area) in (int,float) and type(old_area) in (int,float):
+                            comparison_score=(*score[:6],area,score[7])
+                            best_score=(*best_score[:6],old_area,best_score[7])
+                    if not best or best_score>comparison_score:
                         ctx['best_checked']={'score':list(score),'mesh_version':ctx['mesh_version'],'inspection':ctx['inspection']}
                     ctx['next']='plan'
                 elif name=='plan':

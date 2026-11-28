@@ -13,6 +13,10 @@ def measure_thin_regions(data):
     vertices = [Vector(point) for point in data['vertices']]
     faces = data['faces']
     selected = set(data['parameters']['face_indices'])
+    excluded = set(data['parameters'].get('excluded_face_indices', ()))
+    blocked_vertices = {vertex for face in excluded for vertex in faces[face]}
+    if blocked_vertices:
+        selected = {index for index in selected if blocked_vertices.isdisjoint(faces[index])}
     threshold = data['parameters']['min_wall_mm'] - .00001
     bias_mm = .0001
     tree = BVHTree.FromPolygons(vertices, faces, all_triangles=True)
@@ -27,19 +31,29 @@ def measure_thin_regions(data):
         if not normal.length_squared:
             continue
         rng = Random(index)
+        accepted = []
         for _ in range(6):
             u, v = rng.uniform(.05, .95), rng.uniform(.05, .95)
             if u + v > 1:
                 u, v = 1 - u, 1 - v
             point = a + u * (b - a) + v * (c - a)
-            _, _, opposite, distance = tree.ray_cast(point - normal * bias_mm, -normal, threshold - bias_mm)
+            hit, _, opposite, distance = tree.ray_cast(point - normal * bias_mm, -normal, threshold - bias_mm)
             if opposite is None or opposite == index or opposite not in selected:
                 continue
             thickness = distance + bias_mm
-            if not 0 < thickness < threshold or normal.dot(normals[opposite]) > -.35:
+            other = normals[opposite]
+            if not .02 <= thickness < threshold or normal.dot(other) > -.78:
                 continue
-            for face in (index, opposite):
-                measured[face] = min(measured.get(face, thickness), thickness)
+            back, _, back_face, back_distance = tree.ray_cast(hit - other * bias_mm, -other, .56)
+            if back_face is None or (back_face != index and (back - point).length > .12):
+                continue
+            if not .02 <= back_distance + bias_mm < .57:
+                continue
+            accepted.append((opposite, thickness))
+        if len(accepted) >= 3:
+            for opposite, thickness in accepted:
+                for face in (index, opposite):
+                    measured[face] = min(measured.get(face, thickness), thickness)
     return [[face, measured[face]] for face in sorted(measured)]
 
 def main():

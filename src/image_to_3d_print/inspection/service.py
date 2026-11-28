@@ -91,7 +91,10 @@ def inspect_mesh(root,run,version,profile:PrinterProfile,height_mm=None,bed_revi
                 missing('wall_thickness','需要有效毫米尺度、水密且法线正确；不能将无命中当作通过')
             else:
                 thin=external['thin_faces_low'];critical=external['thin_faces_high']
-                if thin:check('wall_thickness','fail',{'thin_face_count':len(thin)},profile.min_wall_mm,'mm',{'face_indices':thin,'method':'six_seeded_inward_rays_per_face'},tool)
+                if thin:
+                    area = float(mesh.area_faces[thin].sum())
+                    check('wall_thickness','fail',{'thin_face_count':len(thin)},profile.min_wall_mm,'mm',
+                        {'face_indices':thin,'method':'six_seeded_inward_rays_per_face','flagged_area_mm2':area},tool)
                 elif critical:check('wall_thickness','warn',{'near_threshold_face_count':len(critical)},profile.min_wall_mm,'mm',{'face_indices':critical,'reason':'阈值附近±0.02毫米需复核'},tool)
                 else:check('wall_thickness','pass',profile.min_wall_mm,profile.min_wall_mm,'mm',{'value_kind':'validated_sampling_lower_bound','sample_threshold_mm':profile.min_wall_mm+tolerance,'global_minimum_proven':False},tool)
             overhang=external['overhang_faces'];critical=external['critical_overhang_faces']

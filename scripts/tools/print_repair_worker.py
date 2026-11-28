@@ -186,7 +186,7 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--request',type=Path,required=True);args=parser.parse_args()
     req=json.loads(args.request.read_text(encoding='utf-8'));allowed={'input','output','native_paths','phase','thin','bed','min_wall','height'}
-    if not allowed<=set(req) or set(req)-allowed-{'policy'} or type(req['phase'])!=int:raise ValueError('未知原生算法参数')
+    if not allowed<=set(req) or set(req)-allowed-{'policy','wall_regions'} or type(req['phase'])!=int:raise ValueError('未知原生算法参数')
     policy=req.get('policy','legacy')
     if policy not in {'legacy','wall05-components-v2',PRINT_FIRST_POLICY}:raise ValueError('未知打印修复政策')
     print_first=policy==PRINT_FIRST_POLICY
@@ -206,7 +206,23 @@ def main():
     mesh=trimesh.Trimesh(v,f,process=False)
     if print_first and req['thin']:
         raise ValueError('薄壁必须走局部测量和加厚路径')
-    if req['phase']==1:
+    if 'wall_regions' in req:
+        if not print_first or not mesh.is_volume or not isinstance(req['wall_regions'], list):
+            raise ValueError('局部重网格需要打印优先策略及可靠毫米体积')
+        from meshlib import mrmeshpy as mm, mrmeshnumpy as mn
+        from image_to_3d_print.geometry.local_thickening import thicken_measured_faces
+
+        def collision_pairs(vertices, faces):
+            triangles = np.asarray(faces, dtype=np.int32, order='C')
+            native = mn.meshFromFacesVerts(triangles, np.asarray(vertices, dtype=np.float64, order='C'),
+                                          duplicateNonManifoldVertices=False)
+            if not np.array_equal(np.sort(mn.getNumpyFaces(native.topology), axis=1), np.sort(triangles, axis=1)):
+                raise ValueError('原生工具改变了面编号，无法验证局部碰撞归属')
+            return [(int(pair.aFace), int(pair.bFace)) for pair in mm.findSelfCollidingTriangles(mm.MeshPart(native))]
+
+        out,facts=thicken_measured_faces(mesh,req['wall_regions'],req['min_wall'],req['phase'],collision_pairs)
+        facts['policy']=policy
+    elif req['phase']==1:
         out,facts=close_shells(mesh,folder,'wall05-components-v2' if print_first else policy)
         facts['policy']=policy
     else:

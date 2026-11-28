@@ -76,6 +76,9 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
             local_thickening = facts.get('offset_scope') == 'local_thin_walls'
             record['thickening_shape'] = check_thickening_shape(
                 baseline, candidate, min_view_iou=.93 if local_thickening else None)
+            if local_thickening and version != reference_version:
+                record['thickening_shape']['previous'] = check_thickening_shape(mesh, candidate, min_view_iou=.98)
+                record['thickening_shape']['accepted'] &= record['thickening_shape']['previous']['accepted']
     details=session.directory/'acceptance.json';details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     # 保存拒绝候选供诊断，禁止覆盖有效版本。
     file=session.directory/'candidate.glb';write_plain_glb(candidate,file,'mm')

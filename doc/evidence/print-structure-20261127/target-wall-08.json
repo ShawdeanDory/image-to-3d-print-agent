@@ -1,0 +1,484 @@
+{
+  "date": "2026-11-28",
+  "task_id": "60c9b2cf-783d-497b-8633-c7c8a3e93db4",
+  "source_sha256": "461bbbe18f80ce855128ccf40205b5682d5ed59fbdb7513c72bdf7403cfcfbdc",
+  "baseline": {
+    "triangles": 446500,
+    "self_intersection_faces": 226,
+    "thin_faces": 218317
+  },
+  "directed_intersection_repair": {
+    "source_sha256": "461bbbe18f80ce855128ccf40205b5682d5ed59fbdb7513c72bdf7403cfcfbdc",
+    "base_pairs": 326,
+    "affected_pairs_before": 310,
+    "trials": [
+      {
+        "trial": 1,
+        "pair_count": 230,
+        "affected_pairs": 215,
+        "geometry_accepted": true,
+        "changed_vertices": 417,
+        "max_mm": 0.08000429779766814
+      },
+      {
+        "trial": 2,
+        "pair_count": 222,
+        "affected_pairs": 209,
+        "geometry_accepted": true,
+        "changed_vertices": 417,
+        "max_mm": 0.16000421948732707
+      }
+    ],
+    "selected": {
+      "trial": 2,
+      "pair_count": 222,
+      "affected_pairs": 209,
+      "geometry_accepted": true,
+      "changed_vertices": 417,
+      "max_mm": 0.16000421948732707
+    }
+  },
+  "inspection_before_thickening": {
+    "self_intersection_faces": 159,
+    "thin_faces": 218279
+  },
+  "wall_first": {
+    "trials": [
+      {
+        "scale": 1.0,
+        "geometry_safe": true,
+        "native_collision_pairs": 222,
+        "changed_vertices": 24160,
+        "max_displacement_mm": 0.373183805677765,
+        "tested_rays": 542394,
+        "still_same_opposite_face": 425815,
+        "at_least_0p8_mm": 69022,
+        "at_least_0p5_mm": 261720,
+        "still_below_0p5_mm": 164095,
+        "unresolved_rays": 116579,
+        "median_mm_on_recovered_pairs": 0.5957750512123108
+      },
+      {
+        "scale": 0.65,
+        "geometry_safe": true,
+        "native_collision_pairs": 222,
+        "changed_vertices": 24172,
+        "max_displacement_mm": 0.24256947369054727,
+        "tested_rays": 542394,
+        "still_same_opposite_face": 460312,
+        "at_least_0p8_mm": 274,
+        "at_least_0p5_mm": 242707,
+        "still_below_0p5_mm": 217605,
+        "unresolved_rays": 82082,
+        "median_mm_on_recovered_pairs": 0.5127096904277801
+      },
+      {
+        "scale": 0.35,
+        "geometry_safe": true,
+        "native_collision_pairs": 222,
+        "changed_vertices": 24173,
+        "max_displacement_mm": 0.13061433198721775,
+        "tested_rays": 542394,
+        "still_same_opposite_face": 497624,
+        "at_least_0p8_mm": 8,
+        "at_least_0p5_mm": 55592,
+        "still_below_0p5_mm": 442032,
+        "unresolved_rays": 44770,
+        "median_mm_on_recovered_pairs": 0.4318609518766403
+      }
+    ],
+    "inspection": {
+      "mesh_version": "m_b3fde269dd144fad92627607",
+      "checks": [
+        {
+          "name": "finite_coordinates",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "name": "components",
+          "status": "pass",
+          "value": 1,
+          "threshold": 1
+        },
+        {
+          "name": "boundary_edges",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "non_manifold_edges",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "non_manifold_vertices",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "watertight",
+          "status": "pass",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "normals",
+          "status": "pass",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "self_intersection",
+          "status": "fail",
+          "value": 159,
+          "threshold": 0
+        },
+        {
+          "name": "wall_thickness",
+          "status": "fail",
+          "value": {
+            "thin_face_count": 165949
+          },
+          "threshold": 0.5
+        },
+        {
+          "name": "overhang",
+          "status": "warn",
+          "value": 73687,
+          "threshold": 45.0
+        },
+        {
+          "name": "dimensions",
+          "status": "pass",
+          "value": 0.49911176902242005,
+          "threshold": 1.5
+        },
+        {
+          "name": "build_volume",
+          "status": "pass",
+          "value": true,
+          "threshold": [
+            220.0,
+            220.0,
+            250.0
+          ]
+        },
+        {
+          "name": "bed_contact",
+          "status": "fail",
+          "value": false,
+          "threshold": 0.01
+        }
+      ]
+    }
+  },
+  "wall_bed_protected": {
+    "threshold_mm": 0.5,
+    "target_mm": 0.8,
+    "initial_median_mm": 0.3072839213371277,
+    "confirmed_faces": 117156,
+    "movable_vertices": 24184,
+    "trials": [
+      {
+        "scale": 1.0,
+        "geometry_safe": true,
+        "native_collision_pairs": 222,
+        "below_bed_displacements_removed": 62,
+        "changed_vertices": 24098,
+        "max_displacement_mm": 0.373183805677765,
+        "geometry": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.2929687616415322,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.232793390750885,
+            0.08421391248703003,
+            0.24456810972694143
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.93,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9587265673513806,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 31,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 0.9686994262174489,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "relative_to_current": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.2929687616415322,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.0,
+            0.0,
+            0.24456810972694143
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.98,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9861242647791846,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 32,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 0.9950959288722508,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "tested_rays": 542394,
+        "still_same_opposite_face": 426125,
+        "at_least_0p8_mm": 68946,
+        "at_least_0p5_mm": 260844,
+        "still_below_0p5_mm": 165281,
+        "unresolved_rays": 116269,
+        "median_mm_on_recovered_pairs": 0.5939429236412048
+      }
+    ],
+    "selected": {
+      "scale": 1.0,
+      "geometry_safe": true,
+      "native_collision_pairs": 222,
+      "below_bed_displacements_removed": 62,
+      "changed_vertices": 24098,
+      "max_displacement_mm": 0.373183805677765,
+      "geometry": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.08421391248703003,
+          0.24456810972694143
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9587265673513806,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9686994262174489,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_to_current": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.24456810972694143
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9861242647791846,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 32,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9950959288722508,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "tested_rays": 542394,
+      "still_same_opposite_face": 426125,
+      "at_least_0p8_mm": 68946,
+      "at_least_0p5_mm": 260844,
+      "still_below_0p5_mm": 165281,
+      "unresolved_rays": 116269,
+      "median_mm_on_recovered_pairs": 0.5939429236412048
+    },
+    "independent_inspection": {
+      "mesh_version": "m_3d1f92d922f64cffbf55fcba",
+      "checks": [
+        {
+          "name": "finite_coordinates",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "name": "components",
+          "status": "pass",
+          "value": 1,
+          "threshold": 1
+        },
+        {
+          "name": "boundary_edges",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "non_manifold_edges",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "non_manifold_vertices",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "name": "watertight",
+          "status": "pass",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "normals",
+          "status": "pass",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "self_intersection",
+          "status": "fail",
+          "value": 159,
+          "threshold": 0
+        },
+        {
+          "name": "wall_thickness",
+          "status": "fail",
+          "value": {
+            "thin_face_count": 166069
+          },
+          "threshold": 0.5
+        },
+        {
+          "name": "overhang",
+          "status": "warn",
+          "value": 73704,
+          "threshold": 45.0
+        },
+        {
+          "name": "dimensions",
+          "status": "pass",
+          "value": 0.24457871913909912,
+          "threshold": 1.5
+        },
+        {
+          "name": "build_volume",
+          "status": "pass",
+          "value": true,
+          "threshold": [
+            220.0,
+            220.0,
+            250.0
+          ]
+        },
+        {
+          "name": "bed_contact",
+          "status": "pass",
+          "value": true,
+          "threshold": 0.01
+        }
+      ]
+    }
+  },
+  "sample_constraints": {
+    "wall_samples_with_both_faces_entirely_locked": 93312,
+    "wall_samples_with_at_least_one_face_entirely_locked": 179105
+  },
+  "slicing": {
+    "version": "PrusaSlicer 2.9.6",
+    "profile": "fixtures/p0/demo_fdm_pla.ini",
+    "profile_sha256": "f3bd3380b2ea411cdb4a16d7db08f52457f99c82edc859931005b42a8e1d3c4a",
+    "layer_height_mm": 0.2,
+    "nozzle_mm": 0.4,
+    "automatic_support": true,
+    "baseline": {
+      "gcode_exported": true,
+      "layers": 754,
+      "last_z_mm": 150.0,
+      "extrusion_present": true,
+      "support_paths_present": true,
+      "perimeter_direction_errors": 10,
+      "logged_errors": 10,
+      "logged_warnings": 0
+    },
+    "intersection_only": {
+      "gcode_exported": true,
+      "layers": 754,
+      "last_z_mm": 150.0,
+      "extrusion_present": true,
+      "support_paths_present": true,
+      "perimeter_direction_errors": 10,
+      "logged_errors": 10,
+      "logged_warnings": 0
+    },
+    "wall_first": {
+      "gcode_exported": true,
+      "layers": 761,
+      "last_z_mm": 150.4,
+      "extrusion_present": true,
+      "support_paths_present": true,
+      "perimeter_direction_errors": 5,
+      "logged_errors": 5,
+      "logged_warnings": 0
+    },
+    "wall_bed_protected": {
+      "gcode_exported": true,
+      "layers": 757,
+      "last_z_mm": 150.2,
+      "extrusion_present": true,
+      "support_paths_present": true,
+      "perimeter_direction_errors": 12,
+      "logged_errors": 12,
+      "logged_warnings": 0
+    },
+    "wall_bed_protected_cli_exit": 0
+  },
+  "candidate_sha256": {
+    "target-08.glb": "d9bb15713031fa3e37e61ffaddbee1677b0c9a013d7669fdf71fa0abadfe5ab2",
+    "target-08.stl": "c15eef48d4d506995ec47485c6514559809f425fe3b98fe0cbf01dbf106d1cb9"
+  },
+  "result": "blocked",
+  "physical_print": "not_run",
+  "human_review": "pending"
+}

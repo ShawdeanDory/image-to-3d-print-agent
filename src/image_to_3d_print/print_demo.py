@@ -47,24 +47,32 @@ def gcode_summary(content,height,layer_height=None,supports=False):
 def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspection_config=None):
     wall = next((check for check in inspection.checks if check.name == 'wall_thickness'), None)
     print_first = config.policy == PRINT_FIRST_POLICY
-    self_intersects = any(check.name == 'self_intersection' and check.status == 'fail'
-                          for check in inspection.checks)
-    if print_first and not self_intersects and wall is not None and wall.status == 'fail':
-        from .geometry.local_thickening import thicken_measured_faces
-
+    intersections = next((check for check in inspection.checks if check.name == 'self_intersection'), None)
+    self_intersects = intersections is not None and intersections.status == 'fail'
+    stable_base = any(check.name == 'bed_contact' and check.status == 'pass' for check in inspection.checks)
+    wall_regions = None
+    # 首先给自交修补让路。后续可在有证据的闭合件上避开残余自交尝试薄区补片。
+    can_sample = intersections is None or intersections.status == 'pass' or (self_intersects and phase >= 3 and stable_base)
+    if print_first and can_sample and wall is not None and wall.status == 'fail':
         indices = wall.details.get('face_indices')
         if (not indices or not isinstance(indices, list)
                 or any(type(face) is not int or not 0 <= face < len(mesh.faces) for face in indices)
                 or not mesh.is_volume):
             raise ToolFailure('INVALID_ARGUMENT', '局部加厚需要闭合外向网格及同版薄壁面索引')
-        result = blender_call(inspection_config, 'thin_wall_samples', mesh, directory,
-                              {'face_indices': indices, 'min_wall_mm': min_wall, 'unit': 'mm'})
+        parameters = {'face_indices': indices, 'min_wall_mm': min_wall, 'unit': 'mm'}
+        if self_intersects:
+            excluded = intersections.details.get('face_indices')
+            if (not isinstance(excluded, list) or not excluded
+                    or any(type(face) is not int or not 0 <= face < len(mesh.faces) for face in excluded)):
+                raise ToolFailure('INVALID_ARGUMENT', '残余自交缺少同版面索引，保留输入版本')
+            parameters['excluded_face_indices'] = excluded
+        result = blender_call(inspection_config, 'thin_wall_samples', mesh, directory, parameters)
         regions = result.get('regions')
         if not isinstance(regions, list) or any(not isinstance(item, list) or len(item) != 2 for item in regions):
             raise ToolFailure('TOOL_UNAVAILABLE', 'Blender未返回有效局部壁厚证据')
-        candidate, facts = thicken_measured_faces(mesh, regions, min_wall, phase)
-        facts.update(policy=config.policy, blender_version=result['blender_version'])
-        return candidate, facts
+        if regions or not self_intersects:
+            wall_regions = regions
+            sampler_version = result['blender_version']
 
     if os.name!='posix' or not config.native_python.is_file():raise ToolFailure('TOOL_UNAVAILABLE','打印修复需要已配置的Linux原生工具')
     input=directory/'input.npz';output=directory/'output.npz';np.savez(input,vertices=mesh.vertices,faces=mesh.faces)
@@ -73,6 +81,7 @@ def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspectio
         'thin':not print_first and states.get('wall_thickness')=='fail',
         'bed':states.get('bed_contact')=='fail','height':height,'min_wall':min_wall}
     if config.policy!='legacy':request['policy']=config.policy
+    if wall_regions is not None:request['wall_regions']=wall_regions
     file=directory/'request.json';file.write_text(json.dumps(request),encoding='utf-8')
     worker=Path(__file__).resolve().parents[2]/'scripts/tools/print_repair_worker.py'
     environment={**os.environ,'CUDA_VISIBLE_DEVICES':'','OMP_NUM_THREADS':'4'};environment.pop('PYTHONPATH',None);environment.pop('PYTHONHOME',None)
@@ -84,6 +93,7 @@ def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspectio
         except BaseException:stop_process_group(process);raise
     if code:raise ToolFailure('TOOL_UNAVAILABLE','原生打印修复失败，保留本轮日志和之前版本')
     facts=json.loads((directory/'native-result.json').read_text(encoding='utf-8'))
+    if wall_regions is not None:facts['blender_version']=sampler_version
     if config.policy!='legacy' and facts.get('policy')!=config.policy:
         raise ToolFailure('STATE_CONFLICT','原生修复回报的策略与本轮请求不一致')
     if facts['input_sha256']!=digest(input) or facts['output_sha256']!=digest(output):raise ToolFailure('STATE_CONFLICT','原生修复输入输出摘要不符')
