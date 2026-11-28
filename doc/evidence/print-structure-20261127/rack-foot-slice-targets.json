@@ -1,0 +1,1547 @@
+{
+  "source": {
+    "version": "web-foot-caps-b",
+    "stl_sha256": "95de32f10659ce70a4d1a73b86144dc1b0462f5fcc7ad09d9711a0e72729042d"
+  },
+  "selected": {
+    "folder": "foot-thin-bead-strip",
+    "stl_sha256": "ebc4070f528b935f4e84d2c1bc82afb2dcf901424cf1f5758035120a2467cb03",
+    "glb_sha256": "b4ac70c68edbf26b58060eab52bade7886cc19f2f61e631b714fe358fda338e1"
+  },
+  "slicer": {
+    "name": "PrusaSlicer 2.9.6",
+    "profile": "fixtures/p0/demo_fdm_pla.ini",
+    "export_arguments": "--loglevel 3 --load fixtures/p0/demo_fdm_pla.ini --support-material --export-gcode",
+    "baseline_direction_errors": 1,
+    "localized_logpoint": {
+      "endpoints_xy_mm": [
+        [
+          -23.144845119873047,
+          1.1931601766357423
+        ],
+        [
+          -23.161512119873045,
+          1.1969341766357422
+        ]
+      ],
+      "midpoint_xy_mm": [
+        -23.153178619873046,
+        1.1950471766357422
+      ],
+      "print_z_mm": 49.2,
+      "mesh_slice_z_mm": 49.1,
+      "endpoint_widths_mm": [
+        0.0,
+        0.0
+      ],
+      "inset": 3,
+      "nearest_sections": [
+        {
+          "distance_mm": 1.473072317673926,
+          "point_xy_mm": [
+            -22.603200244775287,
+            -0.17150536169641467
+          ],
+          "face": 104105,
+          "endpoints": [
+            [
+              -22.55341023001831,
+              -0.16275092515763295
+            ],
+            [
+              -22.603200244775287,
+              -0.17150536169641467
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.473072317673926,
+          "point_xy_mm": [
+            -22.603200244775287,
+            -0.17150536169641467
+          ],
+          "face": 108098,
+          "endpoints": [
+            [
+              -22.668116224925278,
+              -0.20602958681603825
+            ],
+            [
+              -22.603200244775287,
+              -0.17150536169641467
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4784839132852508,
+          "point_xy_mm": [
+            -23.294211668260957,
+            -0.2766947712293317
+          ],
+          "face": 104001,
+          "endpoints": [
+            [
+              -24.056089994841017,
+              -0.2036860328060413
+            ],
+            [
+              -23.291311418890153,
+              -0.27697269427857457
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4784867840230775,
+          "point_xy_mm": [
+            -23.291311418890153,
+            -0.27697269427857457
+          ],
+          "face": 104139,
+          "endpoints": [
+            [
+              -23.288438701253916,
+              -0.28713211603211136
+            ],
+            [
+              -23.291311418890153,
+              -0.27697269427857457
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4798773349900176,
+          "point_xy_mm": [
+            -22.646944530270524,
+            2.5856455993090397
+          ],
+          "face": 104228,
+          "endpoints": [
+            [
+              -22.646944530270524,
+              2.5856455993090397
+            ],
+            [
+              -22.811250838439033,
+              2.698933179949804
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4798773349900176,
+          "point_xy_mm": [
+            -22.646944530270524,
+            2.5856455993090397
+          ],
+          "face": 104227,
+          "endpoints": [
+            [
+              -22.646944530270524,
+              2.5856455993090397
+            ],
+            [
+              -22.48213238942618,
+              2.593919512132971
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.482667064474348,
+          "point_xy_mm": [
+            -22.668116224925278,
+            -0.20602958681603825
+          ],
+          "face": 108091,
+          "endpoints": [
+            [
+              -22.768354210257616,
+              -0.39375301164266385
+            ],
+            [
+              -22.668116224925278,
+              -0.20602958681603825
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4832501775844578,
+          "point_xy_mm": [
+            -23.372361846570435,
+            2.6620133665797527
+          ],
+          "face": 102902,
+          "endpoints": [
+            [
+              -23.372361846570435,
+              2.6620133665797527
+            ],
+            [
+              -24.297200363328365,
+              2.6614053778083364
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4832501775844578,
+          "point_xy_mm": [
+            -23.372361846570435,
+            2.6620133665797527
+          ],
+          "face": 108659,
+          "endpoints": [
+            [
+              -23.244472060102357,
+              2.738999298398312
+            ],
+            [
+              -23.372361846570435,
+              2.6620133665797527
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.4843644453780998,
+          "point_xy_mm": [
+            -22.55341023001831,
+            -0.16275092515763295
+          ],
+          "face": 104000,
+          "endpoints": [
+            [
+              -21.33332075984534,
+              -0.14384988706559854
+            ],
+            [
+              -22.55341023001831,
+              -0.16275092515763295
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.488338249602065,
+          "point_xy_mm": [
+            -23.288438701253916,
+            -0.2871321160321114
+          ],
+          "face": 104041,
+          "endpoints": [
+            [
+              -23.288438701253916,
+              -0.2871321160321114
+            ],
+            [
+              -23.497394708749255,
+              -0.48325854781065053
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.542267071126246,
+          "point_xy_mm": [
+            -22.811250838439033,
+            2.698933179949804
+          ],
+          "face": 86622,
+          "endpoints": [
+            [
+              -22.8729016394121,
+              2.762127719351437
+            ],
+            [
+              -22.811250838439033,
+              2.698933179949804
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.5466488439604007,
+          "point_xy_mm": [
+            -23.244472060102357,
+            2.738999298398312
+          ],
+          "face": 103792,
+          "endpoints": [
+            [
+              -23.244472060102357,
+              2.738999298398312
+            ],
+            [
+              -23.26671695070543,
+              2.7732399286516682
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.5514982611709298,
+          "point_xy_mm": [
+            -22.48213238942618,
+            2.593919512132971
+          ],
+          "face": 104226,
+          "endpoints": [
+            [
+              -22.176617077311246,
+              2.5338895386994444
+            ],
+            [
+              -22.48213238942618,
+              2.593919512132971
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.5822715680577104,
+          "point_xy_mm": [
+            -23.26671695070543,
+            2.7732399286516682
+          ],
+          "face": 103793,
+          "endpoints": [
+            [
+              -23.347470192123538,
+              2.8065473581019154
+            ],
+            [
+              -23.26671695070543,
+              2.7732399286516682
+            ]
+          ]
+        },
+        {
+          "distance_mm": 1.591947427880212,
+          "point_xy_mm": [
+            -22.8729016394121,
+            2.762127719351437
+          ],
+          "face": 104251,
+          "endpoints": [
+            [
+              -22.8729016394121,
+              2.762127719351437
+            ],
+            [
+              -22.982395860856137,
+              2.949160732098925
+            ]
+          ]
+        }
+      ]
+    },
+    "baseline_neighborhood": [
+      {
+        "print_z_mm": 49.0,
+        "raw_section_area_mm2": 21.451250000000005,
+        "extrusion_segments_over_window": 100,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.2,
+        "raw_section_area_mm2": 22.538750000000004,
+        "extrusion_segments_over_window": 127,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.4,
+        "raw_section_area_mm2": 23.152500000000003,
+        "extrusion_segments_over_window": 143,
+        "uncovered_patches": [
+          {
+            "area_mm2": 0.025625000000000005,
+            "xy_mm": [
+              -23.028788375970606,
+              2.8462666888308648
+            ]
+          }
+        ]
+      }
+    ],
+    "single_smoothing_test": [
+      {
+        "print_z_mm": 49.0,
+        "raw_section_area_mm2": 21.501250000000002,
+        "extrusion_segments_over_window": 97,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.2,
+        "raw_section_area_mm2": 22.590000000000003,
+        "extrusion_segments_over_window": 132,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.4,
+        "raw_section_area_mm2": 23.176875000000006,
+        "extrusion_segments_over_window": 153,
+        "uncovered_patches": []
+      }
+    ],
+    "final_neighborhood": [
+      {
+        "print_z_mm": 49.0,
+        "raw_section_area_mm2": 21.501250000000002,
+        "extrusion_segments_over_window": 97,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.2,
+        "raw_section_area_mm2": 22.590000000000003,
+        "extrusion_segments_over_window": 132,
+        "uncovered_patches": []
+      },
+      {
+        "print_z_mm": 49.4,
+        "raw_section_area_mm2": 23.176875000000006,
+        "extrusion_segments_over_window": 153,
+        "uncovered_patches": []
+      }
+    ]
+  },
+  "thin_island_screen": {
+    "object_layers_searched": 750,
+    "sample_pitch_mm": 0.1,
+    "min_detected_island_area_mm2": 0.06000000000000001,
+    "max_detected_island_area_mm2": 2.5000000000000004,
+    "single_layer_candidate_count": 278,
+    "rows_present_in_three_z_samples": 22,
+    "confirmed_sample_count": 23,
+    "coverage_baseline": "0.025 mm raster of baseline material without nearby model extrusion, excluding supports and skirt",
+    "comparison": [
+      {
+        "z_mm": 3.4,
+        "xy_mm": [
+          -44.49843902587893,
+          -15.66494560241699
+        ],
+        "original_uncovered_mm2": 0.2593750000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.3710843373493976,
+            "bead_proximity_0p05_mm": 0.43855421686746987
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.20963855421686747,
+            "bead_proximity_0p05_mm": 0.27710843373493976
+          }
+        ]
+      },
+      {
+        "z_mm": 3.6,
+        "xy_mm": [
+          -44.51406402587892,
+          -15.81494560241699
+        ],
+        "original_uncovered_mm2": 0.13062500000000002,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.0861244019138756,
+            "bead_proximity_0p05_mm": 0.16267942583732056
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.3062200956937799,
+            "bead_proximity_0p05_mm": 0.37320574162679426
+          }
+        ]
+      },
+      {
+        "z_mm": 3.8,
+        "xy_mm": [
+          -44.5140640258789,
+          -15.964945602416991
+        ],
+        "original_uncovered_mm2": 0.06000000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.6875,
+            "bead_proximity_0p05_mm": 0.7708333333333334
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.8541666666666666,
+            "bead_proximity_0p05_mm": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "z_mm": 7.8,
+        "xy_mm": [
+          23.3359359741211,
+          -0.46494560241698935
+        ],
+        "original_uncovered_mm2": 0.05875000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.3723404255319149,
+            "bead_proximity_0p05_mm": 0.574468085106383
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.3723404255319149,
+            "bead_proximity_0p05_mm": 0.574468085106383
+          }
+        ]
+      },
+      {
+        "z_mm": 8.0,
+        "xy_mm": [
+          23.343078831263956,
+          -0.47923131670270386
+        ],
+        "original_uncovered_mm2": 0.07500000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.3333333333333333,
+            "bead_proximity_0p05_mm": 0.475
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.3333333333333333,
+            "bead_proximity_0p05_mm": 0.475
+          }
+        ]
+      },
+      {
+        "z_mm": 8.0,
+        "xy_mm": [
+          22.885935974121097,
+          -0.014945602416990056
+        ],
+        "original_uncovered_mm2": 0.04375000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.4714285714285714,
+            "bead_proximity_0p05_mm": 0.6428571428571429
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.4714285714285714,
+            "bead_proximity_0p05_mm": 0.6428571428571429
+          }
+        ]
+      },
+      {
+        "z_mm": 8.2,
+        "xy_mm": [
+          23.385935974121097,
+          -0.49827893575032317
+        ],
+        "original_uncovered_mm2": 0.08562500000000002,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.8613138686131386,
+            "bead_proximity_0p05_mm": 0.9197080291970803
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.8613138686131386,
+            "bead_proximity_0p05_mm": 0.9197080291970803
+          }
+        ]
+      },
+      {
+        "z_mm": 8.2,
+        "xy_mm": [
+          22.885935974121097,
+          -0.014945602416990056
+        ],
+        "original_uncovered_mm2": 0.05937500000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.8736842105263158,
+            "bead_proximity_0p05_mm": 0.9263157894736842
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.8736842105263158,
+            "bead_proximity_0p05_mm": 0.9263157894736842
+          }
+        ]
+      },
+      {
+        "z_mm": 8.4,
+        "xy_mm": [
+          22.8859359741211,
+          -0.06494560241699025
+        ],
+        "original_uncovered_mm2": 0.06750000000000002,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.8333333333333334,
+            "bead_proximity_0p05_mm": 0.8981481481481481
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.8333333333333334,
+            "bead_proximity_0p05_mm": 0.8981481481481481
+          }
+        ]
+      },
+      {
+        "z_mm": 8.6,
+        "xy_mm": [
+          22.898435974121092,
+          -0.08994560241699023
+        ],
+        "original_uncovered_mm2": 0.07375000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.847457627118644,
+            "bead_proximity_0p05_mm": 0.8983050847457628
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.847457627118644,
+            "bead_proximity_0p05_mm": 0.8983050847457628
+          }
+        ]
+      },
+      {
+        "z_mm": 9.0,
+        "xy_mm": [
+          22.885935974121097,
+          -0.10939004686143466
+        ],
+        "original_uncovered_mm2": 0.08437500000000002,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.8592592592592593,
+            "bead_proximity_0p05_mm": 0.9111111111111111
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.8592592592592593,
+            "bead_proximity_0p05_mm": 0.9111111111111111
+          }
+        ]
+      },
+      {
+        "z_mm": 15.2,
+        "xy_mm": [
+          -13.714064025878908,
+          27.83505439758301
+        ],
+        "original_uncovered_mm2": 0.06375000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.2549019607843137,
+            "bead_proximity_0p05_mm": 0.4117647058823529
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.2549019607843137,
+            "bead_proximity_0p05_mm": 0.4117647058823529
+          }
+        ]
+      },
+      {
+        "z_mm": 15.4,
+        "xy_mm": [
+          -14.04739735921224,
+          27.801721064249676
+        ],
+        "original_uncovered_mm2": 0.22062500000000004,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.6515580736543909,
+            "bead_proximity_0p05_mm": 0.7393767705382436
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.6515580736543909,
+            "bead_proximity_0p05_mm": 0.7393767705382436
+          }
+        ]
+      },
+      {
+        "z_mm": 15.6,
+        "xy_mm": [
+          -14.23628624810113,
+          27.754498842027445
+        ],
+        "original_uncovered_mm2": 0.31250000000000006,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.646,
+            "bead_proximity_0p05_mm": 0.722
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.646,
+            "bead_proximity_0p05_mm": 0.722
+          }
+        ]
+      },
+      {
+        "z_mm": 18.0,
+        "xy_mm": [
+          -42.832582544397425,
+          -14.09827893575033
+        ],
+        "original_uncovered_mm2": 0.28937500000000005,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9330453563714903,
+            "bead_proximity_0p05_mm": 0.9611231101511879
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9330453563714903,
+            "bead_proximity_0p05_mm": 0.9611231101511879
+          }
+        ]
+      },
+      {
+        "z_mm": 18.2,
+        "xy_mm": [
+          -42.90818167293772,
+          -14.176710308299342
+        ],
+        "original_uncovered_mm2": 0.3506250000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.964349376114082,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.964349376114082,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      },
+      {
+        "z_mm": 18.4,
+        "xy_mm": [
+          -43.17977831159318,
+          -14.316374173845563
+        ],
+        "original_uncovered_mm2": 0.3631250000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9759036144578314,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9759036144578314,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      },
+      {
+        "z_mm": 118.2,
+        "xy_mm": [
+          1.335935974121094,
+          6.535054397583009
+        ],
+        "original_uncovered_mm2": 0.030000000000000006,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.4166666666666667,
+            "bead_proximity_0p05_mm": 0.625
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.4166666666666667,
+            "bead_proximity_0p05_mm": 0.625
+          }
+        ]
+      },
+      {
+        "z_mm": 128.8,
+        "xy_mm": [
+          -35.94656402587891,
+          7.57755439758301
+        ],
+        "original_uncovered_mm2": 0.4075000000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9478527607361963,
+            "bead_proximity_0p05_mm": 0.9984662576687117
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9478527607361963,
+            "bead_proximity_0p05_mm": 0.9984662576687117
+          }
+        ]
+      },
+      {
+        "z_mm": 129.0,
+        "xy_mm": [
+          -35.95252556434044,
+          7.527362089890701
+        ],
+        "original_uncovered_mm2": 0.3781250000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9603305785123967,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9603305785123967,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      },
+      {
+        "z_mm": 129.2,
+        "xy_mm": [
+          -35.98549259730747,
+          7.475054397583008
+        ],
+        "original_uncovered_mm2": 0.3481250000000001,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9676840215439856,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9676840215439856,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      },
+      {
+        "z_mm": 129.4,
+        "xy_mm": [
+          -35.97467008648496,
+          7.419902882431493
+        ],
+        "original_uncovered_mm2": 0.32312500000000005,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9613152804642167,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9613152804642167,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      },
+      {
+        "z_mm": 118.4,
+        "xy_mm": [
+          0.9327174,
+          6.5413043
+        ],
+        "original_uncovered_mm2": 0.14500000000000002,
+        "runs": [
+          {
+            "folder": "web-foot-caps-b",
+            "bead_coverage": 0.0,
+            "bead_proximity_0p05_mm": 0.0
+          },
+          {
+            "folder": "foot-thin-leaf-only",
+            "bead_coverage": 0.9870689655172413,
+            "bead_proximity_0p05_mm": 1.0
+          },
+          {
+            "folder": "foot-thin-bead-strip",
+            "bead_coverage": 0.9870689655172413,
+            "bead_proximity_0p05_mm": 1.0
+          }
+        ]
+      }
+    ],
+    "variant_scores": {
+      "web-foot-caps-b": {
+        "with_any_cover": 0,
+        "at_least_20_percent": 0,
+        "at_least_50_percent": 0,
+        "mean_coverage": 0.0
+      },
+      "foot-thin-small": {
+        "with_any_cover": 22,
+        "at_least_20_percent": 20,
+        "at_least_50_percent": 15,
+        "mean_coverage": 0.6542088540200806
+      },
+      "foot-thin-wide": {
+        "with_any_cover": 23,
+        "at_least_20_percent": 19,
+        "at_least_50_percent": 12,
+        "mean_coverage": 0.580440597097694
+      },
+      "foot-thin-retry": {
+        "with_any_cover": 23,
+        "at_least_20_percent": 21,
+        "at_least_50_percent": 16,
+        "mean_coverage": 0.6915243048581019
+      },
+      "foot-thin-retry2": {
+        "with_any_cover": 22,
+        "at_least_20_percent": 21,
+        "at_least_50_percent": 16,
+        "mean_coverage": 0.6903260075837264
+      },
+      "foot-thin-touch-up": {
+        "with_any_cover": 22,
+        "at_least_20_percent": 21,
+        "at_least_50_percent": 15,
+        "mean_coverage": 0.6839248115281541
+      },
+      "foot-thin-leaf-only": {
+        "with_any_cover": 23,
+        "at_least_20_percent": 22,
+        "at_least_50_percent": 16,
+        "mean_coverage": 0.7071102618795911
+      },
+      "foot-thin-bead-strip": {
+        "with_any_cover": 23,
+        "at_least_20_percent": 23,
+        "at_least_50_percent": 16,
+        "mean_coverage": 0.7169066348062885
+      }
+    }
+  },
+  "self_collision": {
+    "meshlib_bounds_near_samples": [
+      {
+        "xyz": [
+          -44.49843902587893,
+          -15.66494560241699,
+          3.3
+        ],
+        "nearest_pair_bounds_mm": 12.982443035670817,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -44.51406402587892,
+          -15.81494560241699,
+          3.5
+        ],
+        "nearest_pair_bounds_mm": 12.788731115418805,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -44.5140640258789,
+          -15.964945602416991,
+          3.6999999999999997
+        ],
+        "nearest_pair_bounds_mm": 12.596046338763058,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          23.3359359741211,
+          -0.46494560241698935,
+          7.7
+        ],
+        "nearest_pair_bounds_mm": 14.612862767840353,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          23.343078831263956,
+          -0.47923131670270386,
+          7.9
+        ],
+        "nearest_pair_bounds_mm": 14.49906311127218,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          22.885935974121097,
+          -0.014945602416990056,
+          7.9
+        ],
+        "nearest_pair_bounds_mm": 14.25487945083833,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          23.385935974121097,
+          -0.49827893575032317,
+          8.1
+        ],
+        "nearest_pair_bounds_mm": 14.383233688236777,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          22.885935974121097,
+          -0.014945602416990056,
+          8.1
+        ],
+        "nearest_pair_bounds_mm": 14.131423321564688,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          22.8859359741211,
+          -0.06494560241699025,
+          8.3
+        ],
+        "nearest_pair_bounds_mm": 14.047567766255082,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          22.898435974121092,
+          -0.08994560241699023,
+          8.5
+        ],
+        "nearest_pair_bounds_mm": 13.943958179981335,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          22.885935974121097,
+          -0.10939004686143466,
+          8.9
+        ],
+        "nearest_pair_bounds_mm": 13.729112220674754,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -13.714064025878908,
+          27.83505439758301,
+          15.1
+        ],
+        "nearest_pair_bounds_mm": 9.816358486015732,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -14.04739735921224,
+          27.801721064249676,
+          15.3
+        ],
+        "nearest_pair_bounds_mm": 9.73676197865443,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -14.23628624810113,
+          27.754498842027445,
+          15.5
+        ],
+        "nearest_pair_bounds_mm": 9.651933729103694,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -42.832582544397425,
+          -14.09827893575033,
+          17.9
+        ],
+        "nearest_pair_bounds_mm": 1.3153199876215036,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -42.90818167293772,
+          -14.176710308299342,
+          18.099999999999998
+        ],
+        "nearest_pair_bounds_mm": 1.4322319742804612,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -43.17977831159318,
+          -14.316374173845563,
+          18.299999999999997
+        ],
+        "nearest_pair_bounds_mm": 1.5564660740878862,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          1.335935974121094,
+          6.535054397583009,
+          118.10000000000001
+        ],
+        "nearest_pair_bounds_mm": 10.901043731299334,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -35.94656402587891,
+          7.57755439758301,
+          128.70000000000002
+        ],
+        "nearest_pair_bounds_mm": 13.232416119099453,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -35.95252556434044,
+          7.527362089890701,
+          128.9
+        ],
+        "nearest_pair_bounds_mm": 13.434135686983867,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -35.98549259730747,
+          7.475054397583008,
+          129.1
+        ],
+        "nearest_pair_bounds_mm": 13.641641145357855,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          -35.97467008648496,
+          7.419902882431493,
+          129.3
+        ],
+        "nearest_pair_bounds_mm": 13.84089446173638,
+        "within_0p5_mm": []
+      },
+      {
+        "xyz": [
+          0.9327174,
+          6.5413043,
+          118.3
+        ],
+        "nearest_pair_bounds_mm": 10.881412208677757,
+        "within_0p5_mm": []
+      }
+    ],
+    "localized_warning_in_neighborhood_of_known_collision": false
+  },
+  "local_touch_up": {
+    "patches": [
+      {
+        "patch": "continued_strip",
+        "center": [
+          -44.51,
+          -15.81,
+          3.5
+        ],
+        "radii": [
+          0.34,
+          0.78,
+          0.43
+        ],
+        "valid": true,
+        "old_pairs": 762,
+        "new_pairs": 762,
+        "same_outside": true,
+        "is_volume": true,
+        "accepted": true
+      },
+      {
+        "patch": "leaf_edge",
+        "center": [
+          1.32,
+          6.54,
+          118.22
+        ],
+        "radii": [
+          0.34,
+          0.34,
+          0.2
+        ],
+        "valid": true,
+        "old_pairs": 762,
+        "new_pairs": 762,
+        "same_outside": true,
+        "is_volume": true,
+        "accepted": true
+      }
+    ],
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2929687616415322,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.998,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 35,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 3,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": {
+      "accepted": true,
+      "method": "continuous_structure_gaps_v1",
+      "sample_pitch_mm": 0.5859375232830644,
+      "tolerance_mm": 2.5,
+      "missing": []
+    },
+    "created_candidate": true
+  },
+  "independent_mesh_inspection": {
+    "checks": [
+      {
+        "name": "finite_coordinates",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "components",
+        "status": "pass",
+        "value": 1
+      },
+      {
+        "name": "boundary_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_vertices",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "normals",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "self_intersection",
+        "status": "fail",
+        "value": 454
+      },
+      {
+        "name": "wall_thickness",
+        "status": "fail",
+        "value": {
+          "thin_face_count": 353048
+        }
+      },
+      {
+        "name": "overhang",
+        "status": "warn",
+        "value": 81851
+      },
+      {
+        "name": "dimensions",
+        "status": "pass",
+        "value": 5.9604644775390625e-06
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "bed_contact",
+        "status": "pass",
+        "value": true
+      }
+    ],
+    "verdict": "blocked"
+  },
+  "geometry_and_slicer_audit": {
+    "folder": "foot-thin-bead-strip",
+    "changed_triangles": 1434,
+    "topology_unchanged": false,
+    "coordinate_bounds_of_changed_faces_mm": [
+      [
+        -44.85,
+        -17.32516,
+        2.40299
+      ],
+      [
+        24.46517,
+        28.1373,
+        130.69002
+      ]
+    ],
+    "max_vertex_move_mm": null,
+    "identical_faces_below_z_1p25_mm": 13101,
+    "stl_glb_max_delta_mm": 7.3909759521484375e-06,
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2929687616415322,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.998,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 35,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 0.9999607673898544,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 3,
+          "damaged_openings": []
+        }
+      }
+    },
+    "main_structure": {
+      "accepted": true,
+      "method": "continuous_structure_gaps_v1",
+      "sample_pitch_mm": 0.5859375232830644,
+      "tolerance_mm": 2.5,
+      "missing": []
+    },
+    "layers": 758,
+    "last_z_mm": 150.0,
+    "support_blocks": 20050,
+    "slicer_exit_code": 0,
+    "slicer_error_lines": 0,
+    "direction_errors": 0
+  },
+  "foot_first_layer_comparison": [
+    {
+      "foot": "左前",
+      "before": {
+        "coverage": [
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365
+        ],
+        "estimated_first_layer_core_coverage": 0.813755613330182
+      },
+      "after": {
+        "coverage": [
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365
+        ],
+        "estimated_first_layer_core_coverage": 0.813755613330182
+      }
+    },
+    {
+      "foot": "右前",
+      "before": {
+        "coverage": [
+          0.9988412514484357,
+          0.9989571263035921,
+          0.9989571263035921,
+          0.9990730011587485
+        ],
+        "estimated_first_layer_core_coverage": 0.8153737326102334
+      },
+      "after": {
+        "coverage": [
+          0.9988412514484357,
+          0.9989571263035921,
+          0.9989571263035921,
+          0.9990730011587485
+        ],
+        "estimated_first_layer_core_coverage": 0.8153737326102334
+      }
+    },
+    {
+      "foot": "左后",
+      "before": {
+        "coverage": [
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9925464456558015
+        ],
+        "estimated_first_layer_core_coverage": 0.8182748039549949
+      },
+      "after": {
+        "coverage": [
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9925464456558015
+        ],
+        "estimated_first_layer_core_coverage": 0.8182748039549949
+      }
+    },
+    {
+      "foot": "右后",
+      "before": {
+        "coverage": [
+          0.9902341582510266,
+          0.9904561091998668,
+          0.9907890356231273,
+          0.9910109865719676
+        ],
+        "estimated_first_layer_core_coverage": 0.8139877578780322
+      },
+      "after": {
+        "coverage": [
+          0.9902341582510266,
+          0.9904561091998668,
+          0.9907890356231273,
+          0.9910109865719676
+        ],
+        "estimated_first_layer_core_coverage": 0.8139877578780322
+      }
+    }
+  ],
+  "manual_review": "pending"
+}
