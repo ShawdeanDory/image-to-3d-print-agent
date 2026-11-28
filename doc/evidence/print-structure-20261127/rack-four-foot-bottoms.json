@@ -1,0 +1,620 @@
+{
+  "task_id": "99113354-5193-4761-96c9-fd47187cd9db",
+  "web_source_mesh_version": "m_01d6219ff7ad4f03b5bae0b4",
+  "web_source_sha256": "b6e7cc470343f6ca95db10bf1ba0aa2634c4d1841010866d1d1426d1c419b503",
+  "candidate_glb_sha256": "3dca9cb21b156cfef9ee59fdb6bb1dcc323ade61dbefe8933fa3a62903fca7d3",
+  "candidate_stl_sha256": "95de32f10659ce70a4d1a73b86144dc1b0462f5fcc7ad09d9711a0e72729042d",
+  "method": "MeshLib union of four small XY footprint caps in z 0.015 mm to 0.800 mm",
+  "first_layer_check": "G-code model extrusion only, skirt and support omitted; estimated coverage applies only to the center sampling area",
+  "section_pitch_mm": 0.15,
+  "section_heights_mm": [
+    0.1,
+    0.3,
+    0.5,
+    0.7
+  ],
+  "section_coverage": [
+    {
+      "foot": "左前",
+      "before": {
+        "coverage": [
+          0.0912455186769978,
+          0.07956516710998034,
+          0.07239505030646468,
+          0.06719093327165492
+        ],
+        "estimated_first_layer_core_coverage": 0.0
+      },
+      "after": {
+        "coverage": [
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365,
+          0.9886665895686365
+        ],
+        "estimated_first_layer_core_coverage": 0.813755613330182
+      }
+    },
+    {
+      "foot": "右前",
+      "before": {
+        "coverage": [
+          0.09606025492468134,
+          0.08122827346465816,
+          0.07728852838933951,
+          0.0757821552723059
+        ],
+        "estimated_first_layer_core_coverage": 0.0
+      },
+      "after": {
+        "coverage": [
+          0.9988412514484357,
+          0.9989571263035921,
+          0.9989571263035921,
+          0.9990730011587485
+        ],
+        "estimated_first_layer_core_coverage": 0.8153737326102334
+      }
+    },
+    {
+      "foot": "左后",
+      "before": {
+        "coverage": [
+          0.09934364222939147,
+          0.0799866503504283,
+          0.0736455668038714,
+          0.06975191901212593
+        ],
+        "estimated_first_layer_core_coverage": 0.0
+      },
+      "after": {
+        "coverage": [
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9924351985760373,
+          0.9925464456558015
+        ],
+        "estimated_first_layer_core_coverage": 0.8182748039549949
+      }
+    },
+    {
+      "foot": "右后",
+      "before": {
+        "coverage": [
+          0.08933525690822328,
+          0.07635112640106537,
+          0.07091332815447786,
+          0.0672511374986128
+        ],
+        "estimated_first_layer_core_coverage": 0.0
+      },
+      "after": {
+        "coverage": [
+          0.9902341582510266,
+          0.9904561091998668,
+          0.9907890356231273,
+          0.9910109865719676
+        ],
+        "estimated_first_layer_core_coverage": 0.8139877578780322
+      }
+    }
+  ],
+  "target_footprints": [
+    {
+      "foot": "左前",
+      "polygon_xy_mm": [
+        [
+          -44.72387795292308,
+          -25.856409175453432
+        ],
+        [
+          -44.72455458732178,
+          -12.442515229110809
+        ],
+        [
+          -54.66880573072611,
+          -12.415320597957399
+        ],
+        [
+          -57.54330769795024,
+          -12.567861324868678
+        ],
+        [
+          -58.45032338397283,
+          -12.720605825457458
+        ],
+        [
+          -58.90486880088718,
+          -13.172962948454375
+        ],
+        [
+          -58.929731279975044,
+          -20.89958631717629
+        ],
+        [
+          -58.75507185248578,
+          -25.126919973883602
+        ],
+        [
+          -58.60239325777391,
+          -25.57838173309787
+        ],
+        [
+          -58.45085450528674,
+          -25.72914373977089
+        ],
+        [
+          -55.57675656892013,
+          -25.88497428170165
+        ]
+      ]
+    },
+    {
+      "foot": "右前",
+      "polygon_xy_mm": [
+        [
+          44.72544253680797,
+          -12.591176075893364
+        ],
+        [
+          44.727871392026714,
+          -25.862133466179458
+        ],
+        [
+          52.565350891243675,
+          -26.034219040014246
+        ],
+        [
+          53.92643728712246,
+          -26.0349827825774
+        ],
+        [
+          58.15655261127479,
+          -25.876033643038117
+        ],
+        [
+          58.45856837130006,
+          -25.72473092044454
+        ],
+        [
+          58.9138741519955,
+          -24.820703394913625
+        ],
+        [
+          58.91761794527243,
+          -13.632766000180473
+        ],
+        [
+          58.7645362469765,
+          -13.029868135702001
+        ],
+        [
+          58.61267924065721,
+          -12.72830658693675
+        ],
+        [
+          57.40554014122834,
+          -12.573354092381365
+        ],
+        [
+          47.73362467883761,
+          -12.431547925265763
+        ],
+        [
+          45.92831050854315,
+          -12.437315900070441
+        ]
+      ]
+    },
+    {
+      "foot": "左后",
+      "polygon_xy_mm": [
+        [
+          -44.73065892221435,
+          14.034578856760264
+        ],
+        [
+          -44.72403153795506,
+          27.456657793302316
+        ],
+        [
+          -44.87468264175872,
+          27.607682770072604
+        ],
+        [
+          -45.17564481853501,
+          27.759118412368657
+        ],
+        [
+          -53.171830370600915,
+          27.934916220253555
+        ],
+        [
+          -56.502269697340516,
+          27.928444958667367
+        ],
+        [
+          -58.31356130904717,
+          27.77096765650508
+        ],
+        [
+          -58.616114322591486,
+          27.4686991130098
+        ],
+        [
+          -58.76795591063852,
+          27.166890210565423
+        ],
+        [
+          -58.9280009412417,
+          24.903122948413962
+        ],
+        [
+          -58.90958839355302,
+          14.32597303770963
+        ],
+        [
+          -58.75848820164823,
+          14.17521505900006
+        ],
+        [
+          -58.45669605743757,
+          14.024055324685355
+        ],
+        [
+          -55.89199928172146,
+          13.867458498273379
+        ],
+        [
+          -46.53603152827599,
+          13.879376999095905
+        ]
+      ]
+    },
+    {
+      "foot": "右后",
+      "polygon_xy_mm": [
+        [
+          44.87945832518931,
+          27.614063484937184
+        ],
+        [
+          44.87535028161519,
+          14.041311642006324
+        ],
+        [
+          45.62724172069894,
+          13.88867994000277
+        ],
+        [
+          58.3108897777122,
+          13.876917530681455
+        ],
+        [
+          58.76360958660337,
+          14.029072885761062
+        ],
+        [
+          58.91484386296182,
+          14.180139476326286
+        ],
+        [
+          59.06843612147481,
+          14.93360793130048
+        ],
+        [
+          59.07483263951515,
+          16.441582818207493
+        ],
+        [
+          58.90845003871553,
+          27.774810590339104
+        ],
+        [
+          58.60663165029514,
+          27.925984690835634
+        ],
+        [
+          52.56638215757329,
+          27.93437788133563
+        ],
+        [
+          45.03018049980634,
+          27.764890003790306
+        ]
+      ]
+    }
+  ],
+  "extra_xy_overlap_mm": 0.13,
+  "before_web_inspection": {
+    "thin_faces": 354182,
+    "self_intersection_faces": 454,
+    "threshold_mm": 0.5
+  },
+  "repair": {
+    "feet": [
+      {
+        "foot": "左前",
+        "before_pairs": 762,
+        "valid_union": true,
+        "after_pairs": 762,
+        "is_volume": true,
+        "accepted": true,
+        "watertight": true,
+        "winding": true,
+        "pad_volume": true,
+        "changed_outside": [
+          0,
+          0
+        ],
+        "source": true,
+        "points_in_region": 746
+      },
+      {
+        "foot": "右前",
+        "before_pairs": 762,
+        "valid_union": true,
+        "after_pairs": 762,
+        "is_volume": true,
+        "accepted": true,
+        "watertight": true,
+        "winding": true,
+        "pad_volume": true,
+        "changed_outside": [
+          0,
+          0
+        ],
+        "source": true,
+        "points_in_region": 875
+      },
+      {
+        "foot": "左后",
+        "before_pairs": 762,
+        "valid_union": true,
+        "after_pairs": 762,
+        "is_volume": true,
+        "accepted": true,
+        "watertight": true,
+        "winding": true,
+        "pad_volume": true,
+        "changed_outside": [
+          0,
+          0
+        ],
+        "source": true,
+        "points_in_region": 878
+      },
+      {
+        "foot": "右后",
+        "before_pairs": 762,
+        "valid_union": true,
+        "after_pairs": 762,
+        "is_volume": true,
+        "accepted": true,
+        "watertight": true,
+        "winding": true,
+        "pad_volume": true,
+        "changed_outside": [
+          0,
+          0
+        ],
+        "source": true,
+        "points_in_region": 771
+      }
+    ],
+    "cap_floor_mm": 0.015,
+    "initial_faces": 419998,
+    "final_faces": 423596,
+    "all_feet_accepted": true,
+    "removed_faces_outside": 0,
+    "added_faces_outside": 0,
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2929687616415322,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.11254885792732239,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.93,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9999792088265461,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 35,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 0.9998429987243647,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 3,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": {
+      "accepted": true,
+      "method": "continuous_structure_gaps_v1",
+      "sample_pitch_mm": 0.5859375232830644,
+      "tolerance_mm": 2.5,
+      "missing": []
+    },
+    "readback_is_volume": true
+  },
+  "independent_full_inspection": {
+    "checks": [
+      {
+        "name": "finite_coordinates",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "components",
+        "status": "pass",
+        "value": 1
+      },
+      {
+        "name": "boundary_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_vertices",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "normals",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "self_intersection",
+        "status": "fail",
+        "value": 454
+      },
+      {
+        "name": "wall_thickness",
+        "status": "fail",
+        "value": {
+          "thin_face_count": 352926
+        }
+      },
+      {
+        "name": "overhang",
+        "status": "warn",
+        "value": 81651
+      },
+      {
+        "name": "dimensions",
+        "status": "pass",
+        "value": 5.9604644775390625e-06
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "bed_contact",
+        "status": "pass",
+        "value": true
+      }
+    ],
+    "verdict": "blocked"
+  },
+  "slicer": "PrusaSlicer 2.9.6",
+  "slicer_arguments": "--loglevel 5 --load fixtures/p0/demo_fdm_pla.ini --support-material --export-gcode",
+  "unchanged_direction_warning": {
+    "layer_index": 245,
+    "basis": "same-thread perimeter trace before and after"
+  },
+  "readback_and_slicing": {
+    "before": {
+      "exit": 0,
+      "support_blocks": 20116,
+      "layers": 758,
+      "first_z": 0.2,
+      "last_z": 150.0,
+      "direction_warnings": 1,
+      "error_lines": 1
+    },
+    "after": {
+      "exit": 0,
+      "support_blocks": 20042,
+      "layers": 758,
+      "first_z": 0.2,
+      "last_z": 150.0,
+      "direction_warnings": 1,
+      "error_lines": 1
+    },
+    "material_before": {
+      "materials": 1,
+      "textures": 2,
+      "images": 2
+    },
+    "material_after": {
+      "materials": 0,
+      "textures": 0,
+      "images": 0
+    },
+    "same_triangles": true,
+    "readback_max_difference_mm": 7.3909759521484375e-06,
+    "feet": [
+      {
+        "xy": [
+          -55.38409090909091,
+          -19.306818181818183
+        ],
+        "sampled_floor_thickness_mm": [
+          0.785,
+          0.785,
+          0.785,
+          0.785,
+          0.785
+        ]
+      },
+      {
+        "xy": [
+          53.75192307692306,
+          -18.751923076923077
+        ],
+        "sampled_floor_thickness_mm": [
+          0.785,
+          0.785,
+          0.785,
+          0.785,
+          0.785
+        ]
+      },
+      {
+        "xy": [
+          -53.485,
+          22.015
+        ],
+        "sampled_floor_thickness_mm": [
+          0.785,
+          0.785,
+          0.785,
+          0.785,
+          0.785
+        ]
+      },
+      {
+        "xy": [
+          53.7125,
+          20.037499999999998
+        ],
+        "sampled_floor_thickness_mm": [
+          0.785,
+          0.785,
+          0.785,
+          0.785,
+          0.785
+        ]
+      }
+    ]
+  },
+  "rejected_variants": [
+    "Prior offline mesh: strict union trials rejected as volume, collision, or local geometry guards failed.",
+    "Web mesh first sequential variant rejected because resetting prior union vertices changed already accepted seams."
+  ],
+  "deployment": "not_run",
+  "physical_print": "not_run",
+  "manual_review": "pending"
+}
