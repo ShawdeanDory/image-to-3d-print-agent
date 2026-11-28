@@ -8,7 +8,7 @@ from ..tools import ToolFailure,ToolSession
 from ..print_config import PRINT_FIRST_ATTEMPTS, PRINT_FIRST_POLICY
 
 
-def repair_copy(root,run,version,reference_version,phase,inspection,height,min_wall,config):
+def repair_copy(root,run,version,reference_version,phase,inspection,height,min_wall,config,inspection_config=None):
     from ..print_demo import native_call,shape_gate
     session=ToolSession(root,run,'repair',version)
     if config is None:raise ToolFailure('TOOL_UNAVAILABLE','未配置MeshFix/MeshLib打印副本工具')
@@ -36,8 +36,9 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
     if previous and source.parameters.get('print_copy_policy','legacy')!=config.policy:
         raise ToolFailure('STATE_CONFLICT','第二轮必须沿用第一轮打印修复政策')
     mesh=load_mesh(Path(root)/source.relative_path)
+    sampling_args = (inspection_config,) if print_first else ()
     try:
-        candidate,facts=native_call(mesh,session.directory,phase,config,inspection,height,min_wall)
+        candidate,facts=native_call(mesh,session.directory,phase,config,inspection,height,min_wall,*sampling_args)
     except (ToolFailure,OSError,ValueError) as exc:
         if (session.directory/'native.log').is_file():session.add('native_log',session.directory/'native.log','log')
         return session.fail(exc.code if isinstance(exc,ToolFailure) else 'TOOL_UNAVAILABLE',str(exc)[:300],
@@ -57,6 +58,7 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
             ('pre_removal','before-component-removal.stl'),
             ('after_fusion','after-fusion.stl'),
             ('native_result','native-result.json'),
+            ('wall_samples','blender-result.json'),
             ('pre_local_removal','post-local-repair/before-component-removal.stl')):
         path=session.directory/name
         if path.is_file():session.add(label,path,'log')
@@ -69,8 +71,11 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         record.update(acceptance_basis='main_structure_and_print_inspection',
             main_structure={'original':structure,'previous':previous_structure,
                             'accepted':structure['accepted'] and previous_structure['accepted']})
-        if facts.get('offset_mm', 0) > 0:
-            record['thickening_shape'] = check_thickening_shape(baseline, candidate)
+        if (facts.get('offset_mm', 0) > 0 or facts.get('offset_scope') == 'zero_offset_topology'
+                or facts.get('surface_relaxed') or facts.get('bed_cut_method')):
+            local_thickening = facts.get('offset_scope') == 'local_thin_walls'
+            record['thickening_shape'] = check_thickening_shape(
+                baseline, candidate, min_view_iou=.93 if local_thickening else None)
     details=session.directory/'acceptance.json';details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     # 保存拒绝候选供诊断，禁止覆盖有效版本。
     file=session.directory/'candidate.glb';write_plain_glb(candidate,file,'mm')
@@ -82,7 +87,7 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
     if print_first and not record['main_structure']['accepted']:
         rejection = '候选缺失连续主结构，保留上一有效版本'
     elif 'thickening_shape' in record and not record['thickening_shape']['accepted']:
-        rejection = '加厚候选改变外形或封闭原有开口，保留上一有效版本'
+        rejection = '候选的外形变化或原有开口缩小超限，保留上一有效版本'
     if rejection:
         record['candidate_applied']=False
         details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')

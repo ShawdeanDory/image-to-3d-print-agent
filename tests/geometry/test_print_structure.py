@@ -73,3 +73,13 @@ def test_thickening_rejects_widespread_added_material():
     result = check_thickening_shape(reference, candidate)
     assert not result['accepted']
     assert result['views']['yz']['far_added_fraction'] > .03
+
+
+def test_local_thickening_has_an_iou_floor():
+    from image_to_3d_print.geometry.print_structure import check_thickening_shape
+
+    reference = trimesh.creation.box(extents=[30, 10, 30])
+    candidate = reference.copy()
+    candidate.apply_scale([1., .9, 1.])
+    assert check_thickening_shape(reference, candidate)['accepted']
+    assert not check_thickening_shape(reference, candidate, min_view_iou=.93)['accepted']

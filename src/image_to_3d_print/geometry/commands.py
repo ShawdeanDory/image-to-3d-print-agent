@@ -175,7 +175,7 @@ def dispatch(root,command,configuration:ToolConfiguration,cancel_event=None,*,hu
                 raise ToolFailure('STATE_CONFLICT','当前部署未启用该打印修复政策')
             if native_config is not None:native_config=native_config.model_copy(update={'policy':command.policy})
             return repair_copy(root,run,command.mesh_version,command.reference_version,command.phase,
-                command.inspection,command.height_mm,command.min_wall_mm,native_config)
+                command.inspection,command.height_mm,command.min_wall_mm,native_config,configuration.inspection)
         if op=='export_original_glb':return export_original(root,run,command.mesh_version)
         if op=='enhance_eye_texture':
             raise ToolFailure('TOOL_UNAVAILABLE','眼部与局部底色试用已按用户要求回退，使用原始GLB')

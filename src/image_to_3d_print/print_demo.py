@@ -9,7 +9,7 @@ import sys
 from uuid import uuid4
 import numpy as np
 import trimesh
-from .print_config import PrintRepairConfig as PrintDemoConfig
+from .print_config import PRINT_FIRST_POLICY, PrintRepairConfig as PrintDemoConfig
 from .schemas.common import ContractModel,PrinterProfile,MeshInspection
 from .schemas.task import ModelTaskRequest
 from .jobs.config import Settings
@@ -44,11 +44,33 @@ def gcode_summary(content,height,layer_height=None,supports=False):
         'last_z_mm':heights[-1] if heights else None,'has_extrusion_moves':extrusion,'physical_print':False}
 
 
-def native_call(mesh,directory,phase,config,inspection,height,min_wall):
+def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspection_config=None):
+    wall = next((check for check in inspection.checks if check.name == 'wall_thickness'), None)
+    print_first = config.policy == PRINT_FIRST_POLICY
+    self_intersects = any(check.name == 'self_intersection' and check.status == 'fail'
+                          for check in inspection.checks)
+    if print_first and not self_intersects and wall is not None and wall.status == 'fail':
+        from .geometry.local_thickening import thicken_measured_faces
+
+        indices = wall.details.get('face_indices')
+        if (not indices or not isinstance(indices, list)
+                or any(type(face) is not int or not 0 <= face < len(mesh.faces) for face in indices)
+                or not mesh.is_volume):
+            raise ToolFailure('INVALID_ARGUMENT', '局部加厚需要闭合外向网格及同版薄壁面索引')
+        result = blender_call(inspection_config, 'thin_wall_samples', mesh, directory,
+                              {'face_indices': indices, 'min_wall_mm': min_wall, 'unit': 'mm'})
+        regions = result.get('regions')
+        if not isinstance(regions, list) or any(not isinstance(item, list) or len(item) != 2 for item in regions):
+            raise ToolFailure('TOOL_UNAVAILABLE', 'Blender未返回有效局部壁厚证据')
+        candidate, facts = thicken_measured_faces(mesh, regions, min_wall, phase)
+        facts.update(policy=config.policy, blender_version=result['blender_version'])
+        return candidate, facts
+
     if os.name!='posix' or not config.native_python.is_file():raise ToolFailure('TOOL_UNAVAILABLE','打印修复需要已配置的Linux原生工具')
     input=directory/'input.npz';output=directory/'output.npz';np.savez(input,vertices=mesh.vertices,faces=mesh.faces)
     states={c.name:c.status for c in inspection.checks};request={'input':str(input),'output':str(output),
-        'native_paths':[str(p) for p in config.native_paths],'phase':phase,'thin':states.get('wall_thickness')=='fail',
+        'native_paths':[str(p) for p in config.native_paths],'phase':phase,
+        'thin':not print_first and states.get('wall_thickness')=='fail',
         'bed':states.get('bed_contact')=='fail','height':height,'min_wall':min_wall}
     if config.policy!='legacy':request['policy']=config.policy
     file=directory/'request.json';file.write_text(json.dumps(request),encoding='utf-8')
@@ -93,7 +115,8 @@ def prepare_demo(source,output,settings,config,height=120.,frame='y_up'):
         inspection=MeshInspection.model_validate(checked.tool.data['inspection']);history.append(inspection.model_dump(mode='json'))
         if inspection.ready_for_print or phase==2:break
         folder=session.directory/f'round-{phase+1}';folder.mkdir()
-        mesh=load_mesh(root/version.relative_path);candidate,facts=native_call(mesh,folder,phase+1,config,inspection,height,profile.min_wall_mm)
+        mesh=load_mesh(root/version.relative_path);candidate,facts=native_call(
+            mesh,folder,phase+1,config,inspection,height,profile.min_wall_mm,settings.tools.inspection)
         shape=shape_gate(source_mesh,candidate);record={'round':phase+1,'method':facts,'shape':shape};rounds.append(record)
         (folder/'acceptance.json').write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
         if not shape['accepted']:raise ToolFailure('INVALID_ARGUMENT','打印修复改变外形超出门槛；候选保留但不交付为通过')

@@ -11,11 +11,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'src'))
 from image_to_3d_print.geometry.print_components import finish_components,main_component,weld_stl_coordinates
 from image_to_3d_print.print_config import PRINT_FIRST_ATTEMPTS,PRINT_FIRST_POLICY
 
-# 包裹依次扩大半径并测试不同体素分辨率，较细体素用于顽固薄壁。
-PRINT_FIRST_OFFSETS = {
-    2: (.35,.2), 3: (.50,.2), 4: (.65,.2), 5: (.80,.2),
-    6: (.90,.15), 7: (1.0,.15), 8: (1.15,.2), 9: (2.10,.28),
-}
+# 打印优先的开壳只用零偏移重建，轮次仅改变采样分辨率。
+PRINT_FIRST_VOXELS = {2:.2, 3:.15, 4:.25, 5:.18, 6:.3, 7:.12, 8:.35, 9:.28}
 
 
 def close_shells(mesh,folder,policy='legacy'):
@@ -49,6 +46,58 @@ def close_shells(mesh,folder,policy='legacy'):
         'removed_external_components':[]}
 
 
+def prepare_print_first_surface(native, folder, bed, phase):
+    """保护薄表面的局部松弛和整实体截平，避免逐环填盖相互重叠。"""
+    from meshlib import mrmeshpy as mm
+
+    def collision_count(mesh):
+        return len(mm.findSelfCollidingTriangles(mm.MeshPart(mesh)))
+
+    before = collision_count(native)
+    count = before
+    facts = {'surface_collisions_before': before, 'surface_relaxed': False, 'bed_cut_mm': 0.}
+    if count:
+        trial = mm.Mesh(native)
+        options = mm.SelfIntersections.Settings()
+        options.method = mm.SelfIntersections.Settings.Method.Relax
+        options.maxExpand = 1
+        options.relaxIterations = min(12, 4 + phase)
+        options.mimicPatch = False
+        mm.localFixSelfIntersections(trial, options)
+        trial_count = collision_count(trial)
+        if trial_count < count and not mm.findRightBoundary(trial.topology):
+            native, count = trial, trial_count
+            facts['surface_relaxed'] = True
+    facts['surface_collisions_after_relax'] = count
+    if not bed:
+        return native, facts
+    if mm.findRightBoundary(native.topology):
+        facts['bed_cut_rejection'] = '开放表面不能可靠执行实体截平'
+        return native, facts
+    bounds = native.computeBoundingBox()
+    low = np.array([bounds.min.x, bounds.min.y, bounds.min.z], dtype=float)
+    high = np.array([bounds.max.x, bounds.max.y, bounds.max.z], dtype=float)
+    depth = min(.5, (high[2] - low[2]) * .1)
+    low += [-5., -5., depth]
+    high += 5.
+    clip = trimesh.creation.box(extents=high - low)
+    clip.apply_translation((high + low) / 2)
+    placeholder = folder/'bed-volume.stl'
+    clip.export(placeholder)
+    clipped = mm.boolean(native, mm.loadMesh(str(placeholder)), mm.BooleanOperation.Intersection)
+    if (not clipped.valid() or not clipped.mesh.topology.numValidFaces()
+            or mm.findRightBoundary(clipped.mesh.topology)):
+        facts['bed_cut_rejection'] = '实体截平未得到闭合结果'
+        return native, facts
+    clipped_count = collision_count(clipped.mesh)
+    facts['surface_collisions_after_clip'] = clipped_count
+    if clipped_count > before:
+        facts['bed_cut_rejection'] = '松弛与截平后的自交比输入更多，保留截平前版本'
+        return native, facts
+    facts.update(bed_cut_mm=depth, bed_cut_method='solid_intersection')
+    return clipped.mesh, facts
+
+
 def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open_mesh=False):
     from meshlib import mrmeshpy as mm
     print_first=policy==PRINT_FIRST_POLICY
@@ -64,18 +113,19 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
         open_mesh=not mesh.is_watertight
     file=folder/'input-mm.stl';mesh.export(file);native=mm.loadMesh(str(file))
     multiple=modern and main_component(mesh)[1]['component_count']>1
-    offset=thin or multiple or (print_first and (open_mesh or phase>2))
-    radius,voxel=PRINT_FIRST_OFFSETS[phase] if print_first else (min_wall/2+.1,.2 if modern else .35)
-    if not offset:radius=0.
     if print_first:
+        if thin:raise ValueError('薄壁必须走局部测量和加厚路径')
+        offset=open_mesh or multiple
         scale=max(.2,min(1.,height/100))
-        radius*=scale
-        voxel*=scale
-        if offset and thin:radius=max(radius,min_wall/2+.1)
+        radius,voxel=0.,PRINT_FIRST_VOXELS[phase]*scale
+    else:
+        offset=thin or multiple
+        radius,voxel=min_wall/2+.1 if offset else 0.,.2 if modern else .35
     facts={'algorithm':'MeshLib bounded offset/plane cut/local self-intersection repair',
         'offset_mm':radius,'voxel_mm':None,'bed_cut_mm':0.,'rebaked':False,'not_original_uv':True}
-    facts.update(policy=policy,offset_scope='whole_print_copy' if offset else 'none',
-        fusion_attempted=bool(multiple),degenerate_input_faces_removed=degenerate)
+    scope='zero_offset_topology' if print_first else 'whole_print_copy'
+    facts.update(policy=policy,offset_scope=scope if offset else 'none',
+        fusion_attempted=bool(multiple and offset),degenerate_input_faces_removed=degenerate)
     if offset:
         # 有限体素分辨率仍需最终厚度复检；不把偏移距离当成实测最小壁厚。
         requested_voxel=voxel
@@ -87,9 +137,6 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
             raise ValueError('有界包裹体素数量超限，保留输入及失败记录')
         params=mm.GeneralOffsetParameters();params.voxelSize=voxel
         params.signDetectionMode=mm.SignDetectionMode.HoleWindingRule;params.closeHolesInHoleWindingNumber=True
-        if print_first and phase>=5 and not open_mesh:
-            params.mode=mm.GeneralOffsetParameters.Mode.Smooth
-            params.signDetectionMode=mm.SignDetectionMode.OpenVDB
         native=mm.generalOffsetMesh(mm.MeshPart(native),radius,params)
         decimate=mm.DecimateSettings();decimate.maxError=.02 if policy=='wall05-components-v2' else .06
         decimate.maxDeletedFaces=max(0,native.topology.numValidFaces()-100000);mm.decimateMesh(native,decimate)
@@ -105,36 +152,25 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
         retained,components=finish_components(complete_mesh,folder,phase=2)
         facts['components']=components
         selected=folder/'retained-body.stl';retained.export(selected);native=mm.loadMesh(str(selected))
-    if print_first and phase>=5 and offset:
-        relaxation=mm.MeshRelaxParams()
-        relaxation.iterations=4*(min(phase,8)-4)
-        relaxation.limitNearInitial=True
-        relaxation.maxInitialDist=min(.5,.15*(phase-4))
-        if not mm.relaxKeepVolume(native,relaxation):raise ValueError('打印副本平滑未完成')
-        facts.update(relax_iterations=relaxation.iterations,relax_max_displacement_mm=relaxation.maxInitialDist)
-        if phase>=7:
-            remesh=mm.RemeshSettings()
-            remesh.targetEdgeLen=(.75 if phase==7 else 1.1)*scale
-            remesh.finalRelaxIters=3
-            remesh.finalRelaxNoShrinkage=True
-            if not mm.remesh(native,remesh):raise ValueError('打印副本三角面重采样未完成')
-            facts['remesh_target_edge_mm']=remesh.targetEdgeLen
-    if bed or offset:
+    if print_first:
+        native,surface=prepare_print_first_surface(native,folder,bed,phase)
+        facts.update(surface)
+    elif bed or offset:
         params=mm.TrimWithPlaneParams();params.plane=mm.Plane3f(mm.Vector3f(0,0,1),float(native.computeBoundingBox().min.z)+.5)
         mm.trimWithPlane(native,params)
         loops=mm.findRightBoundary(native.topology)
-        if not loops or (len(loops)!=1 and not print_first):raise ValueError('底部切口无法闭合')
+        if len(loops)!=1:raise ValueError('底部切口无法闭合')
         for loop in loops:mm.fillHole(native,loop[0])
         facts.update(bed_cut_mm=.5,bed_cut_loops=len(loops))
     intermediate=folder/'resampled.stl';mm.saveMesh(native,str(intermediate));result=trimesh.load(intermediate,force='mesh',process=False)
     result.apply_scale(height/result.extents[2]);result.apply_translation([0,0,-result.bounds[0,2]])
     scaled=folder/'scaled.stl';result.export(scaled);native=mm.loadMesh(str(scaled))
     before=len(mm.findSelfCollidingTriangles(mm.MeshPart(native)))
-    if before:
+    if before and not print_first:
         settings=mm.SelfIntersections.Settings();settings.method=mm.SelfIntersections.Settings.Method.CutAndFill
         settings.maxExpand=2;settings.relaxIterations=0;settings.mimicPatch=False
         mm.localFixSelfIntersections(native,settings)
-    after=len(mm.findSelfCollidingTriangles(mm.MeshPart(native)))
+    after=len(mm.findSelfCollidingTriangles(mm.MeshPart(native))) if before and not print_first else before
     facts.update(native_intersection_pairs_before=before,native_intersection_pairs_after=after)
     if after and not print_first:raise ValueError('局部切口修复后仍存在自交')
     final=folder/'native-final.stl';mm.saveMesh(native,str(final))
@@ -168,6 +204,8 @@ def main():
     data=np.load(source,allow_pickle=False);v=data['vertices'];f=data['faces']
     if v.ndim!=2 or v.shape[1]!=3 or not len(v) or not np.isfinite(v).all() or f.ndim!=2 or f.shape[1]!=3 or not 0<len(f)<=5000000 or f.min()<0 or f.max()>=len(v):raise ValueError('网格输入无效')
     mesh=trimesh.Trimesh(v,f,process=False)
+    if print_first and req['thin']:
+        raise ValueError('薄壁必须走局部测量和加厚路径')
     if req['phase']==1:
         out,facts=close_shells(mesh,folder,'wall05-components-v2' if print_first else policy)
         facts['policy']=policy

@@ -1,0 +1,101 @@
+{
+  "production_task": "60c9b2cf-783d-497b-8633-c7c8a3e93db4",
+  "baseline_mesh_version": "m_9ea0a410269940828328fd3a",
+  "new_model_calls": 0,
+  "baseline": {
+    "bed_cut_loops": 29,
+    "blender_self_intersection_faces": 901,
+    "thin_face_count": 200698
+  },
+  "meshlib_counts": {
+    "before_old_bed_cap": 496,
+    "old_after_loop_caps_before_self_repair": 2456,
+    "old_after_self_repair": 1402,
+    "local_relax": 321,
+    "after_solid_crop": 326
+  },
+  "candidate": {
+    "glb_sha256": "461bbbe18f80ce855128ccf40205b5682d5ed59fbdb7513c72bdf7403cfcfbdc",
+    "shape_accepted": true,
+    "views": {
+      "xz": {
+        "iou": 0.9671353327819614,
+        "checked_opening_count": 31,
+        "damaged_openings": []
+      },
+      "yz": {
+        "iou": 0.9702139431943932,
+        "checked_opening_count": 1,
+        "damaged_openings": []
+      }
+    },
+    "checks": [
+      {
+        "name": "non_manifold_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "self_intersection",
+        "status": "fail",
+        "value": 226
+      },
+      {
+        "name": "wall_thickness",
+        "status": "fail",
+        "value": {
+          "thin_face_count": 218317
+        }
+      },
+      {
+        "name": "bed_contact",
+        "status": "pass",
+        "value": true
+      }
+    ]
+  },
+  "flat_region_diagnostic": {
+    "0": {
+      "common_flat_source_samples": 29861,
+      "previous_indented_samples": 31,
+      "repaired_indented_samples": 32
+    },
+    "1": {
+      "common_flat_source_samples": 30456,
+      "previous_indented_samples": 36,
+      "repaired_indented_samples": 29
+    }
+  },
+  "discarded_revoxel": {
+    "voxel_mm": 0.35,
+    "blender_self_intersection_faces": 37,
+    "thin_face_count": 183062,
+    "bed_contact": "failed",
+    "flat_region_diagnostic": {
+      "0": {
+        "common_flat_source_samples": 29861,
+        "previous_indented_samples": 31,
+        "repaired_indented_samples": 124
+      },
+      "1": {
+        "common_flat_source_samples": 30456,
+        "previous_indented_samples": 36,
+        "repaired_indented_samples": 155
+      }
+    }
+  },
+  "windows_focused_tests_passed": 24,
+  "linux_native_nested_opening_test": "passed",
+  "production_release": {
+    "name": "solid_bed_crop_and_local_relax",
+    "files": 3,
+    "unchanged_tasks": 43,
+    "api": "started",
+    "worker": "started"
+  }
+}

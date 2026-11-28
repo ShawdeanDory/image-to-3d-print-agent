@@ -1,17 +1,59 @@
 """固定LinuxBlender后台：打印检测及受控简化；不用GPU。"""
 import argparse,importlib.util,json,math
 from pathlib import Path
+from random import Random
 import sys
 import bpy,bmesh
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+
+def measure_thin_regions(data):
+    """在同一三角面编号下量取薄壁证据，不把相邻外露面当作对壁。"""
+    vertices = [Vector(point) for point in data['vertices']]
+    faces = data['faces']
+    selected = set(data['parameters']['face_indices'])
+    threshold = data['parameters']['min_wall_mm'] - .00001
+    bias_mm = .0001
+    tree = BVHTree.FromPolygons(vertices, faces, all_triangles=True)
+    normals = []
+    for a, b, c in faces:
+        normal = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
+        normals.append(normal.normalized())
+    measured = {}
+    for index in sorted(selected):
+        a, b, c = (vertices[i] for i in faces[index])
+        normal = normals[index]
+        if not normal.length_squared:
+            continue
+        rng = Random(index)
+        for _ in range(6):
+            u, v = rng.uniform(.05, .95), rng.uniform(.05, .95)
+            if u + v > 1:
+                u, v = 1 - u, 1 - v
+            point = a + u * (b - a) + v * (c - a)
+            _, _, opposite, distance = tree.ray_cast(point - normal * bias_mm, -normal, threshold - bias_mm)
+            if opposite is None or opposite == index or opposite not in selected:
+                continue
+            thickness = distance + bias_mm
+            if not 0 < thickness < threshold or normal.dot(normals[opposite]) > -.35:
+                continue
+            for face in (index, opposite):
+                measured[face] = min(measured.get(face, thickness), thickness)
+    return [[face, measured[face]] for face in sorted(measured)]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export'],required=True)
+    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export','thin_wall_samples'],required=True)
     parser.add_argument('--input',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--addon-dir',type=Path,required=True)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     data=json.loads(args.input.read_text());parameters=data['parameters']
+    result={'operation':args.operation,'blender_version':'.'.join(map(str,bpy.app.version)), 'blender_build':bpy.app.build_hash.decode(), 'toolbox_revision':'b42d68627734cb18af0e6f41537063984313a284','gpu_used':False}
+    if args.operation=='thin_wall_samples':
+        result['regions']=measure_thin_regions(data)
+        args.output.write_text(json.dumps(result,allow_nan=False)+'\n',encoding='utf-8')
+        return
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     mesh=bpy.data.meshes.new('task_mesh')
     factor=.001 if parameters.get('unit')=='mm' else 1.
@@ -20,7 +62,6 @@ def main():
     obj.select_set(True);bpy.context.view_layer.objects.active=obj
     spec=importlib.util.spec_from_file_location('fixed_print_helpers',args.addon_dir/'object_print3d_utils/mesh_helpers.py')
     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
-    result={'operation':args.operation,'blender_version':'.'.join(map(str,bpy.app.version)), 'blender_build':bpy.app.build_hash.decode(), 'toolbox_revision':'b42d68627734cb18af0e6f41537063984313a284','gpu_used':False}
     if args.operation=='inspect':
         solid=bmesh.new();solid.from_mesh(mesh);solid.normal_update()
         result['solid_crosscheck']={'non_manifold_edges_including_boundary':sum(not edge.is_manifold for edge in solid.edges),

@@ -73,6 +73,23 @@ def test_native_v2_wraps_thin_plate_and_keeps_original(native,tmp_path):
     np.testing.assert_array_equal(source.vertices,before)
 
 
+def test_print_first_bed_crop_keeps_nested_opening(native, tmp_path):
+    from meshlib import mrmeshpy as mm
+
+    ring = trimesh.creation.annulus(r_min=3., r_max=5., height=12., sections=64)
+    file = tmp_path/'ring.stl'
+    ring.export(file)
+    result, facts = native.prepare_print_first_surface(mm.loadMesh(str(file)), tmp_path, True, 2)
+    assert facts['bed_cut_method'] == 'solid_intersection'
+    assert not mm.findRightBoundary(result.topology)
+    assert not len(mm.findSelfCollidingTriangles(mm.MeshPart(result)))
+    out = tmp_path/'crop.stl'
+    mm.saveMesh(result, str(out))
+    readback = trimesh.load(out, force='mesh')
+    touches_bed = np.isclose(readback.triangles[:, :, 2], readback.bounds[0, 2]).all(axis=1)
+    assert readback.area_faces[touches_bed].sum() == pytest.approx(np.pi*(25-9), rel=.01)
+
+
 @pytest.mark.parametrize('thickness,expected',[(.4,True),(.499,True),(.5,False),(.8,False)])
 def test_linux_blender_half_mm_threshold(tmp_path,thickness,expected):
     file=os.environ.get('I3D_PRINT_INSPECTION_CONFIG')

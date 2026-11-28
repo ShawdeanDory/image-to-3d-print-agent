@@ -1,0 +1,10 @@
+{
+  "release": "measured_local_thickening_v1",
+  "updated_files": 8,
+  "unchanged_existing_tasks": 42,
+  "api": "started",
+  "worker": "started",
+  "authorized_direct_web_release": true,
+  "existing_preview_print_gate": "failed",
+  "new_generation_or_page_test_executed": false
+}

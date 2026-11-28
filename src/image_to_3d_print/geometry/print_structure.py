@@ -73,7 +73,7 @@ def check_main_structure(reference, candidate):
             'missing': sorted(missing, key=lambda part: -part['area_mm2'])[:24]}
 
 
-def check_thickening_shape(reference, candidate):
+def check_thickening_shape(reference, candidate, *, min_view_iou=None):
     """从同一原件限制累积外扩，并逐个检查贯穿开口的核心区域。"""
     pitch = max(.12, float(max(reference.extents)) / 512)
     allowance_mm = .9
@@ -114,12 +114,14 @@ def check_thickening_shape(reference, candidate):
         'method': 'bounded_thickening_v1',
         'accepted': bool(np.max(outward_growth) <= max_extent_growth_mm and all(
             view['far_added_fraction'] <= max_far_added_fraction and not view['damaged_openings']
+            and (min_view_iou is None or view['iou'] >= min_view_iou)
             for view in views.values())),
         'sample_pitch_mm': pitch,
         'edge_allowance_mm': allowance_mm,
         'max_extent_growth_mm': max_extent_growth_mm,
         'outward_growth_xyz_mm': np.maximum(0, outward_growth).tolist(),
         'max_far_added_fraction': max_far_added_fraction,
+        'min_view_iou': min_view_iou,
         'min_opening_core_retention': min_opening_retention,
         'views': views,
     }

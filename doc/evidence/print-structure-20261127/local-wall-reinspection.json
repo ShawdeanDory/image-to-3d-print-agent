@@ -1,0 +1,33 @@
+{
+  "source_original_task": "b378eb8b-91ce-4d81-b02f-7466c68b638a",
+  "source_mesh_version": "m_b21dd7b11fa64671b24dcda1",
+  "human_appearance": "accepted",
+  "inspection": {
+    "stl_sha256": "9881a182dc5b305fba421058e88297af9eba150bbbabf842fdb5d47636b657d8",
+    "version": "4.5.14",
+    "faces": 253528,
+    "threshold_mm": 0.5,
+    "thickness_hits": 3456,
+    "self_intersection_faces": 585,
+    "watertight": true,
+    "normals_consistent": true,
+    "solid_crosscheck": {
+      "non_manifold_edges_including_boundary": 0,
+      "inconsistent_contiguous_edges": 0,
+      "non_manifold_vertices_including_boundary": 0
+    }
+  },
+  "slicer": {
+    "passed": true,
+    "layers": 760,
+    "first_z_mm": 0.2,
+    "last_z_mm": 150.0,
+    "has_extrusion_moves": true,
+    "physical_print": false,
+    "slicer": "PrusaSlicer 2.9.6",
+    "layer_height_mm": 0.2,
+    "automatic_support": true,
+    "warnings": []
+  },
+  "published": false
+}
