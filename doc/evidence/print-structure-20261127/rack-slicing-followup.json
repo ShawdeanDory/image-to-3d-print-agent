@@ -1,0 +1,1331 @@
+{
+  "cleanup": {
+    "temporary_directories_removed": 126,
+    "cache_contents_cleared": true,
+    "available_bytes_before": 9333506048,
+    "available_bytes_after_cleanup": 22788444160,
+    "available_bytes_at_end": 22488797184,
+    "reclaimed_bytes": 13454938112
+  },
+  "source": "foot-thin-bead-strip",
+  "rescan": {
+    "object_layers_searched": 750,
+    "sample_pitch_mm": 0.1,
+    "min_detected_island_area_mm2": 0.06000000000000001,
+    "max_detected_island_area_mm2": 2.5000000000000004,
+    "isolated_section_candidates": 257,
+    "nearby_layers_histogram": {
+      "1": 201,
+      "2": 56
+    },
+    "max_suspect_area_mm2": 0.7400000000000001,
+    "collision_pairs": 762,
+    "smallest_bounds_distance_mm": 0.08440753618875974,
+    "candidates_within_0p5_mm_of_collision_bounds": 6,
+    "near_collision_candidates": [
+      {
+        "print_z_mm": 17.4,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.07,
+        "xy_mm": [
+          -14.685492597307476,
+          18.20648296901158
+        ],
+        "neighbor_print_heights_mm": [
+          17.4,
+          17.6
+        ],
+        "closest_mm": 0.48110365147133455
+      },
+      {
+        "print_z_mm": 40.6,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.06000000000000001,
+        "xy_mm": [
+          -64.78073069254556,
+          10.118387730916345
+        ],
+        "neighbor_print_heights_mm": [
+          40.6
+        ],
+        "closest_mm": 0.08440753618875974
+      },
+      {
+        "print_z_mm": 80.8,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.18000000000000005,
+        "xy_mm": [
+          -41.66406402587891,
+          2.335054397583011
+        ],
+        "neighbor_print_heights_mm": [
+          80.8,
+          81.2
+        ],
+        "closest_mm": 0.35005324234776103
+      },
+      {
+        "print_z_mm": 81.2,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.07,
+        "xy_mm": [
+          -41.41406402587891,
+          2.4350543975830092
+        ],
+        "neighbor_print_heights_mm": [
+          80.8,
+          81.2
+        ],
+        "closest_mm": 0.20202189087867595
+      },
+      {
+        "print_z_mm": 113.4,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.07,
+        "xy_mm": [
+          -36.9997783115932,
+          10.335054397583011
+        ],
+        "neighbor_print_heights_mm": [
+          113.4
+        ],
+        "closest_mm": 0.299610269266259
+      },
+      {
+        "print_z_mm": 124.6,
+        "approx_section_thickness_mm": 0.1,
+        "area_mm2": 0.06000000000000001,
+        "xy_mm": [
+          -57.69739735921223,
+          -5.01494560241699
+        ],
+        "neighbor_print_heights_mm": [
+          124.6
+        ],
+        "closest_mm": 0.20522443106110724
+      }
+    ],
+    "direction_warnings": 0,
+    "slicer_error_lines": 0
+  },
+  "exact_crossings": [
+    {
+      "print_z_mm": 40.6,
+      "anchor_xy_mm": [
+        -64.78073069254556,
+        10.118387730916345
+      ],
+      "crossings": [
+        {
+          "face_pair": [
+            75464,
+            75466
+          ],
+          "xy_mm": [
+            -64.74547311175132,
+            10.30702682149283
+          ],
+          "uncovered_within_0p05mm": true
+        }
+      ]
+    },
+    {
+      "print_z_mm": 81.2,
+      "anchor_xy_mm": [
+        -41.41406402587891,
+        2.4350543975830092
+      ],
+      "crossings": [
+        {
+          "face_pair": [
+            54418,
+            53427
+          ],
+          "xy_mm": [
+            -41.650213573115664,
+            2.399759844959085
+          ],
+          "uncovered_within_0p05mm": true
+        }
+      ]
+    },
+    {
+      "print_z_mm": 124.8,
+      "anchor_xy_mm": [
+        -57.69739735921223,
+        -5.01494560241699
+      ],
+      "crossings": []
+    }
+  ],
+  "candidate_trials": [
+    {
+      "candidate": "followup-self",
+      "protected_bottom": true,
+      "moved_vertices": 36,
+      "max_displacement_mm": 0.19000380034555645,
+      "before_pairs": 762,
+      "remaining_pairs": 753,
+      "target_pairs_removed": [
+        [
+          53427,
+          54418
+        ],
+        [
+          75464,
+          75466
+        ]
+      ]
+    },
+    {
+      "candidate": "followup-thin-small",
+      "protected_bottom": true,
+      "moved_vertices": 458,
+      "max_displacement_mm": 0.26126283623495156,
+      "before_pairs": 762,
+      "remaining_pairs": 756,
+      "target_pairs_removed": [
+        [
+          53427,
+          54418
+        ]
+      ]
+    },
+    {
+      "candidate": "followup-thin-mid",
+      "protected_bottom": true,
+      "moved_vertices": 598,
+      "max_displacement_mm": 0.3056358981168343,
+      "before_pairs": 762,
+      "remaining_pairs": 753,
+      "target_pairs_removed": [
+        [
+          53427,
+          54418
+        ],
+        [
+          75464,
+          75466
+        ]
+      ]
+    }
+  ],
+  "remaining_two_patches": {
+    "patches": [
+      {
+        "patch": "followup-4",
+        "center": [
+          45.585894128114425,
+          -12.419735575316725,
+          8.0
+        ],
+        "radii": [
+          0.47,
+          0.7485795423672301,
+          0.36
+        ],
+        "valid": true,
+        "old_pairs": 753,
+        "new_pairs": 753,
+        "same_outside": true,
+        "is_volume": true,
+        "accepted": true
+      },
+      {
+        "patch": "followup-5",
+        "center": [
+          -41.805264923746556,
+          -13.405933256737924,
+          15.2
+        ],
+        "radii": [
+          0.47,
+          0.6033887221043697,
+          0.36
+        ],
+        "valid": true,
+        "old_pairs": 753,
+        "new_pairs": 753,
+        "same_outside": true,
+        "is_volume": true,
+        "accepted": true
+      }
+    ],
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2929687616415322,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.998,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 35,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 3,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": {
+      "accepted": true,
+      "method": "continuous_structure_gaps_v1",
+      "sample_pitch_mm": 0.5859375232830644,
+      "tolerance_mm": 2.5,
+      "missing": []
+    },
+    "created_candidate": true
+  },
+  "slicer_profile": "PrusaSlicer2.9.6, fixtures/p0/demo_fdm_pla.ini, --support-material --export-gcode",
+  "path_comparison": {
+    "samples": [
+      {
+        "site": "1",
+        "layers": [
+          {
+            "z_mm": 6.8,
+            "xy_mm": [
+              -26.064064025878906,
+              2.7350543975830113
+            ],
+            "original_uncovered_mm2": 0.09125000000000001,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.014375000000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.014375000000000002
+              }
+            ]
+          },
+          {
+            "z_mm": 7.0,
+            "xy_mm": [
+              -26.064064025878906,
+              2.7350543975830113
+            ],
+            "original_uncovered_mm2": 0.15875000000000003,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.07062500000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.07062500000000001
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "2",
+        "layers": [
+          {
+            "z_mm": 7.6,
+            "xy_mm": [
+              -7.9640640258789075,
+              2.73505439758301
+            ],
+            "original_uncovered_mm2": 0.08125000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.026250000000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.026250000000000006
+              }
+            ]
+          },
+          {
+            "z_mm": 7.8,
+            "xy_mm": [
+              -7.9640640258789075,
+              2.73505439758301
+            ],
+            "original_uncovered_mm2": 0.16000000000000003,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.038125000000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.038125000000000006
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "3",
+        "layers": [
+          {
+            "z_mm": 7.8,
+            "xy_mm": [
+              25.181935974121096,
+              2.7310543975830113
+            ],
+            "original_uncovered_mm2": 0.11500000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.07312500000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.07312500000000001
+              }
+            ]
+          },
+          {
+            "z_mm": 8.0,
+            "xy_mm": [
+              25.181935974121096,
+              2.7310543975830113
+            ],
+            "original_uncovered_mm2": 0.18437500000000004,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.10875000000000003
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.10875000000000003
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "4",
+        "layers": [
+          {
+            "z_mm": 8.0,
+            "xy_mm": [
+              45.57319087608188,
+              -12.50661226908366
+            ],
+            "original_uncovered_mm2": 0.35375000000000006,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.33875000000000005
+              }
+            ]
+          },
+          {
+            "z_mm": 8.2,
+            "xy_mm": [
+              45.57319087608188,
+              -12.50661226908366
+            ],
+            "original_uncovered_mm2": 0.32812500000000006,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.31750000000000006
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "5",
+        "layers": [
+          {
+            "z_mm": 15.2,
+            "xy_mm": [
+              -41.904973116788,
+              -13.601309238780628
+            ],
+            "original_uncovered_mm2": 0.16812500000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.15625000000000003
+              }
+            ]
+          },
+          {
+            "z_mm": 15.4,
+            "xy_mm": [
+              -41.904973116788,
+              -13.601309238780628
+            ],
+            "original_uncovered_mm2": 0.09750000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.08562500000000002
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "6",
+        "layers": [
+          {
+            "z_mm": 17.2,
+            "xy_mm": [
+              -14.685492597307476,
+              18.20648296901158
+            ],
+            "original_uncovered_mm2": 0.08750000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.07812500000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.07812500000000001
+              }
+            ]
+          },
+          {
+            "z_mm": 17.4,
+            "xy_mm": [
+              -14.685492597307476,
+              18.20648296901158
+            ],
+            "original_uncovered_mm2": 0.08750000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.05062500000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.05062500000000001
+              }
+            ]
+          },
+          {
+            "z_mm": 17.6,
+            "xy_mm": [
+              -14.685492597307476,
+              18.20648296901158
+            ],
+            "original_uncovered_mm2": 0.13250000000000003,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.05312500000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.05312500000000001
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "7",
+        "layers": [
+          {
+            "z_mm": 23.0,
+            "xy_mm": [
+              -19.866841803656683,
+              18.398943286471898
+            ],
+            "original_uncovered_mm2": 0.10187500000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.06875000000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.06875000000000002
+              }
+            ]
+          },
+          {
+            "z_mm": 23.2,
+            "xy_mm": [
+              -19.866841803656683,
+              18.398943286471898
+            ],
+            "original_uncovered_mm2": 0.09687500000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0075000000000000015
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.0075000000000000015
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "8",
+        "layers": [
+          {
+            "z_mm": 23.2,
+            "xy_mm": [
+              46.24587915593928,
+              -11.321479693326081
+            ],
+            "original_uncovered_mm2": 0.21500000000000005,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.21375000000000005
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.21375000000000005
+              }
+            ]
+          },
+          {
+            "z_mm": 23.4,
+            "xy_mm": [
+              46.24587915593928,
+              -11.321479693326081
+            ],
+            "original_uncovered_mm2": 0.3218750000000001,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.30187500000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.30187500000000006
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "9",
+        "layers": [
+          {
+            "z_mm": 25.6,
+            "xy_mm": [
+              -8.523091803656683,
+              15.241478008694124
+            ],
+            "original_uncovered_mm2": 0.27812500000000007,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.2593750000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.2593750000000001
+              }
+            ]
+          },
+          {
+            "z_mm": 25.8,
+            "xy_mm": [
+              -8.523091803656683,
+              15.241478008694124
+            ],
+            "original_uncovered_mm2": 0.35437500000000005,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.30187500000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.30187500000000006
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "10",
+        "layers": [
+          {
+            "z_mm": 27.4,
+            "xy_mm": [
+              -37.575259312074195,
+              -17.04684795931935
+            ],
+            "original_uncovered_mm2": 0.18750000000000003,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.17750000000000005
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.17812500000000003
+              }
+            ]
+          },
+          {
+            "z_mm": 27.6,
+            "xy_mm": [
+              -37.575259312074195,
+              -17.04684795931935
+            ],
+            "original_uncovered_mm2": 0.27062500000000006,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.24625000000000005
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.24500000000000005
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "11",
+        "layers": [
+          {
+            "z_mm": 63.4,
+            "xy_mm": [
+              -56.190314025878905,
+              -10.25244560241699
+            ],
+            "original_uncovered_mm2": 0.09500000000000001,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.0
+              }
+            ]
+          },
+          {
+            "z_mm": 63.6,
+            "xy_mm": [
+              -56.190314025878905,
+              -10.25244560241699
+            ],
+            "original_uncovered_mm2": 0.14500000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.10187500000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.10187500000000002
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "12",
+        "layers": [
+          {
+            "z_mm": 77.2,
+            "xy_mm": [
+              38.930014921489516,
+              -6.261820602416991
+            ],
+            "original_uncovered_mm2": 0.16875000000000004,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.16812500000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.16812500000000002
+              }
+            ]
+          },
+          {
+            "z_mm": 77.4,
+            "xy_mm": [
+              38.930014921489516,
+              -6.261820602416991
+            ],
+            "original_uncovered_mm2": 0.19687500000000005,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.19562500000000005
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.19562500000000005
+              }
+            ]
+          },
+          {
+            "z_mm": 77.6,
+            "xy_mm": [
+              38.949093868857936,
+              -6.264945602416991
+            ],
+            "original_uncovered_mm2": 0.32625000000000004,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.30500000000000005
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.30500000000000005
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "13",
+        "layers": [
+          {
+            "z_mm": 80.8,
+            "xy_mm": [
+              -41.66406402587891,
+              2.335054397583011
+            ],
+            "original_uncovered_mm2": 0.15562500000000004,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.07250000000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.07250000000000001
+              }
+            ]
+          },
+          {
+            "z_mm": 81.0,
+            "xy_mm": [
+              -41.66406402587891,
+              2.335054397583011
+            ],
+            "original_uncovered_mm2": 0.09437500000000001,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.05875000000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.05875000000000001
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "14",
+        "layers": [
+          {
+            "z_mm": 82.6,
+            "xy_mm": [
+              29.91068966870238,
+              6.576310555218479
+            ],
+            "original_uncovered_mm2": 0.14625000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.14625000000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.14625000000000002
+              }
+            ]
+          },
+          {
+            "z_mm": 82.8,
+            "xy_mm": [
+              29.91068966870238,
+              6.576310555218479
+            ],
+            "original_uncovered_mm2": 0.2881250000000001,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.2725000000000001
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.2725000000000001
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "collision-40.6",
+        "layers": [
+          {
+            "z_mm": 40.6,
+            "xy_mm": [
+              -64.78073069254556,
+              10.118387730916345
+            ],
+            "original_uncovered_mm2": 0.12312500000000003,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.038125000000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.038125000000000006
+              }
+            ]
+          },
+          {
+            "z_mm": 40.8,
+            "xy_mm": [
+              -64.78073069254556,
+              10.118387730916345
+            ],
+            "original_uncovered_mm2": 0.10562500000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.09812500000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.09812500000000002
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "site": "collision-81.2",
+        "layers": [
+          {
+            "z_mm": 81.2,
+            "xy_mm": [
+              -41.41406402587891,
+              2.4350543975830092
+            ],
+            "original_uncovered_mm2": 0.06500000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.026250000000000006
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.026250000000000006
+              }
+            ]
+          },
+          {
+            "z_mm": 81.4,
+            "xy_mm": [
+              -41.41406402587891,
+              2.4350543975830092
+            ],
+            "original_uncovered_mm2": 0.11750000000000002,
+            "restored": [
+              {
+                "name": "followup-self",
+                "restored_area_mm2": 0.0
+              },
+              {
+                "name": "followup-thin-mid",
+                "restored_area_mm2": 0.09562500000000002
+              },
+              {
+                "name": "followup-caps",
+                "restored_area_mm2": 0.09562500000000002
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "score": {
+      "followup-self": {
+        "by_site": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "collision-40.6": 0.0,
+          "collision-81.2": 0.0
+        },
+        "site_count_with_20pct": 0,
+        "mean_by_site": 0.0
+      },
+      "followup-thin-mid": {
+        "by_site": {
+          "1": 0.33999999999999997,
+          "2": 0.266839378238342,
+          "3": 0.6075156576200418,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.5914634146341462,
+          "7": 0.38364779874213845,
+          "8": 0.9604190919674039,
+          "9": 0.8873517786561266,
+          "10": 0.9249658935879944,
+          "11": 0.4244791666666667,
+          "12": 0.9665763324299911,
+          "13": 0.525,
+          "14": 0.9640287769784173,
+          "collision-40.6": 0.5956284153005464,
+          "collision-81.2": 0.6678082191780822
+        },
+        "site_count_with_20pct": 14,
+        "mean_by_site": 0.5691077452499936
+      },
+      "followup-caps": {
+        "by_site": {
+          "1": 0.33999999999999997,
+          "2": 0.266839378238342,
+          "3": 0.6075156576200418,
+          "4": 0.9624197983501375,
+          "5": 0.9105882352941177,
+          "6": 0.5914634146341462,
+          "7": 0.38364779874213845,
+          "8": 0.9604190919674039,
+          "9": 0.8873517786561266,
+          "10": 0.9236016371077762,
+          "11": 0.4244791666666667,
+          "12": 0.9665763324299911,
+          "13": 0.525,
+          "14": 0.9640287769784173,
+          "collision-40.6": 0.5956284153005464,
+          "collision-81.2": 0.6678082191780822
+        },
+        "site_count_with_20pct": 16,
+        "mean_by_site": 0.6860854813227459
+      }
+    }
+  },
+  "candidate_audit": {
+    "folder": "followup-caps",
+    "changed_triangles": 4022,
+    "topology_unchanged": false,
+    "coordinate_bounds_of_changed_faces_mm": [
+      [
+        -65.21302,
+        -17.79739,
+        6.5927
+      ],
+      [
+        48.1608,
+        19.76754,
+        84.49855
+      ]
+    ],
+    "max_vertex_move_mm": null,
+    "identical_faces_below_z_1p25_mm": 13101,
+    "stl_glb_max_delta_mm": 7.3909759521484375e-06,
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2929687616415322,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.998,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9999930695127868,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 35,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 3,
+          "damaged_openings": []
+        }
+      }
+    },
+    "main_structure": {
+      "accepted": true,
+      "method": "continuous_structure_gaps_v1",
+      "sample_pitch_mm": 0.5859375232830644,
+      "tolerance_mm": 2.5,
+      "missing": []
+    },
+    "layers": 758,
+    "last_z_mm": 150.0,
+    "support_blocks": 20051,
+    "slicer_exit_code": 0,
+    "slicer_error_lines": 0,
+    "direction_errors": 0
+  },
+  "independent_print_inspection": {
+    "checks": [
+      {
+        "name": "finite_coordinates",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "components",
+        "status": "pass",
+        "value": 1
+      },
+      {
+        "name": "boundary_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_edges",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "non_manifold_vertices",
+        "status": "pass",
+        "value": 0
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "normals",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "self_intersection",
+        "status": "fail",
+        "value": 449
+      },
+      {
+        "name": "wall_thickness",
+        "status": "fail",
+        "value": {
+          "thin_face_count": 353291
+        }
+      },
+      {
+        "name": "overhang",
+        "status": "warn",
+        "value": 82038
+      },
+      {
+        "name": "dimensions",
+        "status": "pass",
+        "value": 5.9604644775390625e-06
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "value": true
+      },
+      {
+        "name": "bed_contact",
+        "status": "pass",
+        "value": true
+      }
+    ],
+    "verdict": "blocked"
+  },
+  "feet_coverage_unchanged": true,
+  "previous_23_sample_toolpaths_unchanged": true,
+  "physical_print": "not_run",
+  "manual_review": "pending"
+}
