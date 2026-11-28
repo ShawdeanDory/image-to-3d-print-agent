@@ -1,0 +1,975 @@
+{
+  "date": "2026-11-28",
+  "source_release_commit": "8d8890b",
+  "xy": {
+    "coordinate_frame": "源STL毫米，Z向上；以打印对象包围盒中心将Arachne局部XY转回STL",
+    "center_shift_xy_mm": [
+      -0.002025604248046875,
+      -0.006077766418457031
+    ],
+    "errors": [
+      {
+        "layer_from_zero": 316,
+        "print_z_mm": 63.4,
+        "sample_z_mm": 63.3,
+        "model_endpoints_xy_mm": [
+          [
+            -23.632461604248046,
+            1.1279902335815428
+          ],
+          [
+            -23.510228604248045,
+            1.098256233581543
+          ]
+        ],
+        "model_midpoint_xy_mm": [
+          -23.571345104248046,
+          1.1131232335815429
+        ],
+        "slicer_raw_endpoints": [
+          [
+            -23630436,
+            1134068
+          ],
+          [
+            -23508203,
+            1104334
+          ]
+        ],
+        "width_mm": [
+          0.0,
+          0.0
+        ],
+        "inset": 3,
+        "model_surface_xyz_mm": [
+          -23.89509447860133,
+          -0.07276853267422967,
+          63.300000000000004
+        ],
+        "distance_to_surface_mm": 1.2292896073209838
+      },
+      {
+        "layer_from_zero": 317,
+        "print_z_mm": 63.6,
+        "sample_z_mm": 63.5,
+        "model_endpoints_xy_mm": [
+          [
+            -23.643869604248046,
+            1.123891233581543
+          ],
+          [
+            -23.498275604248047,
+            1.088965233581543
+          ]
+        ],
+        "model_midpoint_xy_mm": [
+          -23.571072604248045,
+          1.106428233581543
+        ],
+        "slicer_raw_endpoints": [
+          [
+            -23641844,
+            1129969
+          ],
+          [
+            -23496250,
+            1095043
+          ]
+        ],
+        "width_mm": [
+          0.0,
+          0.0
+        ],
+        "inset": 3,
+        "model_surface_xyz_mm": [
+          -23.890230136615706,
+          -0.08804448648448167,
+          63.5
+        ],
+        "distance_to_surface_mm": 1.2363764028195225
+      },
+      {
+        "layer_from_zero": 395,
+        "print_z_mm": 79.2,
+        "sample_z_mm": 79.1,
+        "model_endpoints_xy_mm": [
+          [
+            23.01781739575195,
+            1.131262233581543
+          ],
+          [
+            23.095789395751954,
+            1.102557233581543
+          ]
+        ],
+        "model_midpoint_xy_mm": [
+          23.056803395751952,
+          1.116909733581543
+        ],
+        "slicer_raw_endpoints": [
+          [
+            23019843,
+            1137340
+          ],
+          [
+            23097815,
+            1108635
+          ]
+        ],
+        "width_mm": [
+          0.0,
+          0.0
+        ],
+        "inset": 3,
+        "model_surface_xyz_mm": [
+          22.896237132220584,
+          -0.14888040611712938,
+          79.10000000000001
+        ],
+        "distance_to_surface_mm": 1.2759334632898416
+      },
+      {
+        "layer_from_zero": 466,
+        "print_z_mm": 93.4,
+        "sample_z_mm": 93.3,
+        "model_endpoints_xy_mm": [
+          [
+            -5.1520586042480465,
+            1.057353233581543
+          ],
+          [
+            -5.183154604248046,
+            1.0653822335815428
+          ]
+        ],
+        "model_midpoint_xy_mm": [
+          -5.167606604248046,
+          1.0613677335815428
+        ],
+        "slicer_raw_endpoints": [
+          [
+            -5150033,
+            1063431
+          ],
+          [
+            -5181129,
+            1071460
+          ]
+        ],
+        "width_mm": [
+          0.0,
+          0.0
+        ],
+        "inset": 3,
+        "model_surface_xyz_mm": [
+          -4.842305819946959,
+          2.2106817387055253,
+          93.30000000000001
+        ],
+        "distance_to_surface_mm": 1.1944635961974865
+      }
+    ]
+  },
+  "slicer": {
+    "version": "PrusaSlicer2.9.6",
+    "profile": "fixtures/p0/demo_fdm_pla.ini",
+    "support_material": true,
+    "layer_height_mm": 0.2,
+    "nozzle_mm": 0.4,
+    "debug_event_rva": "0x1526661",
+    "debug_branch": "addToolpathSegment before the reverse-segment log",
+    "debug_binary_sha256": "e3d33be039bddcb62a59de3a31193f9dff93777106f62d4fe32dd67738e8a351",
+    "debug_run_scope": "四条原始错误均采到断点寄存器及线程同期日志。额外调试导出在取得坐标后停止，切片基线使用上轮普通实切片。"
+  },
+  "near_bed": {
+    "grid_step_mm": 0.15,
+    "models": {
+      "before": {
+        "sha256": "d9bb15713031fa3e37e61ffaddbee1677b0c9a013d7669fdf71fa0abadfe5ab2",
+        "min_z_mm": -6.534396179211238e-23,
+        "bed_faces": 2974,
+        "bed_face_area_mm2": 2982.8137086904158,
+        "boundary_edges": 0,
+        "watertight": true,
+        "sections": [
+          {
+            "area_mm2": 3421.2149999999997,
+            "section_components": 4,
+            "interior_void_areas_ge_1mm2": [
+              737.64,
+              52.92,
+              47.047,
+              22.973,
+              20.857,
+              17.505,
+              3.083,
+              2.52,
+              1.912
+            ],
+            "z_mm": 0.1
+          },
+          {
+            "area_mm2": 1369.6875,
+            "section_components": 11,
+            "interior_void_areas_ge_1mm2": [
+              767.902,
+              74.362,
+              61.402,
+              23.242,
+              4.973
+            ],
+            "z_mm": 0.3
+          },
+          {
+            "area_mm2": 641.6775,
+            "section_components": 9,
+            "interior_void_areas_ge_1mm2": [
+              785.543,
+              82.62,
+              76.837
+            ],
+            "z_mm": 0.7
+          },
+          {
+            "area_mm2": 679.8149999999999,
+            "section_components": 5,
+            "interior_void_areas_ge_1mm2": [
+              2767.747,
+              769.05,
+              82.035,
+              78.322
+            ],
+            "z_mm": 1.1
+          },
+          {
+            "area_mm2": 763.74,
+            "section_components": 4,
+            "interior_void_areas_ge_1mm2": [
+              2766.735,
+              733.747,
+              86.175,
+              79.942,
+              78.39,
+              7.087,
+              2.183,
+              2.07,
+              1.823
+            ],
+            "z_mm": 2.1
+          },
+          {
+            "area_mm2": 828.7875,
+            "section_components": 27,
+            "interior_void_areas_ge_1mm2": [
+              2706.21,
+              763.875,
+              745.2,
+              76.117,
+              74.7,
+              2.453
+            ],
+            "z_mm": 4.1
+          }
+        ]
+      },
+      "latest": {
+        "sha256": "95651ded71b93d3b82ab202f461e52102e9e0b23ed04ec9360ab1f6a4198deb0",
+        "min_z_mm": -6.534396179211238e-23,
+        "bed_faces": 3272,
+        "bed_face_area_mm2": 3055.788634015101,
+        "boundary_edges": 0,
+        "watertight": true,
+        "sections": [
+          {
+            "area_mm2": 3503.6775,
+            "section_components": 12,
+            "interior_void_areas_ge_1mm2": [
+              727.267,
+              45.337,
+              38.835,
+              31.612,
+              21.262,
+              19.575,
+              12.42,
+              2.52,
+              2.475,
+              1.912
+            ],
+            "z_mm": 0.1
+          },
+          {
+            "area_mm2": 3510.045,
+            "section_components": 57,
+            "interior_void_areas_ge_1mm2": [
+              747.0,
+              53.977,
+              46.733,
+              22.342,
+              20.88,
+              15.57,
+              3.51,
+              1.26
+            ],
+            "z_mm": 0.3
+          },
+          {
+            "area_mm2": 691.92,
+            "section_components": 56,
+            "interior_void_areas_ge_1mm2": [
+              784.058,
+              81.112,
+              75.6
+            ],
+            "z_mm": 0.7
+          },
+          {
+            "area_mm2": 701.9775,
+            "section_components": 6,
+            "interior_void_areas_ge_1mm2": [
+              2761.83,
+              767.655,
+              80.528,
+              77.692
+            ],
+            "z_mm": 1.1
+          },
+          {
+            "area_mm2": 792.72,
+            "section_components": 5,
+            "interior_void_areas_ge_1mm2": [
+              2761.492,
+              766.462,
+              723.69,
+              85.657,
+              78.435,
+              78.142,
+              2.43,
+              2.092
+            ],
+            "z_mm": 2.1
+          },
+          {
+            "area_mm2": 847.3275,
+            "section_components": 29,
+            "interior_void_areas_ge_1mm2": [
+              2696.827,
+              763.515,
+              728.055,
+              75.06,
+              73.755,
+              12.69
+            ],
+            "z_mm": 4.1
+          }
+        ]
+      }
+    },
+    "comparisons": [
+      {
+        "z_mm": 0.1,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 82.46249999999999
+      },
+      {
+        "z_mm": 0.3,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 2140.3575
+      },
+      {
+        "z_mm": 0.7,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 50.2425
+      },
+      {
+        "z_mm": 1.1,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 22.162499999999998
+      },
+      {
+        "z_mm": 2.1,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 28.98
+      },
+      {
+        "z_mm": 4.1,
+        "lost_area_mm2": 0.0,
+        "added_area_mm2": 18.54
+      }
+    ],
+    "scope": "近床水平截面；底部缺料和全模型开放边是独立指标。",
+    "same_floor_triangles": false
+  },
+  "strict_bed_plane": {
+    "plane_tolerance_mm": 1e-05,
+    "earlier_triangles": 2330,
+    "latest_triangles": 2330,
+    "earlier_area_mm2": 2698.996256163268,
+    "latest_area_mm2": 2698.996256163268,
+    "same_geometry": true
+  },
+  "floor_thickness": {
+    "before": {
+      "samples": 7728,
+      "bed_hits": 3055,
+      "measurable_wall_rays": 2619,
+      "under_0p5_mm": 2567,
+      "median_measured_mm": 0.29225362668037413,
+      "rays_excluded_no_confirmed_opposite": 436
+    },
+    "latest": {
+      "samples": 7728,
+      "bed_hits": 3061,
+      "measurable_wall_rays": 2606,
+      "under_0p5_mm": 231,
+      "median_measured_mm": 0.5461695624351501,
+      "rays_excluded_no_confirmed_opposite": 455
+    }
+  },
+  "self_intersection_scope": {
+    "total_self_intersection_faces": 159,
+    "within_reported_neighborhood": 0,
+    "also_broad_thin_hit": 97,
+    "outside_both": 62
+  },
+  "combined_remesh_rejected": "无法满足新增碰撞及方向保护。",
+  "result": "blocked",
+  "physical_print": "not_run",
+  "human_review": "pending",
+  "trials": {
+    "xy-b": {
+      "shape": {
+        "radius_mm": 3.2,
+        "displacement_mm": 0.15500000000000003,
+        "moved_vertices": 478,
+        "new_pairs": 0,
+        "main_structure": true,
+        "original_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.2929687616415322,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.232793390750885,
+            0.29789842665195465,
+            0.24457275867462158
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.93,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9578123561366356,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 31,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 0.9681542699724518,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "relative_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.29344644281081855,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.98,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9999563267012309,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 30,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 1.0,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "bed_triangles_preserved": true,
+        "triangle_count": 611566,
+        "accepted": true,
+        "export_bed_triangles_preserved": true
+      },
+      "independent": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 159
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 240890
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98207
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      },
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "support_paths": true,
+        "orientation_errors": 1,
+        "error_print_z_mm": [
+          78.6
+        ]
+      }
+    },
+    "position-a": {
+      "shape": {
+        "radius_mm": 2.3,
+        "displacement_mm": 0.15410000000000001,
+        "moved_vertices": 235,
+        "new_pairs": 0,
+        "thin_repair": {
+          "measured_faces": 25988,
+          "new_pairs": 0,
+          "moved_vertices": 937,
+          "max_mm": 0.1399999999997946
+        },
+        "main_structure": true,
+        "original_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.2929687616415322,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.232793390750885,
+            0.29789842665195465,
+            0.24457275867462158
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.93,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9578123561366356,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 31,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 0.9681542699724518,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "relative_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.29344644281081855,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.98,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 1.0,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 30,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 1.0,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "bed_triangles_preserved": true,
+        "triangle_count": 611566,
+        "accepted": true,
+        "export_bed_triangles_preserved": true
+      },
+      "independent": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 159
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 240864
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98215
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      },
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "support_paths": true,
+        "orientation_errors": 6,
+        "error_print_z_mm": [
+          63.4,
+          63.6,
+          63.8,
+          64.0,
+          64.2,
+          64.4
+        ]
+      }
+    },
+    "floor-a": {
+      "shape": {
+        "radius_mm": 3.2,
+        "displacement_mm": 0.15500000000000003,
+        "moved_vertices": 478,
+        "new_pairs": 0,
+        "floor_thin_repair": {
+          "algorithm": "locked_patch_remesh_v2",
+          "offset_scope": "local_thin_walls",
+          "offset_mm": 0.29411669145029784,
+          "target_wall_mm": 0.8,
+          "selection_threshold_mm": 0.5,
+          "measured_face_count": 127,
+          "max_deficit_mm": 0.7739912932902575,
+          "moved_original_vertices": 0,
+          "subdivided_faces": 127,
+          "split_shared_thin_edges": 7,
+          "collision_pairs_before": 222,
+          "collision_pairs_after": 222
+        },
+        "main_structure": true,
+        "original_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.2929687616415322,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.232793390750885,
+            0.29789842665195465,
+            0.24457275867462158
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.93,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9578123561366356,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 31,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 0.9681542699724518,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "relative_shape": {
+          "method": "bounded_thickening_v1",
+          "accepted": true,
+          "sample_pitch_mm": 0.29344644281081855,
+          "edge_allowance_mm": 0.9,
+          "max_extent_growth_mm": 2.5,
+          "outward_growth_xyz_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_far_added_fraction": 0.03,
+          "min_view_iou": 0.98,
+          "min_opening_core_retention": 0.65,
+          "views": {
+            "xz": {
+              "iou": 0.9999563267012309,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 30,
+              "damaged_openings": []
+            },
+            "yz": {
+              "iou": 1.0,
+              "far_added_fraction": 0.0,
+              "checked_opening_count": 1,
+              "damaged_openings": []
+            }
+          }
+        },
+        "bed_triangles_preserved": true,
+        "triangle_count": 611834,
+        "accepted": true,
+        "export_bed_triangles_preserved": true
+      },
+      "independent": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 159
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 240952
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98207
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      },
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "support_paths": true,
+        "orientation_errors": 1,
+        "error_print_z_mm": [
+          78.6
+        ]
+      },
+      "floor_comparison": {
+        "before": {
+          "samples": 7728,
+          "bed_hits": 3061,
+          "measurable_wall_rays": 2606,
+          "under_0p5_mm": 231,
+          "median_measured_mm": 0.5461695624351501,
+          "rays_excluded_no_confirmed_opposite": 455
+        },
+        "latest": {
+          "samples": 7728,
+          "bed_hits": 3061,
+          "measurable_wall_rays": 2592,
+          "under_0p5_mm": 167,
+          "median_measured_mm": 0.5461720062255859,
+          "rays_excluded_no_confirmed_opposite": 469
+        }
+      }
+    }
+  },
+  "residual_xy": {
+    "errors": [
+      {
+        "model_midpoint_xy_mm": [
+          -4.991563104248047,
+          1.026227733581543
+        ],
+        "model_endpoints_xy_mm": [
+          [
+            -4.961740604248047,
+            1.018932233581543
+          ],
+          [
+            -5.021385604248047,
+            1.033523233581543
+          ]
+        ],
+        "width_mm": [
+          0.0,
+          0.0
+        ],
+        "inset": 3,
+        "model_surface_xyz_mm": [
+          -4.784753996924624,
+          2.2698466646220745,
+          78.5
+        ],
+        "distance_to_surface_mm": 1.26069744685801,
+        "distance_to_original_patch_mm": 14.800230157020945,
+        "print_z_mm": 78.6
+      }
+    ]
+  }
+}
