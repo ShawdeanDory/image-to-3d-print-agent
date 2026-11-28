@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {ArtifactRecord,AssetRecord,ModelTaskRequest,PrinterProfile,RuntimeEvent,RuntimeTask} from './contracts.generated';
 import {api,ApiError,artifactBlob,download,downloadSTL,setAccessToken,transferLabel,type ArtifactProgress,type Capabilities} from './api';
-import {previewModel,checkLabel,checkNames,checkMeasure,display,heightNumber,id,mergeEvents,stageNames,statusNames,validateImage} from './domain';
+import {previewModel,originalColorPreview,checkLabel,checkNames,checkMeasure,display,heightNumber,id,mergeEvents,stageNames,statusNames,validateImage} from './domain';
 import PendingForm,{AxisSelect} from './PendingForm';
 import ResultPreview from './ResultPreview';
 import PrintSummary from './PrintSummary';
@@ -23,6 +23,7 @@ export default function App(){
   const fileRef=useRef<File|null>(null);const assetRef=useRef<AssetRecord|null>(null);
   const [fileName,setFileName]=useState('');const [draftValid,setDraftValid]=useState(false);
   const [chosenBackend,setChosenBackend]=useState('');
+  const [showSourceColor,setShowSourceColor]=useState(false);
   const currentRun=useRef(run);currentRun.current=run;
   async function connect(){try{const [configuration,printerProfiles]=await Promise.all([api.configuration(),api.profiles()]);setCap(configuration);setProfiles(printerProfiles);setConnected(true);setError('');}catch(exc){setConnected(false);setError(message(exc));}}
   useEffect(()=>{void connect();},[]);
@@ -34,7 +35,7 @@ export default function App(){
     setTask(current);setEvents(old=>mergeEvents(old,page.events,run));cursor.current=page.next_after;setError('');setConnected(true);
   },[run]);
   useEffect(()=>{
-    cursor.current=0;setTask(null);setEvents([]);setNotice('');setDownloadError('');
+    cursor.current=0;setTask(null);setEvents([]);setNotice('');setDownloadError('');setShowSourceColor(false);
     if(!run)return;
     localStorage.setItem('i3d:last-run',run);const url=new URL(location.href);url.searchParams.set('task',run);history.replaceState(null,'',url);
     let stopped=false;let timer:ReturnType<typeof setTimeout>;
@@ -50,6 +51,10 @@ export default function App(){
   const stlAvailable=!!(cap?.delivery_stl_download&&response?.status==='succeeded'&&response.schema_version==='generation-v1'
     &&active?.kind==='repaired_mesh'&&active.unit==='mm'&&delivery?.artifact_id===active.artifact_id);
   const generationDelivery=response?.schema_version==='generation-v1'?response.delivery:undefined;
+  const monochrome=generationDelivery?.geometry_policy==='print_copy';
+  const sourceColor=originalColorPreview(response?.artifacts??[],run,generationDelivery?.original_artifact_id);
+  const showingSource=!!(showSourceColor&&sourceColor&&!original);
+  const viewed=showingSource?sourceColor:active;
   const support=generationDelivery?.stl_support;
   const supportFile=stlAvailable&&support?.status==='generated'&&generationDelivery?.print_check==='passed'
     ? response?.artifacts?.find(part=>part.artifact_id===support.artifact_id&&part.mesh_version===active?.mesh_version
@@ -112,19 +117,20 @@ export default function App(){
   {downloadError&&<p role="alert" className="error">下载未完成：{downloadError}。可再次点击原下载按钮重试。</p>}
   {transfer&&<div role="status" className="notice">正在下载：{transferLabel(transfer)}<br/><progress aria-label="文件下载进度" max={transfer.total||undefined} value={transfer.total?transfer.loaded:undefined}/></div>}
   {task&&response&&<div className="workspace task-workspace"><div className="main-column">
-    <section className="sheet model-sheet"><div className="section-title"><div><span className="eyebrow">模型与版本</span><h2>查看本次产物</h2></div><span className="muted">{original?'原始建模结果':'当前交付版本'}</span></div>
-      {active&&!original&&<p role="status" className={delivery?.print_check==='passed'?'notice':'notice error'}><strong>{printNotice(delivery?.print_check,response.data.inspection?.checks??[])}</strong></p>}
+    <section className="sheet model-sheet"><div className="section-title"><div><span className="eyebrow">模型与版本</span><h2>查看本次产物</h2></div><span className="muted">{original||showingSource?'原始建模结果':'当前交付版本'}</span></div>
+      {active&&!original&&!showingSource&&<p role="status" className={delivery?.print_check==='passed'?'notice':'notice error'}><strong>{printNotice(delivery?.print_check,response.data.inspection?.checks??[])}</strong></p>}
       {deliveryError&&<p role="alert" className="error">{deliveryError}</p>}
-      {active?<div className="model-single"><ResultPreview key={active.artifact_id} run={run} artifact={active} frame={task.artifact_frames?.[active.artifact_id]} dimensionsMm={sameInspection?response.data.inspection?.dimensions_mm:null}/></div>
+      {active&&sourceColor&&!original&&<div className="actions"><button type="button" aria-pressed={showingSource} onClick={()=>setShowSourceColor(!showingSource)}>{showingSource?'查看打印修复版':'查看原始彩色版'}</button></div>}
+      {viewed?<div className="model-single"><ResultPreview key={viewed.artifact_id} run={run} artifact={viewed} frame={task.artifact_frames?.[viewed.artifact_id]} dimensionsMm={sameInspection&&!showingSource?response.data.inspection?.dimensions_mm:null}/></div>
         :<div className="empty-model"><span>◎</span><h3>{['succeeded','failed','cancelled'].includes(response.status)?'本任务尚无可读取的GLB':'建模结果生成后将在这里显示'}</h3></div>}
-      {active&&<p className="muted">{original?'当前显示原始建模结果，修复和定标记录见下方报告。':'当前显示已定标并检查的交付模型，打印结论见报告。'}网格版本：{active.mesh_version}</p>}
-      {sameInspection&&response.data.inspection?.dimensions_mm&&<div className="dimensions"><span>当前模型检查尺寸</span><strong>{response.data.inspection.dimensions_mm.map(n=>n.toFixed(2)).join(' × ')}<small>mm</small></strong><span>网格：{response.data.inspection.mesh_version}</span></div>}
+      {viewed&&<p className="muted">{original?'当前显示原始建模结果，修复和定标记录见下方报告。':showingSource?'当前仅预览原始模型，打印报告和下载对应修复版。':monochrome?(sourceColor?'当前为单色打印副本，原始贴图在原始彩色版中。':'当前为单色打印副本。'):'当前显示已定标并检查的交付模型，打印结论见报告。'}网格版本：{viewed.mesh_version}</p>}
+      {sameInspection&&!showingSource&&response.data.inspection?.dimensions_mm&&<div className="dimensions"><span>当前模型检查尺寸</span><strong>{response.data.inspection.dimensions_mm.map(n=>n.toFixed(2)).join(' × ')}<small>mm</small></strong><span>网格：{response.data.inspection.mesh_version}</span></div>}
       <ArtifactImages run={run} artifacts={(response.artifacts??[]).filter(a=>['input_image','foreground_image'].includes(a.kind)||a.artifact_id===task.pending?.details?.preview_artifact_id)}/>
     </section>
     <ReconstructionTiming value={task.resources?.reconstruction}/>
     <GPURepairInfo value={task.resources?.gpu_boundary_repair}/>
     <MeshBudgetInfo value={task.resources?.mesh_budget} original={response.schema_version==='original-glb-v1'}/>
-    {active&&<MaterialInfo original={original} printCopy={!!(delivery&&'geometry_policy' in delivery&&delivery.geometry_policy==='print_copy_color')}/>}
+    {active&&<MaterialInfo original={original||showingSource} monochrome={monochrome} printCopy={generationDelivery?.geometry_policy==='print_copy_color'}/>}
     {active&&<section className="sheet"><h2>模型文件</h2>{delivery&&<p>自动修复尝试{delivery.repair_attempts??0}轮。</p>}
       {delivery?.warnings?.map((warning,index)=><p className="muted" key={index}>{warning}</p>)}
       <DeliveryDownloads busy={busy} stlAvailable={stlAvailable}
@@ -140,7 +146,7 @@ export default function App(){
     <section className="sheet"><span className="eyebrow">质量与证据</span><h2>{original?'检查副本的打印报告':'交付版本的打印报告'}</h2><p className="muted">结论来自服务端检查。“未执行”表示没有取得结果，不能视为通过。</p>
     {!original&&active&&response.data.inspection?.mesh_version===active.mesh_version&&response.data.inspection&&<PrintSummary inspection={response.data.inspection} profile={response.data.printer_profile}/>}
     {response.error&&<p className="error" role="alert"><strong>{response.error.code}</strong>：{response.error.message}</p>}
-    {response.data.inspection?<div className="table-scroll"><table><thead><tr><th>检查项</th><th>状态</th><th>实际值</th><th>阈值 / 原因</th></tr></thead><tbody>{(response.data.inspection.checks??[]).map(c=><tr key={c.name}><td>{checkNames[c.name]||c.name}</td><td><span className={'check-status '+c.status}>{checkLabel(c.status)}</span></td><td>{c.status==='not_run'?'未知':checkMeasure(c.name,c.value,c.unit)}</td><td>{c.status==='not_run'?display(c.details?.reason):checkMeasure(c.name,c.threshold,c.unit,true)}</td></tr>)}</tbody></table></div>:<p className="empty">打印检查尚未执行。</p>}
+    {response.data.inspection?<div className="table-scroll"><table><thead><tr><th>检查项</th><th>状态</th><th>实际值</th><th>阈值 / 原因</th></tr></thead><tbody>{(response.data.inspection.checks??[]).map(c=><tr key={c.name}><td>{checkNames[c.name]||c.name}</td><td><span className={'check-status '+c.status}>{checkLabel(c.status)}</span></td><td>{c.status==='not_run'?'未知':checkMeasure(c.name,c.value,c.unit,false,c.details)}</td><td>{c.status==='not_run'?display(c.details?.reason):checkMeasure(c.name,c.threshold,c.unit,true)}</td></tr>)}</tbody></table></div>:<p className="empty">打印检查尚未执行。</p>}
     </section>
   </div><aside><section className="sheet trajectory"><span className="eyebrow">来自服务端</span><h2>任务轨迹</h2><p className="muted">后台自动检查与修复，刷新页面可恢复本任务。</p><ol>{events.map(e=><li key={e.event_id}><span>{stageNames[e.stage]||e.stage}</span><strong>{eventNames[e.kind]||e.kind}</strong><small>{statusNames[e.status]||e.status} · {new Date(e.created_at).toLocaleTimeString('zh-CN')}</small></li>)}</ol></section><section className="sheet resource"><h3>运行记录</h3><dl><dt>活动时间</dt><dd>{display(task.resources?.active_seconds)}秒</dd><dt>工具调用</dt><dd>{display(task.resources?.tool_calls)}</dd><dt>语言模型调用</dt><dd>{display((task.resources?.llm as Record<string,unknown>)?.calls)}</dd><dt>打印配置</dt><dd>{response.data.printer_profile.profile_id}{response.data.printer_profile.profile_kind==='demo'?'（演示）':''}</dd></dl><p className="muted">等待不计入活动时间。费用未知时不填0。</p></section></aside></div>}</>}
   <details className="access"><summary>本地服务访问设置</summary><label>服务访问令牌（仅当前页面内存）<input type="password" autoComplete="off" onChange={e=>setAccessToken(e.target.value)} placeholder="服务启用访问保护时填写"/></label><button onClick={()=>void connect()}>验证连接</button></details>

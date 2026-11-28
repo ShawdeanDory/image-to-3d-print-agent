@@ -13,6 +13,13 @@ describe('页面沿用后端语义', () => {
     expect(checkMeasure('overhang',4492,'degree')).toBe('4492面');
     expect(checkMeasure('overhang',45,'degree',true)).toBe('45°');
     expect(checkMeasure('build_volume',true,'mm')).toBe('是');
+    expect(checkMeasure('wall_thickness',{thin_face_count:354182},'mm')).toBe('354,182面命中薄壁');
+    expect(checkMeasure('wall_thickness',{near_threshold_face_count:4},'mm')).toBe('4面接近阈值');
+    expect(checkMeasure('wall_thickness',.5,'mm',true)).toBe('最低要求≥0.5mm');
+    expect(checkMeasure('dimensions',.0000059604644775390625,'mm',false,{
+      target_height_mm:150,dimensions_mm:[134.4556212425,55.1638100296,150.0000059604],
+    })).toBe('实际134.46 × 55.16 × 150.00mm，目标高150mm，高度误差<0.001mm');
+    expect(checkMeasure('dimensions',1.5,'mm',true)).toBe('允许高度误差1.5mm');
   });
   it('限制图片大小与类型，最终格式仍由服务端核验', () => {
     expect(() => validateImage({name: 'a.png', type: 'image/png', size: 10485761})).toThrow();

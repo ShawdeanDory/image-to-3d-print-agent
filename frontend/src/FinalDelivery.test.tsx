@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {finalDeliveryModel,previewModel} from './domain';
+import {finalDeliveryModel,originalColorPreview,previewModel} from './domain';
 import DeliveryDownloads from './DeliveryDownloads';
 import PreviewToolbar from './PreviewToolbar';
 import type {ArtifactRecord} from './contracts.generated';
@@ -12,6 +12,9 @@ it('建模结果与打印检查独立，优先显示交付模型并允许原始�
     expect(previewModel(artifacts,'r',{artifact_id:'final',mesh_version:'m1',print_check})?.artifact_id).toBe('final');
   }
   expect(previewModel(artifacts,'r',null)?.artifact_id).toBe('original');
+  expect(originalColorPreview(artifacts,'r','original')?.artifact_id).toBe('original');
+  expect(originalColorPreview(artifacts,'r','final')).toBeUndefined();
+  expect(originalColorPreview(artifacts,'other','original')).toBeUndefined();
   expect(previewModel([],'r',null)).toBeUndefined();
   expect(()=>previewModel(artifacts,'other',null)).toThrow('产物与任务不一致');
   expect(()=>previewModel(artifacts,'r',{artifact_id:'final',mesh_version:'wrong'})).toThrow('网格版本不一致');

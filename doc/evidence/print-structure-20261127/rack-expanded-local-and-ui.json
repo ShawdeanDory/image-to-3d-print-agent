@@ -1,0 +1,1015 @@
+{
+  "source": "floor-a/candidate.glb",
+  "baseline": {
+    "self_intersection_faces": 159,
+    "thin_faces": 240952,
+    "direction_errors": 1
+  },
+  "slicer": "PrusaSlicer2.9.6/fixtures/p0/demo_fdm_pla.ini/automatic-support",
+  "report_display": {
+    "task": "99113354-5193-4761-96c9-fd47187cd9db",
+    "thin_face_count": 354182,
+    "wall_threshold_mm": 0.5,
+    "dimensions_mm": [
+      134.4556212425232,
+      55.16381002962589,
+      150.00000596046448
+    ],
+    "target_height_mm": 150.0,
+    "height_error_mm": 5.9604644775390625e-06,
+    "tolerance_mm": 1.5,
+    "real_preview_switch": "passed",
+    "real_report_labels": "passed",
+    "frontend_tests_passed": 27,
+    "vite_build": "passed",
+    "material_check": {
+      "same_task_both_pbr_and_original_keep_two_matching_images": true,
+      "comparison_task": "60c9b2cf-783d-497b-8633-c7c8a3e93db4",
+      "comparison_monochrome_due_to_reprojection_distance": true,
+      "prior_offline_diagnostic_has_uv": false,
+      "prior_offline_diagnostic_images": 0
+    }
+  },
+  "native_cut_trials": [
+    {
+      "trial": "relax",
+      "returned": false,
+      "pair_count": 423,
+      "main_structure": true,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9574773580737795,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681257344300822,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9982982914347336,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9987459993636415,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "protected_bed": false,
+      "is_volume": false,
+      "changed_old_vertices": 761,
+      "outside_defect_neighborhood": 35948,
+      "added_vertices": 36157,
+      "accepted": false
+    },
+    {
+      "trial": "cut-local",
+      "returned": false,
+      "pair_count": 73,
+      "main_structure": true,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9574773580737795,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681257344300822,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9982982914347336,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9987459993636415,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "protected_bed": false,
+      "is_volume": false,
+      "changed_old_vertices": 0,
+      "outside_defect_neighborhood": 35873,
+      "added_vertices": 36157,
+      "accepted": false
+    },
+    {
+      "trial": "cut-ring",
+      "returned": false,
+      "pair_count": 620,
+      "main_structure": true,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9574773580737795,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681257344300822,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9982982914347336,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9987459993636415,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "protected_bed": false,
+      "is_volume": false,
+      "changed_old_vertices": 0,
+      "outside_defect_neighborhood": 35880,
+      "added_vertices": 36181,
+      "accepted": false
+    }
+  ],
+  "local_relax_trials": [
+    {
+      "trial": "tight",
+      "before": 222,
+      "pair_count": 153,
+      "new_pairs": 32,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.07500247872011913,
+      "changed_vertices": 271,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578241147115332,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "trial": "local",
+      "before": 222,
+      "pair_count": 160,
+      "new_pairs": 62,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.16000200112757837,
+      "changed_vertices": 271,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578241147115332,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "trial": "ring",
+      "before": 222,
+      "pair_count": 324,
+      "new_pairs": 230,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.180004718990355,
+      "changed_vertices": 719,
+      "accepted": false
+    },
+    {
+      "trial": "wide-motion",
+      "before": 222,
+      "pair_count": 363,
+      "new_pairs": 277,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.32000183249952513,
+      "changed_vertices": 719,
+      "accepted": false
+    }
+  ],
+  "floor_plug": [
+    {
+      "center_xy_mm": [
+        -53.75,
+        -19.725
+      ],
+      "radii_mm": [
+        1.35,
+        1.125
+      ],
+      "area_mm2": 2.475,
+      "z_bounds_mm": [
+        0.055,
+        0.56
+      ],
+      "native_valid": true,
+      "before_filled": [
+        false,
+        false,
+        false
+      ],
+      "after_filled": [
+        true,
+        true,
+        true
+      ],
+      "before_pairs": 153,
+      "after_pairs": 153,
+      "shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578241147115332,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "bed_preserved": true,
+      "new_points_outside_plug": 0,
+      "is_volume": true,
+      "accepted": true
+    }
+  ],
+  "second_local_relax_trials": [
+    {
+      "trial": "tight",
+      "before": 153,
+      "pair_count": 126,
+      "new_pairs": 25,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.07500195431759539,
+      "changed_vertices": 190,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578241147115332,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "trial": "local",
+      "before": 153,
+      "pair_count": 118,
+      "new_pairs": 22,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.16000147803479114,
+      "changed_vertices": 190,
+      "original_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578241147115332,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "relative_shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.29344644281081855,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.98,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 30,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 1.0,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      },
+      "accepted": true
+    },
+    {
+      "trial": "ring",
+      "before": 153,
+      "pair_count": 316,
+      "new_pairs": 236,
+      "winding_ok": false,
+      "bed_points_fixed": true,
+      "max_mm": 0.18000335424437625,
+      "changed_vertices": 536,
+      "accepted": false
+    },
+    {
+      "trial": "wide-motion",
+      "before": 153,
+      "pair_count": 370,
+      "new_pairs": 306,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.32000309517006925,
+      "changed_vertices": 536,
+      "accepted": false
+    }
+  ],
+  "thin_trials": [
+    {
+      "phase": 4,
+      "confirmed_thin_faces": 25633,
+      "accepted": false,
+      "error": "局部外推不满足位移、网格方向或自交约束，保留输入版本"
+    },
+    {
+      "phase": 5,
+      "confirmed_thin_faces": 25633,
+      "accepted": false,
+      "error": "局部外推不满足位移、网格方向或自交约束，保留输入版本"
+    },
+    {
+      "phase": 3,
+      "confirmed_thin_faces": 25633,
+      "accepted": false,
+      "error": "局部外推不满足位移、网格方向或自交约束，保留输入版本"
+    },
+    {
+      "phase": "fixed_topology",
+      "confirmed_thin_faces": 25633,
+      "moved_vertices": 967,
+      "new_pairs": 0,
+      "max_displacement_mm": 0.1199999999987703,
+      "accepted": true,
+      "shape": {
+        "method": "bounded_thickening_v1",
+        "accepted": true,
+        "sample_pitch_mm": 0.2929687616415322,
+        "edge_allowance_mm": 0.9,
+        "max_extent_growth_mm": 2.5,
+        "outward_growth_xyz_mm": [
+          0.232793390750885,
+          0.29789842665195465,
+          0.24457275867462158
+        ],
+        "max_far_added_fraction": 0.03,
+        "min_view_iou": 0.93,
+        "min_opening_core_retention": 0.65,
+        "views": {
+          "xz": {
+            "iou": 0.9578182353879962,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 31,
+            "damaged_openings": []
+          },
+          "yz": {
+            "iou": 0.9681542699724518,
+            "far_added_fraction": 0.0,
+            "checked_opening_count": 1,
+            "damaged_openings": []
+          }
+        }
+      }
+    }
+  ],
+  "physical_print": "not_run",
+  "delivery": "blocked",
+  "candidates": {
+    "repair-residual": {
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "automatic_support_paths": true,
+        "toolpath_direction_errors": 0,
+        "all_error_lines": 0,
+        "stl_sha256": "451854cf28a3aaa5e642d98bf96be1c380a6a2d8d64d4b56b0b9c80d9224b978"
+      }
+    },
+    "floor-spot-fill": {
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "automatic_support_paths": true,
+        "toolpath_direction_errors": 0,
+        "all_error_lines": 0,
+        "stl_sha256": "7241b18e7e253189552398e3e198ccb66f49d06852317b41d68063e501296a4e"
+      },
+      "inspection": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 110
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 241008
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98313
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      }
+    },
+    "bounded-final-local": {
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "automatic_support_paths": true,
+        "toolpath_direction_errors": 0,
+        "all_error_lines": 0,
+        "stl_sha256": "1ae2139a9b49ee9078400028535b8b56d72a6b59b36f1ca2c4e89e5b27a81604"
+      },
+      "inspection": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 76
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 241002
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98310
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      }
+    },
+    "thin-and-small-fill": {
+      "slice": {
+        "exit": 0,
+        "layers": 757,
+        "last_z_mm": 150.2,
+        "automatic_support_paths": true,
+        "toolpath_direction_errors": 1,
+        "all_error_lines": 1,
+        "stl_sha256": "851510acb9705feb322cb61ae28fee7d358ddd661900be6ba4a767eba876e889"
+      },
+      "inspection": {
+        "checks": [
+          {
+            "name": "finite_coordinates",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "components",
+            "status": "pass",
+            "value": 1
+          },
+          {
+            "name": "boundary_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_edges",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "non_manifold_vertices",
+            "status": "pass",
+            "value": 0
+          },
+          {
+            "name": "watertight",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "normals",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "self_intersection",
+            "status": "fail",
+            "value": 110
+          },
+          {
+            "name": "wall_thickness",
+            "status": "fail",
+            "value": {
+              "thin_face_count": 240977
+            }
+          },
+          {
+            "name": "overhang",
+            "status": "warn",
+            "value": 98310
+          },
+          {
+            "name": "dimensions",
+            "status": "pass",
+            "value": 0.24457871913909912
+          },
+          {
+            "name": "build_volume",
+            "status": "pass",
+            "value": true
+          },
+          {
+            "name": "bed_contact",
+            "status": "pass",
+            "value": true
+          }
+        ],
+        "verdict": "blocked"
+      }
+    }
+  },
+  "third_local_relax_trials": [
+    {
+      "trial": "tight",
+      "before": 118,
+      "pair_count": 120,
+      "new_pairs": 26,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.07500229518323459,
+      "changed_vertices": 153,
+      "accepted": false
+    },
+    {
+      "trial": "local",
+      "before": 118,
+      "pair_count": 120,
+      "new_pairs": 30,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.1600022153813748,
+      "changed_vertices": 153,
+      "accepted": false
+    },
+    {
+      "trial": "ring",
+      "before": 118,
+      "pair_count": 171,
+      "new_pairs": 99,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.18000378209132561,
+      "changed_vertices": 421,
+      "accepted": false
+    },
+    {
+      "trial": "wide-motion",
+      "before": 118,
+      "pair_count": 169,
+      "new_pairs": 116,
+      "winding_ok": true,
+      "bed_points_fixed": true,
+      "max_mm": 0.32000290291665034,
+      "changed_vertices": 421,
+      "accepted": false
+    }
+  ],
+  "final_comparison": {
+    "bed_exact_same": true,
+    "bed_triangles": 2330,
+    "max_stl_readback_delta_mm": 8.529923212993334e-06,
+    "floor_patch_center_before": [
+      false,
+      false,
+      false
+    ],
+    "floor_patch_center_after": [
+      true,
+      true,
+      true
+    ],
+    "face_count": 612398
+  }
+}
