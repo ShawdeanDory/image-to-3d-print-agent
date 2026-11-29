@@ -25,6 +25,25 @@ P1只准备并静态检查数据，30个任务的模型结果全部为`not_run`�
 
 每条实际记录使用`ExperimentRecord`，配对双方以相同`comparison_group_id`关联，修订记录引用`baseline_run_id`并说明`changed_factor`。不删除失败输入；正常成功率和边界正确处理率分别计算。完整验收门槛仍引用主评估文档，不能用某一阶段的有效网格代替最终可打印判定。
 
+## 单图Agent开发矩阵
+
+在同一Linux实例的项目根目录运行以下命令。指定服务端已有配置及生产存储外的新输出目录。测试使用独立数据库和单worker，固定开发集汉堡、机器人、金字塔和球形珠，可用`--cases eval_n03`追加环件。每次任务只上传一张图，保留完整终态。评估只读下载的最终GLB/STL与质量报告。随机种子按运行记录保留，矩阵结果不用于推断冻结保留集表现。
+
+```bash
+PYTHONPATH=src runtime/envs/backend/bin/python scripts/tools/validate_agent_matrix.py \
+  --project . --config runtime/config/backend.json --output runs/agent-matrix-new
+```
+
+只有当前实例具备固定模型、完整`scripts/tools`及`locks/linux-geometry-tools.json`时才运行。新测试不会调用LLM。同一输出路径只运行一次。可用`--cases dev_n01`重跑单个案例并写入新目录。切片对照和实验结论见[评估记录](../doc/评估设计.md)。
+
+切片对照从`result.json`读取本次交付STL的路径及SHA256。将最终STL原样复制到隔离目录，核对摘要后使用以下命令。只有实际生成G-code时才记录其中的层数，同时读取切片日志中的范围和走线提示。
+
+```powershell
+& runtime/tools/prusaslicer/PrusaSlicer-2.9.6/prusa-slicer-console.exe --loglevel 3 `
+  --load fixtures/p0/demo_fdm_pla.ini --support-material --export-gcode `
+  --output runs/agent-matrix-slice/out.gcode runs/agent-matrix-slice/input.stl
+```
+
 ## 资源和停止
 
 - P1实际预算：单次离线检查120秒、CPU样例准备10分钟；不使用GPU或模型API。

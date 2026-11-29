@@ -1,0 +1,644 @@
+{
+  "baseline_revision": "c9b6177",
+  "dataset": "1.0.0",
+  "default_policy": "print-first-v3",
+  "backend": "trellis2_candidate",
+  "model_revision": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+  "inference_profile": "course_fast",
+  "pipeline_type": "1024_cascade",
+  "height_mm": 120,
+  "target_faces": 50000,
+  "texture_size_px": 2048,
+  "one_image_per_task": true,
+  "inspection_profile": "demo_wall05_v2",
+  "slicing_profile": "fixtures/p0/demo_fdm_pla.ini",
+  "slicer": "PrusaSlicer2.9.6",
+  "manual_intermediate_edits": false,
+  "initial_setup_findings": [
+    "四个任务因打包缺少驻留脚本未执行重建，随后补齐运行资源重跑",
+    "首个真实汉堡调用缺检查锁文件，检查证据不足但交付保留",
+    "首次批处理使用未公开的产物摘要字段，改为验证下载与磁盘字节一致",
+    "首轮采集器将不存在的检查版本与交付版本比较，误报版本不一致，保留原提示",
+    "汉堡首次修订验证和待运行的环件因云端进程中断无完整终态，分别在新目录从原图提交"
+  ],
+  "changed_behavior": [
+    "缺检查工具锁文件时保留基础检查并标明未执行项目",
+    "单组件明确超出当前打印空间时跳过修复，保留原高度",
+    "任一最终超空间版本给出保持比例和朝向时的高度建议"
+  ],
+  "boundary_http": {
+    "invalid_upload": 422,
+    "missing_scale": 422
+  },
+  "windows_tests": {
+    "passed": 348,
+    "skipped": 22,
+    "warnings": 2
+  },
+  "cases": [
+    {
+      "case_id": "dev_n01",
+      "dataset_split": "development",
+      "group": "baseline-initial",
+      "run_id": "8b02f433-e9da-4d1f-96d6-6b8a2fe24f79",
+      "input_sha256": "2f16cb1f2bb932ae643cd4acc09bb6ecb51c84eca32dd5a7c71ea4980b40b51a",
+      "input_file": "fixtures/p0/hamburger.png",
+      "seed": 745366781,
+      "model_seconds": {
+        "load_and_prepare": 103.04480597376823,
+        "preprocess": 0.040339015424251556,
+        "inference": 38.770345363765955,
+        "native_export": 1.1115866713225842,
+        "geometry_uv_texture_export": 20.89590348675847,
+        "independent_readback": 0.01786242425441742,
+        "total": 163.8808429352939
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 178.88564512506127,
+      "tool_calls": 8,
+      "print_check": "not_run",
+      "dimensions_mm": [
+        237.2327223420143,
+        238.28791081905365,
+        119.99999731779099
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 0,
+      "repair_attempt_statuses": [],
+      "repair_failure_codes": [],
+      "reconstruction_calls": 1,
+      "delivery_checks": {},
+      "file_sha256": {
+        "glb": "704612ab0e2bbd4eb9c5417b287d6f29fda02ffc1c53377ad5d7e0de1f4cfecf",
+        "stl": "04a91e5c6ee2f5d631551771c75cfbd0475dcc7a999be08e6c2345c8ce13cef2"
+      },
+      "face_count": {
+        "glb": 48735,
+        "stl": 48735
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "打印检查未完整执行：工具输入或文件引用无效",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：未取得完整检查结果。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": false,
+        "layers": null,
+        "top_z_mm": null,
+        "outside_print_volume": true,
+        "direction_errors": 0,
+        "error_lines": 0
+      },
+      "initial_collector_false_alerts": [
+        "交付与检查版本不一致"
+      ],
+      "largest_surface_components": [
+        {
+          "faces": 35718,
+          "dimensions_mm": [
+            143.77412,
+            142.20338,
+            115.9301
+          ],
+          "watertight": false,
+          "is_volume": false,
+          "euler_characteristic": -275
+        },
+        {
+          "faces": 6381,
+          "dimensions_mm": [
+            237.23272,
+            238.28791,
+            13.33704
+          ],
+          "watertight": false,
+          "is_volume": false,
+          "euler_characteristic": -1
+        },
+        {
+          "faces": 6198,
+          "dimensions_mm": [
+            236.45259,
+            237.32903,
+            12.3918
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 2
+        }
+      ]
+    },
+    {
+      "case_id": "dev_n02",
+      "dataset_split": "development",
+      "group": "baseline-rest",
+      "run_id": "13d3b030-9279-4b32-b5c5-1df52bda8acd",
+      "input_sha256": "092ee61f1729ac9ed516c8d031d071f44dfa6e79f6ece04f32c988721b2b657a",
+      "input_file": "fixtures/p0/robot.png",
+      "seed": 1693304049,
+      "model_seconds": {
+        "load_and_prepare": 103.26089899614453,
+        "preprocess": 0.049582820385694504,
+        "inference": 67.12839840725064,
+        "native_export": 2.111362088471651,
+        "geometry_uv_texture_export": 27.799766212701797,
+        "independent_readback": 0.015245337039232254,
+        "total": 200.36525386199355
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 1052.4471120014787,
+      "tool_calls": 17,
+      "print_check": "failed",
+      "dimensions_mm": [
+        107.1426197886467,
+        82.61378481984138,
+        119.99999731779099
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 9,
+      "repair_attempt_statuses": [
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "repair_failure_codes": [
+        "INVALID_ARGUMENT"
+      ],
+      "reconstruction_calls": 1,
+      "delivery_checks": {
+        "finite_coordinates": "pass",
+        "components": "warn",
+        "boundary_edges": "fail",
+        "non_manifold_edges": "fail",
+        "non_manifold_vertices": "fail",
+        "watertight": "fail",
+        "normals": "pass",
+        "self_intersection": "fail",
+        "wall_thickness": "not_run",
+        "overhang": "warn",
+        "dimensions": "pass",
+        "build_volume": "pass",
+        "bed_contact": "fail"
+      },
+      "file_sha256": {
+        "glb": "e9d3b336b5d6155eae522ff7f749076790f3411e32e701c5b92390c0e439c966",
+        "stl": "0d24248664811fec48cfe56266cf33a73a39be485f2ef6d9bd35903120fb34eb"
+      },
+      "face_count": {
+        "glb": 49302,
+        "stl": 49302
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "打印副本修复失败，保留最佳有效版本：候选缺失连续主结构，保留上一有效版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：components=warn、boundary_edges=fail、non_manifold_edges=fail、non_manifold_vertices=fail、watertight=fail、self_intersection=fail、wall_thickness=not_run、bed_contact=fail。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": true,
+        "layers": 600,
+        "top_z_mm": 120.0,
+        "outside_print_volume": false,
+        "direction_errors": 0,
+        "error_lines": 0
+      }
+    },
+    {
+      "case_id": "dev_n04",
+      "dataset_split": "development",
+      "group": "baseline-rest",
+      "run_id": "9acf198e-798b-48a8-b275-46d405580f43",
+      "input_sha256": "281199ac958687468ab65f1fd282c4c0adbd3dd8a4e092b61490aabd21cd0d86",
+      "input_file": "fixtures/p1/procedural/pyramid.png",
+      "seed": 1238728489,
+      "model_seconds": {
+        "load_and_prepare": 0.0013160891830921173,
+        "preprocess": 0.027826447039842606,
+        "inference": 23.72883142158389,
+        "native_export": 0.27645736187696457,
+        "geometry_uv_texture_export": 10.32683638855815,
+        "independent_readback": 0.006889835000038147,
+        "total": 34.36815754324198
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 249.500235542655,
+      "tool_calls": 17,
+      "print_check": "failed",
+      "dimensions_mm": [
+        557.1619868278503,
+        557.1469068527222,
+        119.99999731779099
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 9,
+      "repair_attempt_statuses": [
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "repair_failure_codes": [
+        "INVALID_ARGUMENT"
+      ],
+      "reconstruction_calls": 1,
+      "delivery_checks": {
+        "finite_coordinates": "pass",
+        "components": "warn",
+        "boundary_edges": "fail",
+        "non_manifold_edges": "pass",
+        "non_manifold_vertices": "pass",
+        "watertight": "fail",
+        "normals": "pass",
+        "self_intersection": "pass",
+        "wall_thickness": "not_run",
+        "overhang": "warn",
+        "dimensions": "pass",
+        "build_volume": "fail",
+        "bed_contact": "pass"
+      },
+      "file_sha256": {
+        "glb": "29edea94cf4a39f02057cf9ee05f282370973c309f506491e888035a944e6d87",
+        "stl": "4df9fa52af4f836b71f4617f772c256411664bde931c2bd0eb40b7ade7febd23"
+      },
+      "face_count": {
+        "glb": 48143,
+        "stl": 48143
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "打印副本修复失败，保留最佳有效版本：候选缺失连续主结构，保留上一有效版本",
+        "打印副本修复失败，保留最佳有效版本：候选的外形变化或原有开口缩小超限，保留上一有效版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：components=warn、boundary_edges=fail、watertight=fail、wall_thickness=not_run、build_volume=fail。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": false,
+        "layers": null,
+        "top_z_mm": null,
+        "outside_print_volume": true,
+        "direction_errors": 0,
+        "error_lines": 0
+      },
+      "largest_surface_components": [
+        {
+          "faces": 40607,
+          "dimensions_mm": [
+            557.16199,
+            557.14688,
+            1.10298
+          ],
+          "watertight": false,
+          "is_volume": false,
+          "euler_characteristic": 1
+        },
+        {
+          "faces": 4646,
+          "dimensions_mm": [
+            146.88992,
+            148.68472,
+            117.03683
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 2
+        },
+        {
+          "faces": 2898,
+          "dimensions_mm": [
+            89.45822,
+            89.4769,
+            112.74572
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 2
+        }
+      ]
+    },
+    {
+      "case_id": "dev_n05",
+      "dataset_split": "development",
+      "group": "baseline-rest",
+      "run_id": "5760b4df-38ff-4b9c-b216-11c36feee335",
+      "input_sha256": "f179f37201b89167dcad81a92b35f60607d597ed30cf29eccee634883f3b12a9",
+      "input_file": "fixtures/p1/procedural/bead.png",
+      "seed": 1087621931,
+      "model_seconds": {
+        "load_and_prepare": 0.001441851258277893,
+        "preprocess": 0.027622751891613007,
+        "inference": 57.23835185170174,
+        "native_export": 1.3846282735466957,
+        "geometry_uv_texture_export": 17.446929793804884,
+        "independent_readback": 0.007725406438112259,
+        "total": 76.10669992864132
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 209.83422756567597,
+      "tool_calls": 26,
+      "print_check": "failed",
+      "dimensions_mm": [
+        119.97422203421593,
+        119.95253339409828,
+        119.99999731779099
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 9,
+      "repair_attempt_statuses": [
+        "applied",
+        "applied",
+        "applied",
+        "applied",
+        "applied",
+        "applied",
+        "applied",
+        "applied",
+        "applied"
+      ],
+      "repair_failure_codes": [],
+      "reconstruction_calls": 1,
+      "delivery_checks": {
+        "finite_coordinates": "pass",
+        "components": "warn",
+        "boundary_edges": "pass",
+        "non_manifold_edges": "pass",
+        "non_manifold_vertices": "pass",
+        "watertight": "pass",
+        "normals": "pass",
+        "self_intersection": "pass",
+        "wall_thickness": "fail",
+        "overhang": "warn",
+        "dimensions": "pass",
+        "build_volume": "pass",
+        "bed_contact": "fail"
+      },
+      "file_sha256": {
+        "glb": "7bad9824ab84b71c640a46e2e3c9d42b5b19569ea03a8a40baeb49704315e3f7",
+        "stl": "b87eda2ed3d5741280c5c98b04531dfd236b8842a2ada3cf13935b930400fb95"
+      },
+      "face_count": {
+        "glb": 46642,
+        "stl": 46642
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：components=warn、wall_thickness=fail、bed_contact=fail。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": true,
+        "layers": 600,
+        "top_z_mm": 120.0,
+        "outside_print_volume": false,
+        "direction_errors": 0,
+        "error_lines": 0
+      }
+    },
+    {
+      "case_id": "dev_n01",
+      "dataset_split": "development",
+      "group": "rerun-cont",
+      "run_id": "e2a55fd6-8ae6-4702-883f-33ae0f482b6c",
+      "input_sha256": "2f16cb1f2bb932ae643cd4acc09bb6ecb51c84eca32dd5a7c71ea4980b40b51a",
+      "input_file": "fixtures/p0/hamburger.png",
+      "seed": 1194746962,
+      "model_seconds": {
+        "load_and_prepare": 102.1239644959569,
+        "preprocess": 0.047922853380441666,
+        "inference": 41.13436818122864,
+        "native_export": 1.0585004910826683,
+        "geometry_uv_texture_export": 18.505179211497307,
+        "independent_readback": 0.01508023589849472,
+        "total": 162.88501546904445
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 1251.1255435310304,
+      "tool_calls": 16,
+      "print_check": "failed",
+      "dimensions_mm": [
+        235.33373326063156,
+        234.76926237344742,
+        120.00058591365814
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 4,
+      "repair_attempt_statuses": [
+        "rejected",
+        "applied",
+        "applied",
+        "applied"
+      ],
+      "repair_failure_codes": [
+        "INVALID_ARGUMENT"
+      ],
+      "reconstruction_calls": 1,
+      "delivery_checks": {
+        "finite_coordinates": "pass",
+        "components": "pass",
+        "boundary_edges": "pass",
+        "non_manifold_edges": "pass",
+        "non_manifold_vertices": "pass",
+        "watertight": "pass",
+        "normals": "pass",
+        "self_intersection": "fail",
+        "wall_thickness": "fail",
+        "overhang": "warn",
+        "dimensions": "pass",
+        "build_volume": "fail",
+        "bed_contact": "pass"
+      },
+      "file_sha256": {
+        "glb": "fe3c4474c2db5a9d5601a0454f55a43fd8ba84bc6d5b6af5d35bfb4f3a882deb",
+        "stl": "2cf7648d65331c51fa8a6f345c467b1e9b002cdaaa2d693a155049a05c78c593"
+      },
+      "face_count": {
+        "glb": 2245466,
+        "stl": 2245466
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "打印副本修复失败，保留最佳有效版本：候选缺失连续主结构，保留上一有效版本",
+        "末轮融合后删除仍分离的副壳体364个，原件和删除前候选后台保留。",
+        "打印检查未完整执行：Blender检查超时，已终止本次进程组",
+        "彩色贴图转移失败，提供同版单色GLB与STL：最终修复几何与贴图源距离过大，拒绝不可靠颜色对应",
+        "打印副本允许必要重网格、填实内腔、有限厚度补偿/底部切平，不含原UV/PBR；原始彩色GLB后台保留，未经重烘焙。",
+        "当前尺寸超出打印空间。保持当前比例与朝向时，可将目标高度调到112.1mm以内，或选择更大的打印空间。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：self_intersection=fail、wall_thickness=fail、build_volume=fail。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": false,
+        "layers": null,
+        "top_z_mm": null,
+        "outside_print_volume": true,
+        "direction_errors": 0,
+        "error_lines": 0
+      },
+      "largest_surface_components": [
+        {
+          "faces": 2245466,
+          "dimensions_mm": [
+            235.33374,
+            234.76926,
+            120.00059
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": -39308
+        }
+      ]
+    },
+    {
+      "case_id": "eval_n03",
+      "dataset_split": "evaluation",
+      "group": "ring-cont",
+      "run_id": "92aaedb1-4aa8-414c-a5ff-8ece8fe7e6c7",
+      "input_sha256": "a7a9b6f2a70a43d3bbf04e5dc0da6b2c202d7316043ffd8c8f28289de101a487",
+      "input_file": "fixtures/p1/procedural/ring.png",
+      "seed": 1645194374,
+      "model_seconds": {
+        "load_and_prepare": 101.7206032499671,
+        "preprocess": 0.009198751300573349,
+        "inference": 22.31040148437023,
+        "native_export": 0.269134733825922,
+        "geometry_uv_texture_export": 11.710056118667126,
+        "independent_readback": 0.007509898394346237,
+        "total": 136.0269042365253
+      },
+      "workflow_status": "succeeded",
+      "processing_seconds": 185.00455783307552,
+      "tool_calls": 17,
+      "print_check": "failed",
+      "dimensions_mm": [
+        1634.315848350525,
+        1634.2936158180237,
+        119.99999731779099
+      ],
+      "support_stl_status": "blocked",
+      "repair_attempts": 9,
+      "repair_attempt_statuses": [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "repair_failure_codes": [
+        "TOOL_UNAVAILABLE"
+      ],
+      "reconstruction_calls": 1,
+      "delivery_checks": {
+        "finite_coordinates": "pass",
+        "components": "warn",
+        "boundary_edges": "pass",
+        "non_manifold_edges": "pass",
+        "non_manifold_vertices": "pass",
+        "watertight": "pass",
+        "normals": "pass",
+        "self_intersection": "pass",
+        "wall_thickness": "fail",
+        "overhang": "warn",
+        "dimensions": "pass",
+        "build_volume": "fail",
+        "bed_contact": "fail"
+      },
+      "file_sha256": {
+        "glb": "80207c9c07730289708f0ae7bd55fa61b820a77e1713ab1f56e3ae883a29b84c",
+        "stl": "5f1e86cce03c113ec7937449f4d1b0c66d385f5b5a21f85501f13cea6a6a65a5"
+      },
+      "face_count": {
+        "glb": 49262,
+        "stl": 49262
+      },
+      "idempotent_same_run": true,
+      "changed_payload_http": 409,
+      "delivery_warnings": [
+        "打印副本修复失败，保留最佳有效版本：原生打印修复失败，保留本轮日志和之前版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "当前尺寸超出打印空间。保持当前比例与朝向时，可将目标高度调到16.1mm以内，或选择更大的打印空间。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：components=warn、wall_thickness=fail、build_volume=fail、bed_contact=fail。不能作为打印合格证明。"
+      ],
+      "consistency_issues": [],
+      "slice": {
+        "exit": 0,
+        "gcode_created": false,
+        "layers": null,
+        "top_z_mm": null,
+        "outside_print_volume": true,
+        "direction_errors": 0,
+        "error_lines": 1
+      },
+      "largest_surface_components": [
+        {
+          "faces": 42132,
+          "dimensions_mm": [
+            1634.31586,
+            1634.29364,
+            3.21758
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 0
+        },
+        {
+          "faces": 3690,
+          "dimensions_mm": [
+            409.40723,
+            409.60692,
+            120.0
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 0
+        },
+        {
+          "faces": 3440,
+          "dimensions_mm": [
+            403.12036,
+            402.8882,
+            113.37026
+          ],
+          "watertight": true,
+          "is_volume": true,
+          "euler_characteristic": 0
+        }
+      ]
+    }
+  ],
+  "physical_print": "not_run",
+  "release_holdout": "not_run",
+  "manual_review": "pending"
+}

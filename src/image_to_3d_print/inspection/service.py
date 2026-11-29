@@ -27,11 +27,25 @@ class ComponentReview(ContractModel):
     origin: Literal['human','test_fixture']='human'
 
 def blender_call(config,operation,mesh,directory,parameters=None):
-    if config is None or not config.blender.is_file() or not (config.addon_dir/'object_print3d_utils/mesh_helpers.py').is_file():
+    if config is None or not config.blender.is_file():
+        raise ToolFailure('TOOL_UNAVAILABLE','LinuxBlender或固定打印检查工具未配置')
+    helper=config.addon_dir/'object_print3d_utils/mesh_helpers.py'
+    if not helper.is_file():
         raise ToolFailure('TOOL_UNAVAILABLE','LinuxBlender或固定打印检查工具未配置')
     if os.name!='posix':raise ToolFailure('TOOL_UNAVAILABLE','本轮Blender适配仅验证Linux')
-    lock=json.loads((Path(__file__).resolve().parents[3]/'locks/linux-geometry-tools.json').read_text(encoding='utf-8'))
-    if digest(config.addon_dir/'object_print3d_utils/mesh_helpers.py')!=lock['print_toolbox']['sha256']:
+    manifest=Path(__file__).resolve().parents[3]/'locks/linux-geometry-tools.json'
+    try:
+        lock=json.loads(manifest.read_text(encoding='utf-8'))
+        expected_sha=lock['print_toolbox']['sha256']
+        if not isinstance(expected_sha,str) or len(expected_sha)!=64:
+            raise ValueError('没有有效的插件摘要')
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise ToolFailure('TOOL_UNAVAILABLE','打印检查工具锁文件缺失或无效，请核对部署文件') from exc
+    try:
+        helper_sha=digest(helper)
+    except OSError as exc:
+        raise ToolFailure('TOOL_UNAVAILABLE','固定打印检查插件无法读取') from exc
+    if helper_sha!=expected_sha:
         raise ToolFailure('TOOL_UNAVAILABLE','打印检查工具源码摘要与固定版本不符')
     payload={'vertices':mesh.vertices.tolist(),'faces':mesh.faces.tolist(),'parameters':parameters or {}}
     if operation=='preview' and mesh.visual.kind=='vertex':payload['vertex_colors']=mesh.visual.vertex_colors.tolist()

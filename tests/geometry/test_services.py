@@ -7,6 +7,7 @@ from image_to_3d_print.geometry.structure import StructureRequest
 from image_to_3d_print.tools import ToolFailure,digest
 from image_to_3d_print.schemas import PrinterProfile
 from pathlib import Path
+from types import SimpleNamespace
 from uuid import uuid4
 import numpy as np
 import pytest
@@ -30,6 +31,40 @@ def test_missing_checker_blocks(tmp_path):
     assert checks['self_intersection']['status']=='not_run'
     assert checks['wall_thickness']['value'] is None
     assert result.tool.data['verdict']=='blocked'
+
+@pytest.mark.parametrize('manifest', [None, '{'])
+def test_unavailable_tool_lock_preserves_known_geometry_checks(tmp_path, monkeypatch, manifest):
+    from image_to_3d_print.geometry.commands import ToolConfiguration, dispatch
+    from image_to_3d_print.inspection import service
+
+    _, record = imported(tmp_path)
+    addon = tmp_path / 'object_print3d_utils'
+    addon.mkdir()
+    (addon / 'mesh_helpers.py').touch()
+    blender = tmp_path / 'blender'
+    blender.touch()
+    config = ToolConfiguration(inspection=InspectionConfig(blender=blender, addon_dir=tmp_path))
+    read_text = Path.read_text
+
+    def read_lock(path, *args, **kwargs):
+        if path.name == 'linux-geometry-tools.json':
+            if manifest is None:
+                raise FileNotFoundError(path)
+            return manifest
+        return read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(service, 'os', SimpleNamespace(name='posix'))
+    monkeypatch.setattr(Path, 'read_text', read_lock)
+    result = dispatch(tmp_path, {'operation':'inspect','run_id':record.run_id,
+        'mesh_version':record.mesh_version,'profile':PROFILE.model_dump(),'height_mm':10.}, config)
+    assert not result.tool.succeeded
+    assert result.tool.error.code == 'TOOL_UNAVAILABLE'
+    checks = {item['name']:item for item in result.tool.data['inspection']['checks']}
+    assert checks['watertight']['status'] == checks['dimensions']['status'] == 'pass'
+    for name in ('self_intersection','wall_thickness','overhang'):
+        assert checks[name]['status'] == 'not_run'
+        assert '锁文件' in checks[name]['details']['reason']
+    assert result.tool.data['verdict'] == 'blocked'
 
 def test_unknown_space_and_scale(tmp_path):
     store,record=imported(tmp_path,unit='unitless')

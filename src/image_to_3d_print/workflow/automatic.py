@@ -1,5 +1,6 @@
 """一次提交的GLB生成图；自动策略、检查结论和实际打印认证分别记录。"""
 import copy
+import math
 import time
 from langgraph.graph import StateGraph,START,END
 from ..geometry.commands import dispatch
@@ -13,6 +14,15 @@ from ..print_config import PRINT_FIRST_ATTEMPTS, PRINT_FIRST_POLICY
 from ..reports.quality import write_quality
 from .state import save_context,fail
 from .llm import LanguageModel
+
+
+def fitting_height(inspection, bed_size):
+    if not (inspection and inspection.dimensions_mm and bed_size
+            and any(c.name=='build_volume' and c.status=='fail' for c in inspection.checks)):
+        return None
+    dimensions=inspection.dimensions_mm
+    ratio=min(capacity/extent for capacity,extent in zip(bed_size,dimensions,strict=True))
+    return math.floor(dimensions[2]*ratio*10)/10
 
 
 def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,language_model=None):
@@ -178,7 +188,13 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                         exhausted=ctx.get('repair_attempts',0)>=limit
                         # 修复与复检需要2次调用，给原件、彩色/单色导出和支撑保留4次。
                         budget_low=print_first and settings.max_tool_calls-ctx['tool_calls']<6
-                        if inspection is None or inspection.ready_for_print or exhausted or budget_low or ctx.get('print_copy_blocked'):
+                        oversized=(print_first and ctx.get('repair_attempts',0)==0 and inspection is not None
+                                   and inspection.component_count==1
+                                   and fitting_height(inspection,ctx['profile'].get('build_volume_mm')) is not None)
+                        if oversized:
+                            ctx['warnings'].append('已保留请求高度，跳过超出打印空间的单主体网格修复。')
+                            ctx['next']='deliver'
+                        elif inspection is None or inspection.ready_for_print or exhausted or budget_low or ctx.get('print_copy_blocked'):
                             if print_first and (inspection is None or not inspection.ready_for_print):
                                 if exhausted:ctx['warnings'].append('已有打印修复方案均已尝试，剩余缺陷见复检报告。')
                                 elif budget_low:ctx['warnings'].append('已用完本任务的修复工具调用预算，剩余缺陷见复检报告。')
@@ -258,6 +274,12 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     if data.get('appearance',{}).get('warning'):ctx['warnings'].append(data['appearance']['warning'])
                     inspection=MeshInspection.model_validate(ctx['inspection']) if ctx.get('inspection') else None
                     status=print_check_for(inspection)
+                    suggested=fitting_height(inspection,ctx['profile'].get('build_volume_mm')) if print_first else None
+                    if suggested is not None:
+                        warning='当前尺寸超出打印空间。'
+                        if suggested>0:
+                            warning+=f'保持当前比例与朝向时，可将目标高度调到{suggested:.1f}mm以内，或选择更大的打印空间。'
+                        ctx['warnings'].append(warning)
                     if status!='passed':
                         checks=inspection.checks if inspection is not None else []
                         unresolved=[f'{c.name}={c.status}' for c in checks if c.status in {'fail','not_run'} or (c.status=='warn' and c.name!='overhang')]

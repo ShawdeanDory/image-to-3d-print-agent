@@ -168,6 +168,29 @@ def print_first_service(setup_service):
     return TaskService(settings),settings,{**request,'printer_profile_id':'demo_wall05_v2'}
 
 
+def test_print_first_keeps_requested_scale_and_stops_when_single_shell_exceeds_bed(setup_service, monkeypatch):
+    service, settings, request = print_first_service(setup_service)
+    tools = TexturedFixture(monkeypatch)
+    phases = []
+
+    def native(mesh, directory, phase, *args):
+        phases.append(phase)
+        return mesh.copy(), {'evidence_origin':'test_fixture'}
+
+    monkeypatch.setattr('image_to_3d_print.print_demo.native_call', native)
+    run = service.create(CreateTask(request={**request,'height_value':240.}))['run_id']
+    row = pump(service, settings, run, tools)
+    assert row['status'] == 'succeeded'
+    response = row['response']
+    delivery = response['delivery']
+    assert delivery['print_check'] == 'failed'
+    assert delivery['stl_support']['status'] == 'blocked'
+    assert delivery['dimensions_mm'] == pytest.approx([240.,240.,240.])
+    assert delivery['mesh_version'] == response['data']['inspection']['mesh_version']
+    assert phases == [] and delivery['repair_attempts'] == 0
+    assert any('超出打印空间' in item and '220.0mm' in item for item in delivery['warnings'])
+
+
 def test_print_first_retries_and_accepts_changed_shape(setup_service,monkeypatch):
     service,settings,request=print_first_service(setup_service)
     tools=TexturedFixture(monkeypatch,thin=True)
