@@ -7,6 +7,7 @@ import httpx
 from ..runtime_contracts import ParsedRequirements
 from ..tools import ToolFailure
 from .state import save_context
+from .repair_review import RepairAdvice, REVIEW_PROMPT
 
 
 class LanguageModel:
@@ -29,6 +30,10 @@ class LanguageModel:
             'purpose=explain时只填写explanation和questions，其余为null。'
             'explanation没有内容时填空字符串。'
             'JSON示例：{"height_value":null,"height_unit":null,"scale_source":null,"up_axis":null,"questions":[],"explanation":""}。')
+        response_model = ParsedRequirements
+        if purpose == 'repair_review':
+            system = REVIEW_PROMPT
+            response_model = RepairAdvice
         content = json.dumps({'purpose': purpose, 'evidence': evidence}, ensure_ascii=False, allow_nan=False)
         # UTF-8字节数+固定余量作为保守上界预留；供应商实际usage另记，不能把估计当实测。
         estimated_input = len((system + content).encode('utf-8')) + 512
@@ -46,7 +51,8 @@ class LanguageModel:
         usage['records'].append(record)
         started = time.monotonic()
         ctx['llm_deadline_monotonic'] = started + cfg.timeout_s
-        save_context(store, ctx, 'llm_started', {'purpose': purpose, 'call': usage['calls']})
+        if store is not None:
+            save_context(store, ctx, 'llm_started', {'purpose': purpose, 'call': usage['calls']})
         payload = {'model': cfg.model, 'messages': [{'role': 'system', 'content': system},
             {'role': 'user', 'content': content}], 'temperature': 0, 'max_tokens': output_limit,
             'response_format': {'type': 'json_object'}}
@@ -78,7 +84,7 @@ class LanguageModel:
                 usage['cost'] = sum(r['cost'] or 0 for r in usage['records'])
             if usage['input_tokens'] + usage['output_tokens'] > 12000 or outgoing > output_limit:
                 raise ToolFailure('BUDGET_NOT_CONFIGURED', '供应商返回用量超出已发请求上限')
-            parsed = ParsedRequirements.model_validate_json(result['choices'][0]['message']['content'])
+            parsed = response_model.model_validate_json(result['choices'][0]['message']['content'])
             record['status'] = 'succeeded'
             return parsed
         except httpx.TimeoutException as exc:

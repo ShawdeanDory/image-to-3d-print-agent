@@ -65,3 +65,18 @@ def test_replay_excludes_support_and_detects_a_narrow_model_bead(replay):
     probe = [0, 1, 0., 0., .4, 1., 0., 0.]
     assert replay.thin_path_probes([probe], paths, mesh, strength=True) == [probe]
     assert replay.thin_path_probes([probe], paths, mesh) == []
+
+
+def test_repair_review_rejects_removed_floor_face_with_unchanged_vertices(replay):
+    script = Path(replay.__file__).with_name('replay_repair_review.py')
+    spec = importlib.util.spec_from_file_location('replay_repair_review', script)
+    pilot = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pilot)
+    reference = trimesh.creation.box(extents=[5., 6., 8.])
+    reordered = trimesh.Trimesh(vertices=reference.vertices, faces=reference.faces[::-1], process=False)
+    assert pilot.protected_floor(reference, reordered)
+    triangle = np.flatnonzero(reference.face_normals[:, 2] < -.5)[0]
+    altered = reference.copy()
+    altered.update_faces(np.arange(len(altered.faces)) != triangle)
+    assert len(altered.vertices) == len(reference.vertices)
+    assert not pilot.protected_floor(reference, altered)

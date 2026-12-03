@@ -32,14 +32,14 @@ MODEL_ROLES = {
 }
 
 
-def slice_file(stl, folder, slicer, settings):
+def slice_file(stl, folder, slicer, settings, *, timeout=180):
     gcode = folder / 'body.gcode'
     with (folder / 'slice.log').open('w', encoding='utf-8') as log:
         process = subprocess.run([
             str(slicer), '--datadir', str(folder / 'slicer-data'), '--load', str(settings),
             '--loglevel', '3', '--support-material', '--center', '110,110',
             '--export-gcode', '--output', str(gcode), str(stl),
-        ], stdout=log, stderr=subprocess.STDOUT, timeout=180, check=False)
+        ], stdout=log, stderr=subprocess.STDOUT, timeout=timeout, check=False)
     if process.returncode or not gcode.is_file():
         raise ToolFailure('TOOL_UNAVAILABLE', '切片未生成G-code，见同版日志')
     content = gcode.read_text(encoding='utf-8')

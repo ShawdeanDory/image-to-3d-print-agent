@@ -1,0 +1,34 @@
+{
+  "source_stl_sha256": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+  "trial_stl_sha256": "c118ac0b9d1d0594f7683be9d0a16f897f7dd9c16097e3fe18dacb4df6db994a",
+  "operation": "relax_surface",
+  "origin": "fixed_tool_control",
+  "native": {
+    "meshlib_version": "3.1.4.297",
+    "collision_pairs_before": 553,
+    "collision_pairs_after": 1677,
+    "tool_note": null,
+    "max_expand": 2,
+    "relax_iterations": 12,
+    "mimic_patch": false
+  },
+  "shape": {
+    "accepted": true,
+    "structure": true,
+    "views": {
+      "xz": {
+        "checked": 32,
+        "damaged": 0,
+        "iou": 0.9998426373972226
+      },
+      "yz": {
+        "checked": 0,
+        "damaged": 0,
+        "iou": 0.9998675195881752
+      }
+    }
+  },
+  "protected_floor": false,
+  "independent_slice": "not_run",
+  "physical_print": "not_run"
+}

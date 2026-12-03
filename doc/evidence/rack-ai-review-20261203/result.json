@@ -1,0 +1,117 @@
+{
+  "source_run_id": "f3686490-633c-4c8d-ae22-c222c7ae56e2",
+  "source_mesh_version": "m_948aadcf975c4cff826d0014",
+  "input_sha256": {
+    "stl": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+    "glb": "7c59502d0aa366d7f6101e34fb8cc94d1c6d9270da8c6cd3c07757121bd19cf1"
+  },
+  "replay_run_id": "7f762d88-b8f6-47ab-8dd7-389e37147064",
+  "selected": "before",
+  "physical_print": "not_run",
+  "slicer_executable": "prusa-slicer",
+  "slice_profile_sha256": "69fcacf532b4cb7ecfb4db7c5dc08a8d9136b8d20119c7ffe43646bf0af6b737",
+  "before": {
+    "ready_for_print": false,
+    "checks": {
+      "finite_coordinates": {
+        "status": "pass",
+        "value": true
+      },
+      "components": {
+        "status": "pass",
+        "value": 1
+      },
+      "boundary_edges": {
+        "status": "pass",
+        "value": 0
+      },
+      "non_manifold_edges": {
+        "status": "pass",
+        "value": 0
+      },
+      "non_manifold_vertices": {
+        "status": "pass",
+        "value": 0
+      },
+      "watertight": {
+        "status": "pass",
+        "value": true
+      },
+      "normals": {
+        "status": "pass",
+        "value": true
+      },
+      "self_intersection": {
+        "status": "fail",
+        "value": 313
+      },
+      "wall_thickness": {
+        "status": "fail",
+        "value": {
+          "thin_face_count": 556591
+        }
+      },
+      "overhang": {
+        "status": "warn",
+        "value": 251915
+      },
+      "dimensions": {
+        "status": "pass",
+        "value": 0.2521038055419922
+      },
+      "build_volume": {
+        "status": "pass",
+        "value": true
+      },
+      "bed_contact": {
+        "status": "pass",
+        "value": true
+      }
+    },
+    "slicing": {
+      "passed": true,
+      "layers": 753,
+      "first_z_mm": 0.2,
+      "last_z_mm": 150.2,
+      "has_extrusion_moves": true,
+      "physical_print": false,
+      "model_layers": 751,
+      "continuous_model": true,
+      "first_layer_segments": 5696,
+      "direction_errors": 1,
+      "stl_sha256": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+      "gcode_sha256": "a623a1d7c49e0a0d7c603e2345261fe1764e95f8e41bc3827578acec713f8223",
+      "mesh_version": "m_702c8a1a3eeb44479fc9ea91"
+    }
+  },
+  "review": {
+    "status": "keep",
+    "advice": {
+      "mesh_version": "m_702c8a1a3eeb44479fc9ea91",
+      "operation": "keep",
+      "reason": "薄壁命中仅为三角面计数，无法据此判断缺料或毫米厚度；过去切除重补已破坏贴床面并增加组件，松弛尝试亦无改善证据，现有证据不足且无值得尝试的操作。"
+    }
+  },
+  "llm": {
+    "availability": "configured",
+    "calls": 1,
+    "input_tokens": 317,
+    "output_tokens": 75,
+    "reserved_tokens": 0,
+    "usage_complete": true,
+    "cost": null,
+    "records": [
+      {
+        "purpose": "repair_review",
+        "model": "deepseek-flash",
+        "status": "succeeded",
+        "input_tokens": 317,
+        "output_tokens": 75,
+        "cost": null,
+        "reserved_upper_bound": 3624,
+        "served_model": "deepseek-flash"
+      }
+    ]
+  },
+  "source_unchanged": true
+}
