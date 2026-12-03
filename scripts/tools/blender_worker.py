@@ -25,6 +25,7 @@ def measure_thin_regions(data):
         normal = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
         normals.append(normal.normalized())
     measured = {}
+    probes = {}
     for index in sorted(selected):
         a, b, c = (vertices[i] for i in faces[index])
         normal = normals[index]
@@ -49,23 +50,42 @@ def measure_thin_regions(data):
                 continue
             if not .02 <= back_distance + bias_mm < .57:
                 continue
-            accepted.append((opposite, thickness))
+            accepted.append((opposite, thickness, (point + hit) * .5))
         if len(accepted) >= 3:
-            for opposite, thickness in accepted:
-                for face in (index, opposite):
-                    measured[face] = min(measured.get(face, thickness), thickness)
-    return [[face, measured[face]] for face in sorted(measured)]
+            for opposite, thickness, midpoint in accepted:
+                for face, other_face in ((index, opposite), (opposite, index)):
+                    if thickness < measured.get(face, math.inf):
+                        measured[face] = thickness
+                        probes[face] = [face, other_face, *midpoint, *normal]
+    regions = [[face, measured[face]] for face in sorted(measured)]
+    return regions, [probes[face] for face, _ in regions]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export','thin_wall_samples'],required=True)
+    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export','thin_wall_samples','wall_probe_recheck'],required=True)
     parser.add_argument('--input',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--addon-dir',type=Path,required=True)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     data=json.loads(args.input.read_text());parameters=data['parameters']
     result={'operation':args.operation,'blender_version':'.'.join(map(str,bpy.app.version)), 'blender_build':bpy.app.build_hash.decode(), 'toolbox_revision':'b42d68627734cb18af0e6f41537063984313a284','gpu_used':False}
     if args.operation=='thin_wall_samples':
-        result['regions']=measure_thin_regions(data)
+        result['regions'], probes = measure_thin_regions(data)
+        if parameters.get('report_midpoints'):
+            result['midpoints_mm'] = probes
+        args.output.write_text(json.dumps(result,allow_nan=False)+'\n',encoding='utf-8')
+        return
+    if args.operation=='wall_probe_recheck':
+        tree = BVHTree.FromPolygons([Vector(point) for point in data['vertices']], data['faces'], all_triangles=True)
+        result['thickness_mm'] = []
+        for probe in parameters['midpoints_mm']:
+            point = Vector(probe[2:5])
+            direction = Vector(probe[5:]).normalized()
+            _, normal_a, _, distance_a = tree.ray_cast(point, direction, 2.)
+            _, normal_b, _, distance_b = tree.ray_cast(point, -direction, 2.)
+            value = None
+            if distance_a is not None and distance_b is not None and normal_a.dot(direction) > .2 and normal_b.dot(direction) < -.2:
+                value = distance_a + distance_b
+            result['thickness_mm'].append(value)
         args.output.write_text(json.dumps(result,allow_nan=False)+'\n',encoding='utf-8')
         return
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)

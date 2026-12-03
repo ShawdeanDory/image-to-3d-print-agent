@@ -1,0 +1,612 @@
+{
+  "run_id": "100c01c1-50ea-4367-b666-fa89c41c419f",
+  "input_sha256": {
+    "stl": "c251d93e87a3831f37d423c4f75bf7ce6a7c6983e1c459dedb59bfdaf1fc38bb",
+    "glb": "4d58d9c4c49b23384f66ee3de9b75bfa382b29c67b00509f3e96f87c5b5a30b9"
+  },
+  "z_translation_mm": -0.12751999497413635,
+  "height_mm": 50.0,
+  "wall_selection_mm": 0.5,
+  "wall_target_mm": 0.8,
+  "variants": [
+    {
+      "name": "aligned",
+      "method": {
+        "operation": "rigid_z_translation"
+      },
+      "mesh_version": "m_3e751d10f7fd463d9681b654",
+      "ready_for_print": false,
+      "shape": {
+        "accepted": true,
+        "structure": true,
+        "views": {
+          "xz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          },
+          "yz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          }
+        }
+      },
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 1091
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 2095
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 0.2550885033560917
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "slice": {
+        "passed": true,
+        "layers": 292,
+        "first_z_mm": 0.2,
+        "last_z_mm": 49.8,
+        "has_extrusion_moves": true,
+        "physical_print": false,
+        "model_layers": 249,
+        "continuous_model": true,
+        "first_layer_segments": 336,
+        "direction_errors": 0,
+        "stl_sha256": "b7081d6de81867ab4eec2d87bf84e21f5c03b1bc3b66003cc167b3061e4069e6",
+        "gcode_sha256": "ccb1ccdc3714326e41ce99399b708d3f7e0565a6b60b19987c6070deec9cc7ab"
+      },
+      "glb_sha256": "0b975d0336d84583a28135691745b43c04bd6f4bec9e6e23744eb1994e850b3f"
+    },
+    {
+      "name": "local-wall-3",
+      "method": {
+        "algorithm": "locked_patch_remesh_v2",
+        "offset_scope": "local_thin_walls",
+        "offset_mm": 0.17717473442554435,
+        "target_wall_mm": 0.8,
+        "selection_threshold_mm": 0.5,
+        "measured_face_count": 4,
+        "max_deficit_mm": 0.35434946885108953,
+        "moved_original_vertices": 0,
+        "subdivided_faces": 4,
+        "split_shared_thin_edges": 0,
+        "collision_pairs_before": 0,
+        "collision_pairs_after": 0
+      },
+      "mesh_version": "m_3435abc81b1444f193b08aca",
+      "ready_for_print": false,
+      "shape": {
+        "accepted": true,
+        "structure": true,
+        "views": {
+          "xz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          },
+          "yz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          }
+        }
+      },
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 1103
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 2095
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 0.2550885033560917
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "slice": {
+        "passed": true,
+        "layers": 292,
+        "first_z_mm": 0.2,
+        "last_z_mm": 49.8,
+        "has_extrusion_moves": true,
+        "physical_print": false,
+        "model_layers": 249,
+        "continuous_model": true,
+        "first_layer_segments": 336,
+        "direction_errors": 0,
+        "stl_sha256": "4f66a623f323a618c428ece720ec3e722eca9ebeb29e0b2ca8093021e5159b02",
+        "gcode_sha256": "d21ef9a07a9bd3efaa88c5e000e96df1547e44f997a6e8e4884b0daeaf3e5c69"
+      },
+      "glb_sha256": "260884e0342bbd331d15557e1ad72132e7899b6f7b1301404c0d516b99d13598",
+      "target_probe_thickness_mm": [
+        0.5220659077167511,
+        0.4828174114227295
+      ],
+      "remaining_uncovered_probes": 0,
+      "remaining_narrow_probes": 2
+    },
+    {
+      "name": "local-wall-5",
+      "method": {
+        "algorithm": "locked_patch_remesh_v2",
+        "offset_scope": "local_thin_walls",
+        "offset_mm": 0.16300075567150027,
+        "target_wall_mm": 0.8,
+        "selection_threshold_mm": 0.5,
+        "measured_face_count": 4,
+        "max_deficit_mm": 0.35434946885108953,
+        "moved_original_vertices": 0,
+        "subdivided_faces": 4,
+        "split_shared_thin_edges": 0,
+        "collision_pairs_before": 0,
+        "collision_pairs_after": 0
+      },
+      "mesh_version": "m_c9a3691ee147480d9cbc19b8",
+      "ready_for_print": false,
+      "shape": {
+        "accepted": true,
+        "structure": true,
+        "views": {
+          "xz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          },
+          "yz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          }
+        }
+      },
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 1102
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 2095
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 0.2550885033560917
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "slice": {
+        "passed": true,
+        "layers": 292,
+        "first_z_mm": 0.2,
+        "last_z_mm": 49.8,
+        "has_extrusion_moves": true,
+        "physical_print": false,
+        "model_layers": 249,
+        "continuous_model": true,
+        "first_layer_segments": 336,
+        "direction_errors": 0,
+        "stl_sha256": "b81337d857659e44c6aa156abedf88864e556206baabe7ba1406a594a781a54b",
+        "gcode_sha256": "f50cc4ff0e57166ba34c5266df3212d1fff47ff643e25d72b294f91765826e83"
+      },
+      "glb_sha256": "92acae92961c83c77d4f8ffb4196c2cf3a70c7882032cadd4f8240a7e01ebaf1",
+      "target_probe_thickness_mm": [
+        0.5153295695781708,
+        0.47997523844242096
+      ],
+      "remaining_uncovered_probes": 0,
+      "remaining_narrow_probes": 2
+    },
+    {
+      "name": "local-volume",
+      "method": {
+        "operation": "bounded_local_volume_union",
+        "probe_centers_mm": [
+          [
+            11.569552421569824,
+            -3.4004085063934326,
+            3.2406668663024902
+          ],
+          [
+            11.575582504272461,
+            -3.2475109100341797,
+            8.317548751831055
+          ]
+        ],
+        "target_wall_mm": 0.8
+      },
+      "mesh_version": "m_1c928aea054f48b8ba2be1b7",
+      "ready_for_print": false,
+      "shape": {
+        "accepted": true,
+        "structure": true,
+        "views": {
+          "xz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          },
+          "yz": {
+            "checked": 1,
+            "damaged": 0,
+            "iou": 1.0
+          }
+        }
+      },
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 1163
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 2149
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 0.2550885255214652
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "slice": {
+        "passed": true,
+        "layers": 292,
+        "first_z_mm": 0.2,
+        "last_z_mm": 49.8,
+        "has_extrusion_moves": true,
+        "physical_print": false,
+        "model_layers": 249,
+        "continuous_model": true,
+        "first_layer_segments": 336,
+        "direction_errors": 0,
+        "stl_sha256": "9e27538dd481b865760c2104a95ecab83a47097d57446768532c495f4fd1da32",
+        "gcode_sha256": "cf0679fc7909e2bb9f616a7a60b1c2874d5736816501ecfa8efc6e86be308a31"
+      },
+      "glb_sha256": "f22a619f36850e0f8e7eb7fef01ef709a1cd8fd5273816f8a0cf44ff17075094",
+      "target_probe_thickness_mm": [
+        0.8506760746240616,
+        0.8428256064653397
+      ],
+      "remaining_uncovered_probes": 0,
+      "remaining_narrow_probes": 0
+    },
+    {
+      "name": "meshlib-wrap",
+      "error": "Blender检查超时，已终止本次进程组"
+    }
+  ],
+  "thin_measured_faces": 91,
+  "gcode_missing_probes": 0,
+  "gcode_narrow_persistent_probes": 4,
+  "selected_faces": 4,
+  "slice_profile_sha256": "f3bd3380b2ea411cdb4a16d7db08f52457f99c82edc859931005b42a8e1d3c4a",
+  "selected": "local-volume",
+  "commercial_tools": {
+    "materialise_magics": "not_run_tool_unavailable",
+    "autodesk_netfabb": "not_run_tool_unavailable"
+  },
+  "physical_print": "not_run",
+  "wrap_comparison": {
+    "tool": "MeshLib 3.1.4.297",
+    "voxel_mm": 0.2,
+    "offset_mm": 0.2,
+    "source_sha256": "b7081d6de81867ab4eec2d87bf84e21f5c03b1bc3b66003cc167b3061e4069e6",
+    "stl_sha256": "5fd46a99bff5ca4d91d830cdf4eb95bd0a97626a5a8d5560a356a2e84601697e",
+    "shape": {
+      "accepted": true,
+      "structure": true,
+      "views": {
+        "xz": {
+          "checked": 1,
+          "damaged": 0,
+          "iou": 0.959567778220628
+        },
+        "yz": {
+          "checked": 1,
+          "damaged": 0,
+          "iou": 0.9642284859676165
+        }
+      }
+    },
+    "faces": 60638,
+    "volume_mm3": 13408.831920177974,
+    "source_volume_mm3": 11090.206120752362,
+    "checks": {
+      "finite_coordinates": {
+        "status": "pass",
+        "value": true
+      },
+      "components": {
+        "status": "pass",
+        "value": 1
+      },
+      "boundary_edges": {
+        "status": "pass",
+        "value": 0
+      },
+      "non_manifold_edges": {
+        "status": "pass",
+        "value": 0
+      },
+      "non_manifold_vertices": {
+        "status": "pass",
+        "value": 0
+      },
+      "watertight": {
+        "status": "pass",
+        "value": true
+      },
+      "normals": {
+        "status": "pass",
+        "value": true
+      },
+      "self_intersection": {
+        "status": "pass",
+        "value": 0
+      },
+      "wall_thickness": {
+        "status": "fail",
+        "value": {
+          "thin_face_count": 31
+        }
+      },
+      "overhang": {
+        "status": "warn",
+        "value": 5118
+      },
+      "dimensions": {
+        "status": "pass",
+        "value": 0.1463077962398529
+      },
+      "build_volume": {
+        "status": "pass",
+        "value": true
+      },
+      "bed_contact": {
+        "status": "pass",
+        "value": true
+      }
+    },
+    "ready_for_print": false
+  },
+  "local_regions_before_mm": [
+    0.4613530767917633,
+    0.4456505311489105
+  ],
+  "selected_dimensions_mm": [
+    64.87514877319336,
+    33.42081642150879,
+    49.744911176455304
+  ],
+  "selected_added_volume_mm3": 0.6707776501061744,
+  "k2_software": {
+    "version": "7.3.3.6461",
+    "preset": "Creality K2 0.4mm / CR-PLA / 0.20mm Standard + supports",
+    "results": {
+      "baseline": {
+        "gcode_sha256": "06eb0a8ea45bb628079e9a9d5020fd121e7a52173349ca5c19aa884b6a160f75",
+        "layers": 266,
+        "model_layers": 249,
+        "model_layer_gaps": 0,
+        "first_model_z_mm": 0.2,
+        "last_model_z_mm": 49.8,
+        "first_layer_model_moves": 245,
+        "estimates": [
+          "; filament used [g] = 17.22",
+          "; estimated printing time (normal mode) = 1h 19m 0s"
+        ]
+      },
+      "aligned": {
+        "gcode_sha256": "7d1e1053a3baab4de73904031c1bc2a3c018360a92793c559df3b4472c3ea7c9",
+        "layers": 266,
+        "model_layers": 249,
+        "model_layer_gaps": 0,
+        "first_model_z_mm": 0.2,
+        "last_model_z_mm": 49.8,
+        "first_layer_model_moves": 245,
+        "estimates": [
+          "; filament used [g] = 17.22",
+          "; estimated printing time (normal mode) = 1h 18m 47s"
+        ]
+      },
+      "final": {
+        "gcode_sha256": "b883c0f520e27fe28b778761f429e9ee7aa3a2c1e0120851887aca2847c52be2",
+        "layers": 266,
+        "model_layers": 249,
+        "model_layer_gaps": 0,
+        "first_model_z_mm": 0.2,
+        "last_model_z_mm": 49.8,
+        "first_layer_model_moves": 245,
+        "estimates": [
+          "; filament used [g] = 17.22",
+          "; estimated printing time (normal mode) = 1h 18m 48s"
+        ]
+      },
+      "wrap": {
+        "gcode_sha256": "af935dbd5539d438b369d90428a367a586a48f473e1233b1219ab8d92402ed36",
+        "layers": 282,
+        "model_layers": 251,
+        "model_layer_gaps": 0,
+        "first_model_z_mm": 0.2,
+        "last_model_z_mm": 50.2,
+        "first_layer_model_moves": 309,
+        "estimates": [
+          "; filament used [g] = 17.98",
+          "; estimated printing time (normal mode) = 1h 14m 1s"
+        ]
+      }
+    }
+  }
+}
