@@ -1,3 +1,6 @@
+from math import pi
+from pathlib import Path
+
 import pytest
 import trimesh
 
@@ -83,3 +86,52 @@ def test_local_thickening_has_an_iou_floor():
     candidate.apply_scale([1., .9, 1.])
     assert check_thickening_shape(reference, candidate)['accepted']
     assert not check_thickening_shape(reference, candidate, min_view_iou=.93)['accepted']
+
+
+@pytest.mark.parametrize('change, expected', [('unchanged', True), ('filled', False),
+                                              ('slightly_narrower', True), ('too_narrow', False)])
+def test_print_copy_checks_shape_even_without_offset_facts(tmp_path, monkeypatch, change, expected):
+    from uuid import uuid4
+
+    from image_to_3d_print.geometry.core import MeshStore
+    from image_to_3d_print.geometry.print_copy import repair_copy
+    from image_to_3d_print.inspection.service import inspect_mesh
+    from image_to_3d_print.print_config import PrintRepairConfig
+    from image_to_3d_print.schemas.common import MeshInspection, PrinterProfile
+    from image_to_3d_print.tools import digest
+
+    reference = trimesh.creation.annulus(r_min=10., r_max=25., height=8., sections=64)
+    candidate = reference.copy()
+    if change == 'filled':
+        candidate = trimesh.creation.cylinder(radius=25., height=8., sections=64)
+    elif change in {'slightly_narrower', 'too_narrow'}:
+        candidate.apply_scale([1., 1., .94 if change == 'slightly_narrower' else .90])
+    for mesh in (reference, candidate):
+        mesh.apply_transform(trimesh.transformations.rotation_matrix(pi / 2, (1, 0, 0)))
+        mesh.apply_translation([0., 0., 25.])
+    path = tmp_path / 'reference.stl'
+    reference.export(path)
+    store = MeshStore(tmp_path)
+    source = store.import_mesh(path.name, uuid4(), 'mm')
+    profile_path = Path(__file__).resolve().parents[2] / 'config/printer-profile-wall05.json'
+    profile = PrinterProfile.model_validate_json(profile_path.read_text(encoding='utf-8'))
+    checked = inspect_mesh(tmp_path, source.run_id, source.mesh_version, profile, height_mm=50.)
+    inspection = MeshInspection.model_validate(checked.tool.data['inspection'])
+    config = PrintRepairConfig(native_python='unused-test-python', native_paths=['unused-test-path'], policy='print-first-v3')
+    native_result = {'algorithm':'test_fixture closure', 'evidence_origin':'test_fixture'}
+    monkeypatch.setattr('image_to_3d_print.print_demo.native_call', lambda *args: (candidate, native_result))
+
+    outcome = repair_copy(tmp_path, source.run_id, source.mesh_version, source.mesh_version, 1, inspection, 50., .5, config)
+    assert outcome.tool.succeeded is expected
+    details = outcome.tool.data['print_copy']
+    assert details['main_structure']['accepted']
+    assert details['opening_preservation']['accepted'] is (change != 'filled')
+    assert details['opening_preservation']['views']['xz']['checked_opening_count'] == 1
+    assert details['silhouette_iou']['minimum'] == .93
+    if change == 'slightly_narrower':
+        assert .93 <= details['silhouette_iou']['views']['yz'] < .95
+    if change == 'too_narrow':
+        assert details['silhouette_iou']['views']['yz'] < .93
+        assert '93%' in outcome.tool.error.message
+    assert details['candidate_applied'] is expected
+    assert source.sha256 == digest(tmp_path / source.relative_path)

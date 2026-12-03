@@ -7,6 +7,8 @@ from .glb_preserve import write_plain_glb
 from ..tools import ToolFailure,ToolSession
 from ..print_config import PRINT_FIRST_ATTEMPTS, PRINT_FIRST_POLICY
 
+MIN_PRINT_REPAIR_VIEW_IOU = .93
+
 
 def repair_copy(root,run,version,reference_version,phase,inspection,height,min_wall,config,inspection_config=None):
     from ..print_demo import native_call,shape_gate
@@ -71,14 +73,34 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
         record.update(acceptance_basis='main_structure_and_print_inspection',
             main_structure={'original':structure,'previous':previous_structure,
                             'accepted':structure['accepted'] and previous_structure['accepted']})
-        if (facts.get('offset_mm', 0) > 0 or facts.get('offset_scope') == 'zero_offset_topology'
-                or facts.get('surface_relaxed') or facts.get('bed_cut_method')):
-            local_thickening = facts.get('offset_scope') == 'local_thin_walls'
-            record['thickening_shape'] = check_thickening_shape(
-                baseline, candidate, min_view_iou=.93 if local_thickening else None)
-            if local_thickening and version != reference_version:
-                record['thickening_shape']['previous'] = check_thickening_shape(mesh, candidate, min_view_iou=.98)
-                record['thickening_shape']['accepted'] &= record['thickening_shape']['previous']['accepted']
+        bounded_change = (
+            facts.get('offset_mm', 0) > 0 or facts.get('offset_scope') == 'zero_offset_topology'
+            or facts.get('surface_relaxed') or facts.get('bed_cut_method')
+        )
+        if record['main_structure']['accepted'] or bounded_change:
+            # 已确认的越界贴床薄层本身就是获准去除的几何。
+            minimum_iou = None if facts.get('oversized_floor_trim_mm') else MIN_PRINT_REPAIR_VIEW_IOU
+            shape_evidence = check_thickening_shape(baseline, candidate, min_view_iou=minimum_iou)
+            view_iou = {plane: view['iou'] for plane, view in shape_evidence['views'].items()}
+            record['silhouette_iou'] = {
+                'minimum': minimum_iou,
+                'accepted': minimum_iou is None or all(iou >= minimum_iou for iou in view_iou.values()),
+                'views': view_iou,
+            }
+            openings = {plane: {'checked_opening_count': view['checked_opening_count'],
+                                'damaged_openings': view['damaged_openings']}
+                        for plane, view in shape_evidence['views'].items()}
+            record['opening_preservation'] = {
+                'accepted': not any(view['damaged_openings'] for view in openings.values()),
+                'min_opening_core_retention': shape_evidence['min_opening_core_retention'],
+                'views': openings,
+            }
+            if bounded_change:
+                record['thickening_shape'] = shape_evidence
+                if facts.get('offset_scope') == 'local_thin_walls' and version != reference_version:
+                    record['thickening_shape']['previous'] = check_thickening_shape(
+                        mesh, candidate, min_view_iou=MIN_PRINT_REPAIR_VIEW_IOU)
+                    record['thickening_shape']['accepted'] &= record['thickening_shape']['previous']['accepted']
     details=session.directory/'acceptance.json';details.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
     # 保存拒绝候选供诊断，禁止覆盖有效版本。
     file=session.directory/'candidate.glb';write_plain_glb(candidate,file,'mm')
@@ -89,6 +111,10 @@ def repair_copy(root,run,version,reference_version,phase,inspection,height,min_w
     rejection = None
     if print_first and not record['main_structure']['accepted']:
         rejection = '候选缺失连续主结构，保留上一有效版本'
+    elif 'opening_preservation' in record and not record['opening_preservation']['accepted']:
+        rejection = '候选原有开口缩小超限，保留上一有效版本'
+    elif 'silhouette_iou' in record and not record['silhouette_iou']['accepted']:
+        rejection = f'候选正视或侧视轮廓重合度低于{record["silhouette_iou"]["minimum"]:.0%}，保留上一有效版本'
     elif 'thickening_shape' in record and not record['thickening_shape']['accepted']:
         rejection = '候选的外形变化或原有开口缩小超限，保留上一有效版本'
     if rejection:
