@@ -1,0 +1,138 @@
+{
+  "run_id": "f3686490-633c-4c8d-ae22-c222c7ae56e2",
+  "checks": {
+    "finite_coordinates": {
+      "value": true,
+      "status": "pass"
+    },
+    "components": {
+      "value": 1,
+      "status": "pass"
+    },
+    "boundary_edges": {
+      "value": 0,
+      "status": "pass"
+    },
+    "non_manifold_edges": {
+      "value": 0,
+      "status": "pass"
+    },
+    "non_manifold_vertices": {
+      "value": 0,
+      "status": "pass"
+    },
+    "watertight": {
+      "value": true,
+      "status": "pass"
+    },
+    "normals": {
+      "value": true,
+      "status": "pass"
+    },
+    "self_intersection": {
+      "value": 313,
+      "status": "fail"
+    },
+    "wall_thickness": {
+      "value": {
+        "thin_face_count": 556591
+      },
+      "status": "fail"
+    },
+    "overhang": {
+      "value": 251915,
+      "status": "warn"
+    },
+    "dimensions": {
+      "value": 0.2521038055419922,
+      "status": "pass"
+    },
+    "build_volume": {
+      "value": true,
+      "status": "pass"
+    },
+    "bed_contact": {
+      "value": true,
+      "status": "pass"
+    }
+  },
+  "sha256": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+  "glb_sha256": "7c59502d0aa366d7f6101e34fb8cc94d1c6d9270da8c6cd3c07757121bd19cf1",
+  "local_patch_status": "blocked_self_intersection",
+  "method": "same gate from scripts/tools/replay_print_patch.py, MeshLib local relaxation only as prerequisite",
+  "repair_source_unchanged": true,
+  "relaxation": {
+    "surface_collisions_before": 553,
+    "surface_relaxed": false,
+    "bed_cut_mm": 0.0,
+    "surface_collisions_after_relax": 553,
+    "seconds": 2.8523449823260307
+  },
+  "mesh_version": "m_948aadcf975c4cff826d0014",
+  "baseline_dimensions_mm": [
+    133.303701877594,
+    59.1595321893692,
+    150.252103805542
+  ],
+  "meshlib_version": "3.1.4.297",
+  "cut_and_fill": {
+    "operation": "MeshLib3.1.4.297 CutAndFill local prerequisite",
+    "input_sha256": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+    "before_pairs": 553,
+    "after_pairs": 508,
+    "boundary_loops": 0,
+    "seconds": 2.0675253942608833,
+    "stl_sha256": "c419e75b2c1b263b5709ed6d91e8f0a7cca7a49b5922680320810bf7137a0d8e",
+    "watertight": true,
+    "components": 10,
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2934611439704895,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.93,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9999803296746528,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 32,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 0,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure_preserved": true,
+    "floor_points_equal": false,
+    "can_apply_local_thickening": false
+  },
+  "local_thickening_attempted": false,
+  "physical_print": "not_run",
+  "baseline_prusa": {
+    "model_layers": 751,
+    "wall_direction_errors": 1
+  },
+  "k2_baseline_slice": {
+    "application": "Creality Print 7.3.3",
+    "preset": "Creality K2 0.4mm / CR-PLA / 0.20mm Standard + supports",
+    "status": "timeout",
+    "attempt_timeouts_seconds": [
+      30,
+      300
+    ],
+    "stage": "support generation",
+    "gcode_created": false
+  }
+}
