@@ -1,0 +1,639 @@
+{
+  "run_id": "8cb20a4c-9c29-4900-949e-fff45089e1b9",
+  "status": "succeeded",
+  "error": null,
+  "input_sha256": "01b920a9d18ec5584bf85419f0d36dde8bcc702e36c630f15fc1cbdfbd281401",
+  "height_mm": 50.0,
+  "request": {
+    "image_asset_id": "a_d14f8daa3dff402fbc5ab2207db5009f",
+    "height_value": 50.0,
+    "height_unit": "mm",
+    "scale_source": "user_target",
+    "orientation": {
+      "up_axis": "z",
+      "confirmed": true
+    },
+    "printer_profile_id": "demo_wall05_v2"
+  },
+  "tool_calls": 26,
+  "active_seconds": 254.7090623676777,
+  "operations": [
+    "prepare_image",
+    "analyze_complexity",
+    "reconstruct",
+    "clean",
+    "scale",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "repair_print_copy",
+    "inspect",
+    "export_original_glb",
+    "export_print_color"
+  ],
+  "files": {
+    "glb": {
+      "artifact_id": "t_dcfa9eb90ffa49ad_glb",
+      "relative_path": "runs/8cb20a4c-9c29-4900-949e-fff45089e1b9/tools/t_dcfa9eb90ffa49ad/print-copy.glb",
+      "sha256": "4d58d9c4c49b23384f66ee3de9b75bfa382b29c67b00509f3e96f87c5b5a30b9",
+      "dimensions_mm": [
+        64.87514823675156,
+        33.42081606388092,
+        49.74491191387642
+      ],
+      "faces": 18290
+    },
+    "stl": {
+      "artifact_id": "t_dcfa9eb90ffa49ad_stl",
+      "relative_path": "runs/8cb20a4c-9c29-4900-949e-fff45089e1b9/tools/t_dcfa9eb90ffa49ad/print-copy.stl",
+      "sha256": "c251d93e87a3831f37d423c4f75bf7ce6a7c6983e1c459dedb59bfdaf1fc38bb",
+      "dimensions_mm": [
+        64.87514877319336,
+        33.42081642150879,
+        49.7449127137661
+      ],
+      "faces": 18290
+    }
+  },
+  "consistency_failures": [],
+  "code_revision": "8e99684",
+  "execution": [
+    {
+      "backend": "trellis2_candidate",
+      "upstream_revision": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+      "exit_code": 0,
+      "exit_code_scope": "resident_request_not_process_exit",
+      "process_exit_code": null,
+      "execution_mode": "resident",
+      "process_wall_seconds": 177.52934987470508,
+      "process_wall_scope": "resident_request",
+      "seed": 1521137562,
+      "inference_profile": "course_fast",
+      "entry": "resident_model_worker.py",
+      "machine": "configured_linux_instance",
+      "device": "cuda:0",
+      "offline": true,
+      "automatic_retries": 0,
+      "input_sha256": "01b920a9d18ec5584bf85419f0d36dde8bcc702e36c630f15fc1cbdfbd281401",
+      "resident": {
+        "instance_id": "c2210a4a-37cf-40f5-a0a9-07ed9d0db09b",
+        "pid": 5831,
+        "request_index": 1,
+        "server_request_seconds": 177.5255869589746,
+        "model_reused": false
+      }
+    }
+  ],
+  "initial_mesh": [
+    {
+      "face_count": 29346,
+      "component_count": 4,
+      "watertight": false,
+      "boundary_edge_count": 84
+    }
+  ],
+  "delivery": {
+    "artifact_id": "t_dcfa9eb90ffa49ad_glb",
+    "mesh_version": "m_935097b3dc944bd390a3b732",
+    "independent_readback": true,
+    "print_check": "failed",
+    "print_certified": false,
+    "repair_attempts": 9,
+    "dimensions_mm": [
+      64.87514823675156,
+      33.42081606388092,
+      49.74491191387642
+    ],
+    "geometry_policy": "print_copy_color",
+    "original_artifact_id": "t_e29a4c99b0884b7e_original_glb",
+    "stl_artifact_id": "t_dcfa9eb90ffa49ad_stl",
+    "stl_support": {
+      "status": "blocked",
+      "artifact_id": null,
+      "pillar_count": 0,
+      "blocked_samples": 0,
+      "top_gap_mm": null,
+      "reason": "最终几何复检未通过，支撑STL尚不可用"
+    },
+    "warnings": [
+      "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+      "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+      "保留最佳有效GLB；打印检查未通过或未完整执行：wall_thickness=fail、bed_contact=fail。不能作为打印合格证明。"
+    ]
+  },
+  "checks": [
+    {
+      "name": "finite_coordinates",
+      "status": "pass",
+      "value": true,
+      "threshold": null,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "components",
+      "status": "pass",
+      "value": 1,
+      "threshold": 1,
+      "unit": "count",
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "boundary_edges",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "non_manifold_edges",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "non_manifold_vertices",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "watertight",
+      "status": "pass",
+      "value": true,
+      "threshold": true,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "normals",
+      "status": "pass",
+      "value": true,
+      "threshold": true,
+      "unit": null,
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "self_intersection",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "unit": null,
+      "tool_version": "Blender4.5.14/print_toolbox@b42d6862",
+      "details": {}
+    },
+    {
+      "name": "wall_thickness",
+      "status": "fail",
+      "value": {
+        "thin_face_count": 1091
+      },
+      "threshold": 0.5,
+      "unit": "mm",
+      "tool_version": "Blender4.5.14/print_toolbox@b42d6862",
+      "details": {
+        "flagged_area_mm2": 160.273241957048
+      }
+    },
+    {
+      "name": "overhang",
+      "status": "warn",
+      "value": 2296,
+      "threshold": 45.0,
+      "unit": "degree",
+      "tool_version": "Blender4.5.14/print_toolbox@b42d6862",
+      "details": {}
+    },
+    {
+      "name": "dimensions",
+      "status": "pass",
+      "value": 0.25508808612357825,
+      "threshold": 0.5,
+      "unit": "mm",
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {
+        "dimensions_mm": [
+          64.87514823675156,
+          33.42081606388092,
+          49.74491191387642
+        ]
+      }
+    },
+    {
+      "name": "build_volume",
+      "status": "pass",
+      "value": true,
+      "threshold": [
+        220.0,
+        220.0,
+        250.0
+      ],
+      "unit": "mm",
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {}
+    },
+    {
+      "name": "bed_contact",
+      "status": "fail",
+      "value": false,
+      "threshold": 0.01,
+      "unit": "mm",
+      "tool_version": "numpy1.26.4/trimesh4.0.5/geometry0.1",
+      "details": {
+        "contact_area_mm2": 0.0,
+        "minimum_z_mm": 0.12751999020110835
+      }
+    }
+  ],
+  "repair_attempts": [
+    {
+      "attempt": 1,
+      "status": "applied",
+      "input_mesh_version": "m_3834dc27fcb2419390042eeb",
+      "algorithm": "MeshFix+closed_shell_containment",
+      "candidate_sha256": "e9e5771a5b3c59e1d2aac000fad6ceaa613620c142bd7a72e96a546d7f764629",
+      "moved_original_vertices": null,
+      "source_mesh_version": "m_3834dc27fcb2419390042eeb",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9741576857629042,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "status": "applied",
+      "input_mesh_version": "m_bc4275e359c6402985a6d4e1",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "0a84f0f929fa132c810418ba6376144d3f64ee7e08d08c34bb18cdc54624c411",
+      "moved_original_vertices": 118,
+      "source_mesh_version": "m_bc4275e359c6402985a6d4e1",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 3,
+      "status": "applied",
+      "input_mesh_version": "m_b905838220c84d96a097835e",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "4c5a2de55e0c34c1b3e227c4552dfa95110bb0fd55e9ec42d1da16c41409877c",
+      "moved_original_vertices": 65,
+      "source_mesh_version": "m_b905838220c84d96a097835e",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 4,
+      "status": "applied",
+      "input_mesh_version": "m_f44c009ed23c402bac0c101b",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "21c97da69d4d8dfb2e67803146ead7515dc551444ef72dc0bc31cc92993aff7c",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_f44c009ed23c402bac0c101b",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 5,
+      "status": "applied",
+      "input_mesh_version": "m_935097b3dc944bd390a3b732",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "cd4ea80ae8e6144cddbe1e08a691fbd82100fce4eb365781a05d4b811e9c6ec0",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_935097b3dc944bd390a3b732",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 6,
+      "status": "applied",
+      "input_mesh_version": "m_935097b3dc944bd390a3b732",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "f22bb7d886fe0ff061d4a602074b91678a5092b7bd1981c75650f24f0fdba3d7",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_935097b3dc944bd390a3b732",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 7,
+      "status": "applied",
+      "input_mesh_version": "m_935097b3dc944bd390a3b732",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "c4b85ab8b72b98ff2f6917c00ce88c0182687c4f9bab148f119f67242d8a80cc",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_935097b3dc944bd390a3b732",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 8,
+      "status": "applied",
+      "input_mesh_version": "m_935097b3dc944bd390a3b732",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "cd4ea80ae8e6144cddbe1e08a691fbd82100fce4eb365781a05d4b811e9c6ec0",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_935097b3dc944bd390a3b732",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "attempt": 9,
+      "status": "applied",
+      "input_mesh_version": "m_935097b3dc944bd390a3b732",
+      "algorithm": "locked_patch_remesh_v2",
+      "candidate_sha256": "f22bb7d886fe0ff061d4a602074b91678a5092b7bd1981c75650f24f0fdba3d7",
+      "moved_original_vertices": 0,
+      "source_mesh_version": "m_935097b3dc944bd390a3b732",
+      "reference_version": "m_3834dc27fcb2419390042eeb",
+      "structure_accepted": true,
+      "silhouette_iou": {
+        "minimum": 0.93,
+        "accepted": true,
+        "views": {
+          "xz": 0.9743101160298071,
+          "yz": 0.9777621941717314
+        }
+      },
+      "opening_preservation": {
+        "accepted": true,
+        "views": {
+          "xz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          },
+          "yz": {
+            "checked_opening_count": 1,
+            "damaged_opening_count": 0
+          }
+        }
+      },
+      "error": null
+    }
+  ],
+  "slicing": {
+    "stl_sha256": "c251d93e87a3831f37d423c4f75bf7ce6a7c6983e1c459dedb59bfdaf1fc38bb",
+    "stl_bounds_mm": [
+      [
+        -32.418113708496094,
+        -16.710556030273438,
+        0.12751999497413635
+      ],
+      [
+        32.457035064697266,
+        16.71026039123535,
+        49.872432708740234
+      ]
+    ],
+    "stl_dimensions_mm": [
+      64.87514877319336,
+      33.42081642150879,
+      49.7449127137661
+    ],
+    "stl_connected_components": 1,
+    "stl_watertight": true,
+    "slicer_exit": 0,
+    "direction_errors": 0,
+    "slice_warnings": [],
+    "gcode_created": true,
+    "physical_print": "not_run",
+    "gcode": {
+      "passed": true,
+      "layers": 287,
+      "first_z_mm": 0.2,
+      "last_z_mm": 49.8,
+      "has_extrusion_moves": true,
+      "physical_print": false,
+      "gcode_sha256": "e543f6b9da1d2a3faa19b0b35376d49bcbff16a1b9df0f04df9c0f15720861ba",
+      "first_layer_model_segments": 337,
+      "first_model_z_mm": 0.2,
+      "last_model_z_mm": 49.8,
+      "model_layers": 249,
+      "exterior_perimeter_layers": 249,
+      "model_layer_gaps": [],
+      "support_segments_present": true,
+      "estimates": [
+        "; filament used [mm] = 7460.28",
+        "; filament used [cm3] = 17.94",
+        "; estimated printing time (normal mode) = 2h 31m 59s",
+        "; estimated printing time (silent mode) = 2h 39m 51s"
+      ]
+    },
+    "first_layer": {
+      "mesh_section_area_mm2": 0.0,
+      "extrusion_coverage_with_0_3mm_raster_margin": null,
+      "largest_uncovered_patch_area_mm2": 0,
+      "section_z_mm": 0.1,
+      "raster_step_mm": 0.1
+    }
+  },
+  "source": {
+    "image": "3DBenchy-小船.jpg",
+    "credit": "Creative Tools",
+    "url": "https://www.flickr.com/photos/creative_tools/16469733254/",
+    "license": "CC BY 2.0",
+    "size_px": [
+      500,
+      500
+    ]
+  }
+}
