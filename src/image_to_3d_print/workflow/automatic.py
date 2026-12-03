@@ -155,7 +155,12 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                     inspection=MeshInspection.model_validate(outcome.tool.data['inspection'])
                     if inspection.mesh_version!=ctx['mesh_version']:raise ToolFailure('STATE_CONFLICT','检查版本不匹配')
                     ctx['inspection']=inspection.model_dump(mode='json');ctx.setdefault('inspection_history',[]).append(ctx['inspection'])
-                    faces=len(load_mesh(root/MeshStore(root).get(ctx['run_id'],ctx['mesh_version']).relative_path).faces)
+                    mesh=load_mesh(root/MeshStore(root).get(ctx['run_id'],ctx['mesh_version']).relative_path)
+                    faces=len(mesh.faces)
+                    if print_first:
+                        from ..geometry.print_structure import checked_floor_depth
+                        height=ModelTaskRequest.model_validate(ctx['request']).height_mm
+                        ctx['can_trim_oversized_floor']=checked_floor_depth(mesh,inspection,height) is not None
                     score=(sum(c.status=='not_run' for c in inspection.checks),sum(c.status=='fail' for c in inspection.checks),inspection.boundary_edge_count+inspection.non_manifold_edge_count+inspection.non_manifold_vertex_count,faces)
                     best=ctx.get('best_checked')
                     best_score=tuple(best['score']) if best else ()
@@ -190,6 +195,7 @@ def build_generation_graph(settings,store,checkpointer,tool_dispatch=dispatch,la
                         budget_low=print_first and settings.max_tool_calls-ctx['tool_calls']<6
                         oversized=(print_first and ctx.get('repair_attempts',0)==0 and inspection is not None
                                    and inspection.component_count==1
+                                   and not ctx.get('can_trim_oversized_floor',False)
                                    and fitting_height(inspection,ctx['profile'].get('build_volume_mm')) is not None)
                         if oversized:
                             ctx['warnings'].append('已保留请求高度，跳过超出打印空间的单主体网格修复。')

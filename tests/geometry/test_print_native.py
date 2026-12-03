@@ -90,6 +90,23 @@ def test_print_first_bed_crop_keeps_nested_opening(native, tmp_path):
     assert readback.area_faces[touches_bed].sum() == pytest.approx(np.pi*(25-9), rel=.01)
 
 
+def test_print_first_oversized_floor_only_trims_the_bottom_layer(native, tmp_path):
+    from image_to_3d_print.geometry.print_structure import check_main_structure, oversized_floor_depth
+
+    profile = np.array([[0.,0.], [267.,0.], [267.,1.05], [38.,1.05], [38.,100.], [0.,100.]])
+    source = trimesh.creation.revolve(profile, sections=64)
+    before = source.vertices.copy()
+    depth = oversized_floor_depth(source, [220., 220., 250.], 100.)
+    result, facts = native.compensate(source,tmp_path,False,False,.5,100.,'print-first-v3',floor_trim_mm=depth)
+
+    assert facts['oversized_floor_trim_mm'] == pytest.approx(1.3)
+    assert len(result.split()) == 1 and result.is_volume
+    assert result.bounds[0, 2] == pytest.approx(0., abs=1e-5)
+    assert result.extents.tolist() == pytest.approx([77., 77., 100.], abs=.03)
+    assert check_main_structure(source, result)['accepted']
+    np.testing.assert_array_equal(source.vertices, before)
+
+
 @pytest.mark.parametrize('thickness,expected',[(.4,True),(.499,True),(.5,False),(.8,False)])
 def test_linux_blender_half_mm_threshold(tmp_path,thickness,expected):
     file=os.environ.get('I3D_PRINT_INSPECTION_CONFIG')

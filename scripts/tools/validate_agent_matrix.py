@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -18,12 +19,12 @@ from image_to_3d_print.tools import digest
 
 
 CASES = ('dev_n01', 'dev_n02', 'dev_n04', 'dev_n05')
-OPTIONAL_CASES = ('eval_n03',)
+OPTIONAL_CASES = ('dev_n03', 'dev_n06', 'eval_n03')
 PROFILE = 'demo_wall05_v2'
 HEIGHT_MM = 120
 
 
-def collect(client, storage, run, prior):
+def collect(client, storage, run, prior, height_mm):
     response = client.get(f'/api/v1/model-tasks/{run}/runtime')
     response.raise_for_status()
     runtime = response.json()
@@ -46,7 +47,10 @@ def collect(client, storage, run, prior):
     if delivery:
         artifacts = {item['artifact_id']: item for item in data['artifacts']}
         for kind, field in [('glb', 'artifact_id'), ('stl', 'stl_artifact_id')]:
-            artifact = artifacts[delivery[field]]
+            artifact = artifacts.get(delivery.get(field))
+            if artifact is None:
+                validation.append(f'未交付{kind}文件')
+                continue
             if artifact['mesh_version']!=delivery['mesh_version']:
                 validation.append(f'{kind}版本不一致')
             file = storage / artifact['relative_path']
@@ -55,7 +59,7 @@ def collect(client, storage, run, prior):
             if contents.status_code!=200 or hashlib.sha256(contents.content).hexdigest()!=file_sha256:
                 validation.append(f'{kind}下载不匹配')
             model = load_mesh(file)
-            if abs(model.extents[2]-HEIGHT_MM)>1.5:
+            if abs(model.extents[2]-height_mm)>1.5:
                 validation.append(f'{kind}目标高度不符')
             files[kind] = {'artifact_id': artifact['artifact_id'],'relative_path': artifact['relative_path'],
                            'sha256': file_sha256,'dimensions_mm': model.extents.tolist(),'faces': len(model.faces)}
@@ -81,7 +85,7 @@ def collect(client, storage, run, prior):
             'consistency_failures': validation}
 
 
-def run_matrix(project, config, output, selected):
+def run_matrix(project, config, output, selected, height_mm):
     live = Settings.model_validate_json(config.read_text(encoding='utf-8'))
     if output.is_relative_to(live.root.resolve()) or output.exists():
         raise ValueError('选择生产存储之外尚不存在的独立输出目录')
@@ -100,7 +104,7 @@ def run_matrix(project, config, output, selected):
         raise ValueError('固定开发案例不完整')
     worker = Worker(settings)
     summary = {'evaluation_kind': 'real_development_images_with_worker','dataset': dataset['dataset_version'],
-               'profile': PROFILE,'height_mm': HEIGHT_MM,'export_target_faces': 50000,'texture_size': 2048,
+               'profile': PROFILE,'height_mm': height_mm,'export_target_faces': 50000,'texture_size': 2048,
                'cases': [],'boundaries': {}}
 
     def save():
@@ -115,7 +119,7 @@ def run_matrix(project, config, output, selected):
                 source = project/cases[key]['asset_path']
                 asset = client.post('/api/v1/assets',files={'file':(source.name,source.read_bytes(),'image/png')})
                 asset.raise_for_status()
-                request = {'image_asset_id':asset.json()['asset_id'],'height_value':HEIGHT_MM,'height_unit':'mm',
+                request = {'image_asset_id':asset.json()['asset_id'],'height_value':height_mm,'height_unit':'mm',
                            'scale_source':'user_target','orientation':{'up_axis':'z','confirmed':True},
                            'printer_profile_id':PROFILE}
                 task = {'request': request,'backend': 'trellis2_candidate',
@@ -129,14 +133,14 @@ def run_matrix(project, config, output, selected):
                 run = created.json()['run_id']
                 duplicate = client.post('/api/v1/model-tasks',json=task,headers=headers)
                 duplicate.raise_for_status()
-                changed = client.post('/api/v1/model-tasks',json={**task,'request':{**request,'height_value':125}},headers=headers)
+                changed = client.post('/api/v1/model-tasks',json={**task,'request':{**request,'height_value':height_mm+1}},headers=headers)
                 entry = {'case_id':key,'split':cases[key]['split'],'source':cases[key]['asset_path'],
                          'image_sha256':digest(source),'run_id':run,
                          'idempotent':duplicate.json()['run_id']==run,'idempotency_conflict_http':changed.status_code}
                 summary['cases'].append(entry)
                 save()
                 worker.run_once()
-                entry.update(collect(client,settings.root,run,prior))
+                entry.update(collect(client,settings.root,run,prior,height_mm))
                 prior = run
                 save()
                 print(json.dumps({k:entry.get(k) for k in ('case_id','status','error','active_seconds','tool_calls','consistency_failures')},
@@ -151,8 +155,11 @@ if __name__=='__main__':
     parser.add_argument('--project',type=Path,required=True)
     parser.add_argument('--config',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--height-mm',type=float,default=HEIGHT_MM)
     parser.add_argument('--cases',nargs='+',choices=(*CASES,*OPTIONAL_CASES),default=CASES)
     args = parser.parse_args()
     if len(set(args.cases))!=len(args.cases):
         parser.error('每个案例在同一矩阵中最多运行一次')
-    sys.exit(run_matrix(args.project.resolve(),args.config.resolve(),args.output.resolve(),args.cases))
+    if not math.isfinite(args.height_mm) or args.height_mm<=0:
+        parser.error('测试高度必须是有限正数')
+    sys.exit(run_matrix(args.project.resolve(),args.config.resolve(),args.output.resolve(),args.cases,args.height_mm))

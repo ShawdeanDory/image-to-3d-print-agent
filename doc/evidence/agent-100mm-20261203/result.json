@@ -1,0 +1,971 @@
+{
+  "code_baseline": "e008184",
+  "dataset_version": "1.0.0",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "model_revision": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+  "height_mm": 100,
+  "one_image_per_task": true,
+  "manual_mesh_edits": false,
+  "backend_check_profile": "demo_wall05_v2",
+  "slicer": "PrusaSlicer2.9.6",
+  "slicer_profile": "fixtures/p0/demo_fdm_pla.ini",
+  "slicer_profile_sha256": "f3bd3380b2ea411cdb4a16d7db08f52457f99c82edc859931005b42a8e1d3c4a",
+  "slicer_support_enabled": true,
+  "school_printer_profile": "unknown",
+  "physical_print": "not_run",
+  "windows_tests": {
+    "passed": 353,
+    "skipped": 23,
+    "warnings": 2
+  },
+  "linux_floor_and_opening_tests": {
+    "passed": 7,
+    "deselected": 10
+  },
+  "floor_trim_validation": {
+    "fixture_cut_mm": 1.3,
+    "real_knob_rerun_triggered": false,
+    "qualification_based_on_same_seed": false
+  },
+  "cases": [
+    {
+      "case_id": "dev_n03",
+      "input_file": "fixtures/p1/procedural/block.png",
+      "input_sha256": "5c688527a098b850a75963d56d5b512d703bb1135fbb2f2bf28009b167b6b1e1",
+      "run_id": "e68d3ee8-1195-4dc9-907a-e9254c3cd486",
+      "run_set": "baseline",
+      "seed": 1754086757,
+      "parameters": {
+        "pipeline_type": "1024_cascade",
+        "seed": 1754086757,
+        "decimation_target": 50000,
+        "texture_size": 2048,
+        "export_target_source": "task_budget",
+        "texture_size_source": "manual",
+        "remesh": true,
+        "remesh_band": 1,
+        "remesh_project": 0,
+        "official_pbr_video": false
+      },
+      "model_seconds": 158.76853116601706,
+      "active_seconds": 212.06131104007363,
+      "status": "succeeded",
+      "dimensions_mm": [
+        468.56656670570374,
+        468.56436133384705,
+        100.00000149011612
+      ],
+      "mesh_version": "m_5ac2ac40c27c494e939c0373",
+      "print_check": "failed",
+      "support_stl_status": "blocked",
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 88
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 19889
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 1.4901161193847656e-06
+        },
+        "build_volume": {
+          "status": "fail",
+          "value": false
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "attempt": 2,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 4,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 5,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 6,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 7,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 8,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 9,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        }
+      ],
+      "oversized_floor_repairs": [],
+      "warnings": [
+        "打印副本修复失败，保留最佳有效版本：原生打印修复失败，保留本轮日志和之前版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "当前尺寸超出打印空间。保持当前比例与朝向时，可将目标高度调到46.9mm以内，或选择更大的打印空间。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：wall_thickness=fail、build_volume=fail。不能作为打印合格证明。"
+      ],
+      "final_sha256": {
+        "glb": "06db56e662bf2950a1b68f2ff77253530460728ff0077020cb67d2c522f38e50",
+        "stl": "b1132c61000153b2630ec34cc14f81ab21f0bf893b924d93ad885e44bc93df95"
+      },
+      "slicing": {
+        "stl_sha256": "b1132c61000153b2630ec34cc14f81ab21f0bf893b924d93ad885e44bc93df95",
+        "stl_bounds_mm": [
+          [
+            -234.2807159423828,
+            -234.2843780517578,
+            -9.158480734288901e-23
+          ],
+          [
+            234.2858428955078,
+            234.2799835205078,
+            100.0
+          ]
+        ],
+        "stl_dimensions_mm": [
+          468.5665588378906,
+          468.5643615722656,
+          100.0
+        ],
+        "stl_connected_components": 1,
+        "stl_watertight": true,
+        "slicer_exit": 0,
+        "direction_errors": 0,
+        "slice_warnings": [
+          "All objects are outside of the print volume."
+        ],
+        "gcode_created": false,
+        "physical_print": "not_run"
+      },
+      "over_bed_xy_evidence": {
+        "vertices_outside_centered_bed": 15988,
+        "z_min_mm": 5.888975143432617,
+        "z_max_mm": 6.809607028961182,
+        "sections": {
+          "1": [
+            56.06449610146223,
+            84.47205907303956
+          ],
+          "10": [
+            56.083484597304775,
+            84.50497032111302
+          ],
+          "20": [
+            56.07890086691102,
+            84.49830934526916
+          ],
+          "50": [
+            56.07986358476326,
+            84.5009741584444
+          ],
+          "90": [
+            56.07977871503978,
+            84.49957729260284
+          ],
+          "98": [
+            56.07645881158189,
+            84.49852478957635
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "dev_n01",
+      "input_file": "fixtures/p0/hamburger.png",
+      "input_sha256": "2f16cb1f2bb932ae643cd4acc09bb6ecb51c84eca32dd5a7c71ea4980b40b51a",
+      "run_id": "f914fdad-72c0-410d-bfe6-63d2f4c52c99",
+      "run_set": "baseline",
+      "seed": 1670287075,
+      "parameters": {
+        "pipeline_type": "1024_cascade",
+        "seed": 1670287075,
+        "decimation_target": 50000,
+        "texture_size": 2048,
+        "export_target_source": "task_budget",
+        "texture_size_source": "manual",
+        "remesh": true,
+        "remesh_band": 1,
+        "remesh_project": 0,
+        "official_pbr_video": false
+      },
+      "model_seconds": 59.69314615428448,
+      "active_seconds": 1004.5520053170621,
+      "status": "succeeded",
+      "dimensions_mm": [
+        207.66030251979828,
+        208.29038321971893,
+        100.34869611263275
+      ],
+      "mesh_version": "m_45e04851a6fb408b8fb92bf8",
+      "print_check": "failed",
+      "support_stl_status": "blocked",
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "fail",
+          "value": 201
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 810568
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 429538
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 0.34869611263275146
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected",
+          "error": {
+            "code": "INVALID_ARGUMENT",
+            "message": "候选缺失连续主结构，保留上一有效版本"
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "attempt": 3,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "attempt": 4,
+          "status": "applied",
+          "error": null
+        }
+      ],
+      "oversized_floor_repairs": [],
+      "warnings": [
+        "打印副本修复失败，保留最佳有效版本：候选缺失连续主结构，保留上一有效版本",
+        "末轮融合后删除仍分离的副壳体274个，原件和删除前候选后台保留。",
+        "打印检查未完整执行：Blender检查超时，已终止本次进程组",
+        "彩色贴图转移失败，提供同版单色GLB与STL：最终修复几何与贴图源距离过大，拒绝不可靠颜色对应",
+        "打印副本允许必要重网格、填实内腔、有限厚度补偿/底部切平，不含原UV/PBR；原始彩色GLB后台保留，未经重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：self_intersection=fail、wall_thickness=fail。不能作为打印合格证明。"
+      ],
+      "final_sha256": {
+        "glb": "d72691ad625d54db40f168218e62c03b7bb3486fe309cfd06c2171f31c355d0d",
+        "stl": "df979b30ae415698def5b4a36e58368004cc619fe059aa2dee6d77727fb4bc9b"
+      },
+      "slicing": {
+        "stl_sha256": "df979b30ae415698def5b4a36e58368004cc619fe059aa2dee6d77727fb4bc9b",
+        "stl_bounds_mm": [
+          [
+            -103.93335723876953,
+            -104.15240478515625,
+            -1.5553598125895425e-22
+          ],
+          [
+            103.72694396972656,
+            104.13797760009766,
+            100.34869384765625
+          ]
+        ],
+        "stl_dimensions_mm": [
+          207.6603012084961,
+          208.2903823852539,
+          100.34869384765625
+        ],
+        "stl_connected_components": 1,
+        "stl_watertight": true,
+        "slicer_exit": 0,
+        "direction_errors": 2,
+        "slice_warnings": [
+          "[2026-12-03 10:56:56.170282] [0x00004700] [error]   Reversing even wall line causes it to be printed CCW instead of CW!",
+          "[2026-12-03 10:56:59.525121] [0x00004668] [error]   Reversing even wall line causes it to be printed CCW instead of CW!"
+        ],
+        "gcode_created": true,
+        "physical_print": "not_run",
+        "gcode": {
+          "passed": true,
+          "layers": 520,
+          "first_z_mm": 0.2,
+          "last_z_mm": 100.2,
+          "has_extrusion_moves": true,
+          "physical_print": false,
+          "gcode_sha256": "43ebd5dcda5f41726c61043d63e915e0b9cc7376404e0865fafd7b96f2193faa",
+          "first_layer_model_segments": 7994,
+          "first_model_z_mm": 0.2,
+          "last_model_z_mm": 100.2,
+          "model_layers": 501,
+          "exterior_perimeter_layers": 501,
+          "model_layer_gaps": [],
+          "support_segments_present": true,
+          "estimates": [
+            "; filament used [mm] = 121412.35",
+            "; filament used [cm3] = 292.03",
+            "; estimated printing time (normal mode) = 1d 16h 16m 7s",
+            "; estimated printing time (silent mode) = 1d 18h 30m 15s"
+          ]
+        },
+        "first_layer": {
+          "mesh_section_area_mm2": 9012.63,
+          "extrusion_coverage_with_0_3mm_raster_margin": 0.9993,
+          "largest_uncovered_patch_area_mm2": 0.35,
+          "section_z_mm": 0.1,
+          "raster_step_mm": 0.1
+        }
+      }
+    },
+    {
+      "case_id": "dev_n06",
+      "input_file": "fixtures/p1/procedural/knob.png",
+      "input_sha256": "2a75e4e15f9c6305b588cd6c98fa917eec2617e8cbe9bf800075c26c6af65436",
+      "run_id": "cf76c717-6295-4dc9-bc0e-6ced9e280538",
+      "run_set": "knob",
+      "seed": 65967505,
+      "parameters": {
+        "pipeline_type": "1024_cascade",
+        "seed": 65967505,
+        "decimation_target": 50000,
+        "texture_size": 2048,
+        "export_target_source": "task_budget",
+        "texture_size_source": "manual",
+        "remesh": true,
+        "remesh_band": 1,
+        "remesh_project": 0,
+        "official_pbr_video": false
+      },
+      "model_seconds": 138.02549847960472,
+      "active_seconds": 183.63850028067827,
+      "status": "succeeded",
+      "dimensions_mm": [
+        535.5913639068604,
+        535.591721534729,
+        100.00000149011612
+      ],
+      "mesh_version": "m_62bbb619fd2e42719be4676f",
+      "print_check": "failed",
+      "support_stl_status": "blocked",
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 82
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 1078
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 1.4901161193847656e-06
+        },
+        "build_volume": {
+          "status": "fail",
+          "value": false
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "attempt": 2,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 4,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 5,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 6,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 7,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 8,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 9,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        }
+      ],
+      "oversized_floor_repairs": [],
+      "warnings": [
+        "打印副本修复失败，保留最佳有效版本：原生打印修复失败，保留本轮日志和之前版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "当前尺寸超出打印空间。保持当前比例与朝向时，可将目标高度调到41.0mm以内，或选择更大的打印空间。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：wall_thickness=fail、build_volume=fail。不能作为打印合格证明。"
+      ],
+      "final_sha256": {
+        "glb": "a716014eee902d1558275db3ba0557258522e00b6bd03d28503bee36f833757b",
+        "stl": "39954760d6f8d22bf327eb97c4368bb9c406f41a74e8d23fe192b33e7c3a8bcf"
+      },
+      "slicing": {
+        "stl_sha256": "39954760d6f8d22bf327eb97c4368bb9c406f41a74e8d23fe192b33e7c3a8bcf",
+        "stl_bounds_mm": [
+          [
+            -267.7952880859375,
+            -267.7949523925781,
+            -1.1104991862478126e-22
+          ],
+          [
+            267.79608154296875,
+            267.7967529296875,
+            100.0
+          ]
+        ],
+        "stl_dimensions_mm": [
+          535.5913696289062,
+          535.5917053222656,
+          100.0
+        ],
+        "stl_connected_components": 1,
+        "stl_watertight": true,
+        "slicer_exit": 0,
+        "direction_errors": 0,
+        "slice_warnings": [
+          "All objects are outside of the print volume."
+        ],
+        "gcode_created": false,
+        "physical_print": "not_run"
+      },
+      "over_bed_xy_evidence": {
+        "vertices_outside_centered_bed": 16915,
+        "z_min_mm": -1.1104991862478126e-22,
+        "z_max_mm": 1.058921217918396,
+        "sections": {
+          "1": [
+            534.9201192041542,
+            534.9689325097452
+          ],
+          "10": [
+            76.18300972513624,
+            75.52675993935357
+          ],
+          "20": [
+            76.20995869918193,
+            75.43700740033178
+          ],
+          "50": [
+            75.30875872174744,
+            74.47237321268224
+          ],
+          "90": [
+            46.94660656744759,
+            47.17630384163757
+          ],
+          "98": [
+            20.932353151146692,
+            20.726540452076303
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "dev_n06",
+      "input_file": "fixtures/p1/procedural/knob.png",
+      "input_sha256": "2a75e4e15f9c6305b588cd6c98fa917eec2617e8cbe9bf800075c26c6af65436",
+      "run_id": "e4f6ee46-0ad5-4468-b1ab-9f28c89e1b8d",
+      "run_set": "fixed",
+      "seed": 1163979683,
+      "parameters": {
+        "pipeline_type": "1024_cascade",
+        "seed": 1163979683,
+        "decimation_target": 50000,
+        "texture_size": 2048,
+        "export_target_source": "task_budget",
+        "texture_size_source": "manual",
+        "remesh": true,
+        "remesh_band": 1,
+        "remesh_project": 0,
+        "official_pbr_video": false
+      },
+      "model_seconds": 186.9633619338274,
+      "active_seconds": 225.7067977078259,
+      "status": "succeeded",
+      "dimensions_mm": [
+        77.16665044426918,
+        77.17615365982056,
+        100.00000149011612
+      ],
+      "mesh_version": "m_d156d2af07e9402086866893",
+      "print_check": "failed",
+      "support_stl_status": "blocked",
+      "checks": {
+        "finite_coordinates": {
+          "status": "pass",
+          "value": true
+        },
+        "components": {
+          "status": "pass",
+          "value": 1
+        },
+        "boundary_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_edges": {
+          "status": "pass",
+          "value": 0
+        },
+        "non_manifold_vertices": {
+          "status": "pass",
+          "value": 0
+        },
+        "watertight": {
+          "status": "pass",
+          "value": true
+        },
+        "normals": {
+          "status": "pass",
+          "value": true
+        },
+        "self_intersection": {
+          "status": "pass",
+          "value": 0
+        },
+        "wall_thickness": {
+          "status": "fail",
+          "value": {
+            "thin_face_count": 2
+          }
+        },
+        "overhang": {
+          "status": "warn",
+          "value": 275
+        },
+        "dimensions": {
+          "status": "pass",
+          "value": 1.4901161193847656e-06
+        },
+        "build_volume": {
+          "status": "pass",
+          "value": true
+        },
+        "bed_contact": {
+          "status": "pass",
+          "value": true
+        }
+      },
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "applied",
+          "error": null
+        },
+        {
+          "attempt": 2,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 4,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 5,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 6,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 7,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 8,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        },
+        {
+          "attempt": 9,
+          "status": "failed",
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "message": "原生打印修复失败，保留本轮日志和之前版本"
+          }
+        }
+      ],
+      "oversized_floor_repairs": [],
+      "warnings": [
+        "打印副本修复失败，保留最佳有效版本：原生打印修复失败，保留本轮日志和之前版本",
+        "已有打印修复方案均已尝试，剩余缺陷见复检报告。",
+        "最终修复几何复用原贴图/PBR，UV按近表面对应重建；补洞/加厚位置的颜色为近似，未重烘焙。",
+        "保留最佳有效GLB；打印检查未通过或未完整执行：wall_thickness=fail。不能作为打印合格证明。"
+      ],
+      "final_sha256": {
+        "glb": "601c2ed115f36ed233cfd2b9aa1613521c59c48c7f8c8baa412db50458ef51e2",
+        "stl": "86a20a88734ea2fe8e8434e17882598e7e84d75f6cf179b728caacf0bc448def"
+      },
+      "slicing": {
+        "stl_sha256": "86a20a88734ea2fe8e8434e17882598e7e84d75f6cf179b728caacf0bc448def",
+        "stl_bounds_mm": [
+          [
+            -38.58388137817383,
+            -38.59224319458008,
+            2.74378223729298e-23
+          ],
+          [
+            38.582767486572266,
+            38.58391189575195,
+            100.0
+          ]
+        ],
+        "stl_dimensions_mm": [
+          77.1666488647461,
+          77.17615509033203,
+          100.0
+        ],
+        "stl_connected_components": 1,
+        "stl_watertight": true,
+        "slicer_exit": 0,
+        "direction_errors": 0,
+        "slice_warnings": [],
+        "gcode_created": true,
+        "physical_print": "not_run",
+        "gcode": {
+          "passed": true,
+          "layers": 500,
+          "first_z_mm": 0.2,
+          "last_z_mm": 100.0,
+          "has_extrusion_moves": true,
+          "physical_print": false,
+          "gcode_sha256": "4178dbc70dec088161e9784850c7774733040c7c23749dff4dcf5ec5bfe03e1a",
+          "first_layer_model_segments": 929,
+          "first_model_z_mm": 0.2,
+          "last_model_z_mm": 100.0,
+          "model_layers": 500,
+          "exterior_perimeter_layers": 500,
+          "model_layer_gaps": [],
+          "support_segments_present": false,
+          "estimates": [
+            "; filament used [mm] = 34142.00",
+            "; filament used [cm3] = 82.12",
+            "; estimated printing time (normal mode) = 5h 48m 15s",
+            "; estimated printing time (silent mode) = 5h 53m 42s"
+          ]
+        },
+        "first_layer": {
+          "mesh_section_area_mm2": 4607.97,
+          "extrusion_coverage_with_0_3mm_raster_margin": 1.0,
+          "largest_uncovered_patch_area_mm2": 0,
+          "section_z_mm": 0.1,
+          "raster_step_mm": 0.1
+        }
+      },
+      "over_bed_xy_evidence": {
+        "vertices_outside_centered_bed": 0,
+        "z_min_mm": null,
+        "z_max_mm": null,
+        "sections": {
+          "1": [
+            77.1312220119587,
+            77.1517574750088
+          ],
+          "10": [
+            77.10835330641589,
+            77.12747027469948
+          ],
+          "20": [
+            77.06856531447494,
+            77.10557257699124
+          ],
+          "50": [
+            77.11474470686123,
+            77.12383704877199
+          ],
+          "90": [
+            46.8019323569746,
+            46.81911108490556
+          ],
+          "98": [
+            23.143196290607026,
+            23.13841615517066
+          ]
+        }
+      },
+      "final_stl_independent_wall_audit": {
+        "stl_sha256": "86a20a88734ea2fe8e8434e17882598e7e84d75f6cf179b728caacf0bc448def",
+        "watertight": true,
+        "thin_faces": [
+          {
+            "face": 17810,
+            "xyz_mm": [
+              -18.024696985880535,
+              -33.11183547973633,
+              0.011529333030921407
+            ],
+            "area_mm2": 0.5754100336022476,
+            "first_layer_at_z_0_2_mm": {
+              "radius_mm": 0.6,
+              "stl_section_z_mm": 0.1,
+              "measured_coverage": 0.9702
+            }
+          },
+          {
+            "face": 19359,
+            "xyz_mm": [
+              -17.94714101155599,
+              -32.52002207438151,
+              0.0001963333294649298
+            ],
+            "area_mm2": 5.469854369926074e-08,
+            "first_layer_at_z_0_2_mm": {
+              "radius_mm": 0.6,
+              "stl_section_z_mm": 0.1,
+              "measured_coverage": 0.9564
+            }
+          }
+        ],
+        "self_intersections": 0
+      }
+    }
+  ],
+  "boundary_http": {
+    "invalid_upload": 422,
+    "missing_scale": 422
+  }
+}

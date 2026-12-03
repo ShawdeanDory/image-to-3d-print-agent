@@ -47,13 +47,15 @@ def gcode_summary(content,height,layer_height=None,supports=False):
 def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspection_config=None):
     wall = next((check for check in inspection.checks if check.name == 'wall_thickness'), None)
     print_first = config.policy == PRINT_FIRST_POLICY
+    from .geometry.print_structure import checked_floor_depth
+    floor_depth = checked_floor_depth(mesh, inspection, height) if print_first and phase <= 2 else None
     intersections = next((check for check in inspection.checks if check.name == 'self_intersection'), None)
     self_intersects = intersections is not None and intersections.status == 'fail'
     stable_base = any(check.name == 'bed_contact' and check.status == 'pass' for check in inspection.checks)
     wall_regions = None
     # 首先给自交修补让路。后续可在有证据的闭合件上避开残余自交尝试薄区补片。
     can_sample = intersections is None or intersections.status == 'pass' or (self_intersects and phase >= 3 and stable_base)
-    if print_first and can_sample and wall is not None and wall.status == 'fail':
+    if print_first and floor_depth is None and can_sample and wall is not None and wall.status == 'fail':
         indices = wall.details.get('face_indices')
         if (not indices or not isinstance(indices, list)
                 or any(type(face) is not int or not 0 <= face < len(mesh.faces) for face in indices)
@@ -81,6 +83,7 @@ def native_call(mesh,directory,phase,config,inspection,height,min_wall,inspectio
         'thin':not print_first and states.get('wall_thickness')=='fail',
         'bed':states.get('bed_contact')=='fail','height':height,'min_wall':min_wall}
     if config.policy!='legacy':request['policy']=config.policy
+    if floor_depth is not None:request['floor_trim_mm']=floor_depth
     if wall_regions is not None:request['wall_regions']=wall_regions
     file=directory/'request.json';file.write_text(json.dumps(request),encoding='utf-8')
     worker=Path(__file__).resolve().parents[2]/'scripts/tools/print_repair_worker.py'

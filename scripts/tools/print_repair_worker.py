@@ -46,7 +46,7 @@ def close_shells(mesh,folder,policy='legacy'):
         'removed_external_components':[]}
 
 
-def prepare_print_first_surface(native, folder, bed, phase):
+def prepare_print_first_surface(native, folder, bed, phase, floor_trim_mm=None):
     """保护薄表面的局部松弛和整实体截平，避免逐环填盖相互重叠。"""
     from meshlib import mrmeshpy as mm
 
@@ -77,7 +77,7 @@ def prepare_print_first_surface(native, folder, bed, phase):
     bounds = native.computeBoundingBox()
     low = np.array([bounds.min.x, bounds.min.y, bounds.min.z], dtype=float)
     high = np.array([bounds.max.x, bounds.max.y, bounds.max.z], dtype=float)
-    depth = min(.5, (high[2] - low[2]) * .1)
+    depth = floor_trim_mm if floor_trim_mm is not None else min(.5, (high[2] - low[2]) * .1)
     low += [-5., -5., depth]
     high += 5.
     clip = trimesh.creation.box(extents=high - low)
@@ -98,7 +98,7 @@ def prepare_print_first_surface(native, folder, bed, phase):
     return clipped.mesh, facts
 
 
-def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open_mesh=False):
+def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open_mesh=False,floor_trim_mm=None):
     from meshlib import mrmeshpy as mm
     print_first=policy==PRINT_FIRST_POLICY
     modern=policy=='wall05-components-v2' or print_first
@@ -153,7 +153,11 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
         facts['components']=components
         selected=folder/'retained-body.stl';retained.export(selected);native=mm.loadMesh(str(selected))
     if print_first:
-        native,surface=prepare_print_first_surface(native,folder,bed,phase)
+        native,surface=prepare_print_first_surface(native,folder,bed or floor_trim_mm is not None,phase,floor_trim_mm)
+        if floor_trim_mm is not None:
+            if not surface.get('bed_cut_method') or surface['surface_collisions_after_clip']:
+                raise ValueError('越界薄层截平未取得闭合且无自交的底面')
+            surface['oversized_floor_trim_mm']=floor_trim_mm
         facts.update(surface)
     elif bed or offset:
         params=mm.TrimWithPlaneParams();params.plane=mm.Plane3f(mm.Vector3f(0,0,1),float(native.computeBoundingBox().min.z)+.5)
@@ -186,7 +190,7 @@ def compensate(mesh,folder,thin,bed,min_wall,height,policy='legacy',phase=2,open
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--request',type=Path,required=True);args=parser.parse_args()
     req=json.loads(args.request.read_text(encoding='utf-8'));allowed={'input','output','native_paths','phase','thin','bed','min_wall','height'}
-    if not allowed<=set(req) or set(req)-allowed-{'policy','wall_regions'} or type(req['phase'])!=int:raise ValueError('未知原生算法参数')
+    if not allowed<=set(req) or set(req)-allowed-{'policy','wall_regions','floor_trim_mm'} or type(req['phase'])!=int:raise ValueError('未知原生算法参数')
     policy=req.get('policy','legacy')
     if policy not in {'legacy','wall05-components-v2',PRINT_FIRST_POLICY}:raise ValueError('未知打印修复政策')
     print_first=policy==PRINT_FIRST_POLICY
@@ -206,7 +210,14 @@ def main():
     mesh=trimesh.Trimesh(v,f,process=False)
     if print_first and req['thin']:
         raise ValueError('薄壁必须走局部测量和加厚路径')
-    if 'wall_regions' in req:
+    if 'floor_trim_mm' in req:
+        depth=req['floor_trim_mm']
+        if (not print_first or 'wall_regions' in req or not mesh.is_volume
+                or type(depth) not in (int,float) or not .25<=depth<=min(1.5,.015*mesh.extents[2])):
+            raise ValueError('越界薄层截平参数无效')
+        out,facts=compensate(mesh,folder,False,False,req['min_wall'],req['height'],policy,
+            phase=max(2,req['phase']),floor_trim_mm=depth)
+    elif 'wall_regions' in req:
         if not print_first or not mesh.is_volume or not isinstance(req['wall_regions'], list):
             raise ValueError('局部重网格需要打印优先策略及可靠毫米体积')
         from meshlib import mrmeshpy as mm, mrmeshnumpy as mn

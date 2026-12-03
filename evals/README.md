@@ -36,6 +36,8 @@ PYTHONPATH=src runtime/envs/backend/bin/python scripts/tools/validate_agent_matr
 
 只有当前实例具备固定模型、完整`scripts/tools`及`locks/linux-geometry-tools.json`时才运行。新测试不会调用LLM。同一输出路径只运行一次。可用`--cases dev_n01`重跑单个案例并写入新目录。切片对照和实验结论见[评估记录](../doc/评估设计.md)。
 
+100mm试打验证使用`--height-mm 100 --cases dev_n03 dev_n01`，每个案例仍各自上传一张图。省略高度时保留之前脚本的120mm默认值。
+
 切片对照从`result.json`读取本次交付STL的路径及SHA256。将最终STL原样复制到隔离目录，核对摘要后使用以下命令。只有实际生成G-code时才记录其中的层数，同时读取切片日志中的范围和走线提示。
 
 ```powershell

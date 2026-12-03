@@ -4,6 +4,48 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import binary_fill_holes, binary_opening, distance_transform_edt, find_objects, label
+from trimesh.intersections import mesh_plane
+
+
+def oversized_floor_depth(mesh, build_volume, target_height=None):
+    """仅识别压住整个底部、同时撑大两个水平轴的极薄层。"""
+    bed = np.asarray(build_volume)
+    bounds = mesh.bounds
+    extents = mesh.extents
+    if not mesh.is_volume or extents[2] > bed[2] or np.any(extents[:2] <= bed[:2]):
+        return None
+    center_xy = bounds[:, :2].mean(axis=0)
+    outside = np.any(np.abs(mesh.vertices[:, :2] - center_xy) > bed[:2]/2, axis=1)
+    cut = float(mesh.vertices[outside, 2].max() - bounds[0, 2] + .25)
+    if cut > min(1.5, .015*extents[2]):
+        return None
+    cut_z = bounds[0, 2] + cut
+    body_xy = mesh.vertices[mesh.vertices[:, 2] > cut_z, :2]
+    if not len(body_xy):
+        return None
+    body_span = np.ptp(body_xy, axis=0)
+    height = extents[2] if target_height is None else target_height
+    scale = height/(extents[2]-cut)
+    if (np.any(body_span <= 0) or np.any(body_span*3 >= extents[:2])
+            or np.any(body_span*scale >= bed[:2] - 1) or height > bed[2]):
+        return None
+    section = mesh_plane(mesh, [0, 0, 1], [0, 0, cut_z]).reshape(-1, 3)
+    if not len(section):
+        return None
+    section_span = np.ptp(section[:, :2], axis=0)
+    remaining_span = np.ptp(np.concatenate((body_xy, section[:, :2])), axis=0)
+    if np.any(section_span < .6*body_span) or np.any(remaining_span*scale >= bed[:2] - 1):
+        return None
+    return cut
+
+
+def checked_floor_depth(mesh, inspection, target_height):
+    if inspection.component_count != 1 or not inspection.watertight or inspection.dimensions_mm is None:
+        return None
+    checks = {check.name: check for check in inspection.checks}
+    if checks['build_volume'].status != 'fail' or checks['self_intersection'].status != 'pass':
+        return None
+    return oversized_floor_depth(mesh, checks['build_volume'].threshold, target_height)
 
 
 def _project(mesh, horizontal, corner, pitch, size):
