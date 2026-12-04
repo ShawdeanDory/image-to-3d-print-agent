@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-04",
+  "scope": {
+    "fixed_round": 4,
+    "same_flower_rack": true,
+    "local_windows_cpu": true,
+    "reconstructed": false,
+    "production_changed": false,
+    "physical_print": "not_run"
+  },
+  "tools": {
+    "creality_print": "7.3 build 6461",
+    "windows_repair": "Printing3DModel.RepairAsync",
+    "blender": "4.5.14",
+    "prusa_slicer": "2.9.6",
+    "k2_profile": [
+      "Creality K2 0.4 nozzle",
+      "0.20mm Standard @Creality K2 0.4 nozzle",
+      "CR-PLA @Creality K2 0.4 nozzle",
+      "enable_support=1"
+    ]
+  },
+  "ai_before": {
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 477,
+      "completion_tokens": 116,
+      "total_tokens": 593,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 477
+    },
+    "decision": {
+      "mesh_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+      "operation": "stop",
+      "reason": "现有证据仅有走线方向错误计数与薄壁面数，均不能作为通过依据；自交255面尚无精确坐标且Creality修复可能为全对象，可能破坏32格孔与原贴床面，双视角IoU≥93%未验证，故回退停止。"
+    }
+  },
+  "placement": {
+    "source_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "app_export_sha256": "799bc33d048f2fc5044d8848d93d04a15138eb157fc83046dbb098aa7e08a121",
+    "aligned_stl_sha256": "2507902ebb203117712b54617dd8aa04b7ec9439fecf3e95007a1c0344365b4c",
+    "translation_removed_mm": [
+      130.0,
+      130.0,
+      75.12605285644531
+    ],
+    "translation_basis": "K2 plate-center XY offset verified by matching sampled vertices, Z offset from minimum bounds",
+    "sampled_vertices": 41215,
+    "nearest_distance_p90_mm": 0.0024955452934570265,
+    "source_bounds_mm": [
+      [
+        -65.0576400756836,
+        -29.969545364379883,
+        -6.869807814891665e-23
+      ],
+      [
+        68.24605560302734,
+        29.189987182617188,
+        150.25210571289062
+      ]
+    ],
+    "raw_export_bounds_mm": [
+      [
+        64.94320678710938,
+        100.0312271118164,
+        75.12605285644531
+      ],
+      [
+        198.24520874023438,
+        159.189208984375,
+        225.37815856933594
+      ]
+    ],
+    "aligned_bounds_mm": [
+      [
+        -65.05679321289062,
+        -29.968772888183594,
+        0.0
+      ],
+      [
+        68.24520874023438,
+        29.189208984375,
+        150.25210571289062
+      ]
+    ]
+  },
+  "reference_round04": {
+    "sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "geometry": {
+      "face_count": 1425876,
+      "component_count": 1,
+      "watertight": true,
+      "normals_consistent": true,
+      "boundary_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 0,
+      "dimensions": [
+        133.30369567871094,
+        59.15953254699707,
+        150.25210571289062
+      ]
+    },
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2934611439704895,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.93,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9999803294167017,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 32,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 1.0,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 0,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": true,
+    "floor": {
+      "test": "same XY footprint at 0.05mm, contact faces within 0.01mm of the bed",
+      "iou": 1.0,
+      "reference_area_mm2": 1339.8325000000002,
+      "candidate_area_mm2": 1339.8325000000002,
+      "minimum_z_mm": -6.869807814891665e-23,
+      "passed": true
+    },
+    "blender": {
+      "version": "4.5.14",
+      "self_intersection_faces": 255,
+      "thin_face_count": 554149,
+      "thin_flagged_area_mm2": 35239.34495630989
+    }
+  },
+  "creality_candidate": {
+    "sha256": "2507902ebb203117712b54617dd8aa04b7ec9439fecf3e95007a1c0344365b4c",
+    "geometry": {
+      "face_count": 1427652,
+      "component_count": 1,
+      "watertight": true,
+      "normals_consistent": true,
+      "boundary_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 227,
+      "dimensions": [
+        133.302001953125,
+        59.157981872558594,
+        150.25210571289062
+      ]
+    },
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2934611439704895,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.93,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9997180882449355,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 32,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 0.9998486052761061,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 0,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": true,
+    "floor": {
+      "test": "same XY footprint at 0.05mm, contact faces within 0.01mm of the bed",
+      "iou": 0.9938888463985047,
+      "reference_area_mm2": 1339.8325000000002,
+      "candidate_area_mm2": 1332.3225000000002,
+      "minimum_z_mm": 0.0,
+      "passed": false
+    },
+    "blender": {
+      "version": "4.5.14",
+      "self_intersection_faces": 446,
+      "thin_face_count": 555591,
+      "thin_flagged_area_mm2": 35260.075605898855
+    }
+  },
+  "candidate_vs_round04": {
+    "sha256": "2507902ebb203117712b54617dd8aa04b7ec9439fecf3e95007a1c0344365b4c",
+    "geometry": {
+      "face_count": 1427652,
+      "component_count": 1,
+      "watertight": true,
+      "normals_consistent": true,
+      "boundary_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 227,
+      "dimensions": [
+        133.302001953125,
+        59.157981872558594,
+        150.25210571289062
+      ]
+    },
+    "shape": {
+      "method": "bounded_thickening_v1",
+      "accepted": true,
+      "sample_pitch_mm": 0.2934611439704895,
+      "edge_allowance_mm": 0.9,
+      "max_extent_growth_mm": 2.5,
+      "outward_growth_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_far_added_fraction": 0.03,
+      "min_view_iou": 0.93,
+      "min_opening_core_retention": 0.65,
+      "views": {
+        "xz": {
+          "iou": 0.9997377513489415,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 32,
+          "damaged_openings": []
+        },
+        "yz": {
+          "iou": 0.9998486052761061,
+          "far_added_fraction": 0.0,
+          "checked_opening_count": 0,
+          "damaged_openings": []
+        }
+      }
+    },
+    "structure": true,
+    "floor": {
+      "test": "same XY footprint at 0.05mm, contact faces within 0.01mm of the bed",
+      "iou": 0.9938888463985047,
+      "reference_area_mm2": 1339.8325000000002,
+      "candidate_area_mm2": 1332.3225000000002,
+      "minimum_z_mm": 0.0,
+      "passed": false
+    }
+  },
+  "baseline_floor_sections_vs_original": {
+    "0.1": {
+      "iou": 1.0,
+      "lost_area_mm2": 0.0,
+      "largest_new_gap_mm2": 0.0
+    },
+    "0.4": {
+      "iou": 1.0,
+      "lost_area_mm2": 0.0,
+      "largest_new_gap_mm2": 0.0
+    },
+    "1.0": {
+      "iou": 1.0,
+      "lost_area_mm2": 0.0,
+      "largest_new_gap_mm2": 0.0
+    },
+    "2.0": {
+      "iou": 1.0,
+      "lost_area_mm2": 0.0,
+      "largest_new_gap_mm2": 0.0
+    }
+  },
+  "candidate_floor_sections_vs_original": {
+    "0.1": {
+      "iou": 0.9964339046515256,
+      "lost_area_mm2": 1.0000000000000002,
+      "largest_new_gap_mm2": 0.18000000000000005
+    },
+    "0.4": {
+      "iou": 0.9993504141601839,
+      "lost_area_mm2": 2.7100000000000004,
+      "largest_new_gap_mm2": 0.17000000000000004
+    },
+    "1.0": {
+      "iou": 0.9981376247552648,
+      "lost_area_mm2": 0.8300000000000002,
+      "largest_new_gap_mm2": 0.030000000000000006
+    },
+    "2.0": {
+      "iou": 0.9984990204133224,
+      "lost_area_mm2": 0.39000000000000007,
+      "largest_new_gap_mm2": 0.030000000000000006
+    }
+  },
+  "candidate_floor_sections_vs_round04": {
+    "0.1": {
+      "iou": 0.9964339046515256,
+      "lost_area_mm2": 1.0000000000000002,
+      "largest_new_gap_mm2": 0.18000000000000005
+    },
+    "0.4": {
+      "iou": 0.9993504141601839,
+      "lost_area_mm2": 2.7100000000000004,
+      "largest_new_gap_mm2": 0.17000000000000004
+    },
+    "1.0": {
+      "iou": 0.9981376247552648,
+      "lost_area_mm2": 0.8300000000000002,
+      "largest_new_gap_mm2": 0.030000000000000006
+    },
+    "2.0": {
+      "iou": 0.9984990204133224,
+      "lost_area_mm2": 0.39000000000000007,
+      "largest_new_gap_mm2": 0.030000000000000006
+    }
+  },
+  "k2_baseline": {
+    "stl_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "print_sent": false,
+    "physical_print": "not_run",
+    "gcode_present": true,
+    "wall_direction_errors_in_log": 0,
+    "z_filler_clip_log_count": 2,
+    "gcode_sha256": "fc74d4bee27bfa0208c297fb5009a4ffe8ff3ec7b49799c571641c272402c3fb",
+    "settings": {
+      "filament used [g]": "205.37",
+      "estimated printing time (normal mode)": "19h 0m 36s",
+      "enable_support": "1",
+      "filament_type": "PLA",
+      "layer_height": "0.2",
+      "nozzle_diameter": "0.4",
+      "printer_model": "Creality K2"
+    },
+    "model_layers": 751,
+    "outer_wall_layers": 751,
+    "first_model_z_mm": 0.2,
+    "last_model_z_mm": 150.2,
+    "gaps_over_0_201mm": [],
+    "first_layer_model_extrusions": 3407,
+    "support_extrusions": 594372,
+    "all_declared_layers": 754,
+    "support_generation_done": true,
+    "gcode_export_done": true,
+    "gcode_bytes": 112590903
+  },
+  "k2_candidate": {
+    "stl_sha256": "2507902ebb203117712b54617dd8aa04b7ec9439fecf3e95007a1c0344365b4c",
+    "print_sent": false,
+    "physical_print": "not_run",
+    "gcode_present": true,
+    "wall_direction_errors_in_log": 0,
+    "z_filler_clip_log_count": 0,
+    "gcode_sha256": "e116296287671b9c06d8cc14c9086cded064e325d86772fbb403139c59816e73",
+    "settings": {
+      "filament used [g]": "205.66",
+      "estimated printing time (normal mode)": "19h 5m 20s",
+      "enable_support": "1",
+      "filament_type": "PLA",
+      "layer_height": "0.2",
+      "nozzle_diameter": "0.4",
+      "printer_model": "Creality K2"
+    },
+    "model_layers": 751,
+    "outer_wall_layers": 751,
+    "first_model_z_mm": 0.2,
+    "last_model_z_mm": 150.2,
+    "gaps_over_0_201mm": [],
+    "first_layer_model_extrusions": 3593,
+    "support_extrusions": 596528,
+    "all_declared_layers": 754,
+    "support_generation_done": true,
+    "gcode_export_done": true,
+    "gcode_bytes": 112938362
+  },
+  "prusa_baseline": {
+    "passed": true,
+    "layers": 753,
+    "first_z_mm": 0.2,
+    "last_z_mm": 150.2,
+    "has_extrusion_moves": true,
+    "physical_print": false,
+    "stl_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "gcode_sha256": "8da312ad050c833363267087aac097d7d7fc19a8bb9d3f768037cc2cde94f326",
+    "model_layers": 751,
+    "continuous_model": true,
+    "direction_errors": 1,
+    "first_layer_segments": 5683,
+    "slicer_warnings": [
+      "Reversing even wall line causes it to be printed CCW instead of CW!"
+    ],
+    "first_layer_coverage": 0.9979451527221136,
+    "largest_uncovered_patch_mm2": 0.38000000000000006
+  },
+  "prusa_candidate": {
+    "passed": true,
+    "layers": 753,
+    "first_z_mm": 0.2,
+    "last_z_mm": 150.2,
+    "has_extrusion_moves": true,
+    "physical_print": false,
+    "stl_sha256": "2507902ebb203117712b54617dd8aa04b7ec9439fecf3e95007a1c0344365b4c",
+    "gcode_sha256": "edc90bf4e9a1e0935b30db0d3b36d3c1f522f5315daa52e60d34a121c9a16401",
+    "model_layers": 751,
+    "continuous_model": true,
+    "direction_errors": 1,
+    "first_layer_segments": 5860,
+    "slicer_warnings": [
+      "Reversing even wall line causes it to be printed CCW instead of CW!"
+    ],
+    "first_layer_coverage": 0.998134832072962,
+    "largest_uncovered_patch_mm2": 0.3400000000000001
+  },
+  "result": {
+    "adopted": false,
+    "retained_diagnostic": "round-04",
+    "reason": [
+      "contact_footprint_below_baseline_gate",
+      "new_nonmanifold_vertices",
+      "outer_wall_direction_error_persists_in_same_slicer"
+    ],
+    "print_recommendation": "do_not_print",
+    "human_review": "pending"
+  }
+}
