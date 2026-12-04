@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-04",
+  "reference": "https://www.hi3d.ai/blog/complete-ai-to-3d-printing-workflow-guide",
+  "geometry": {
+    "workflow": "detect, automatic repair, reinspect, slice",
+    "local_repair_tools": "Blender 4.5.14 + MeshLib 3.1.4.297",
+    "input_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "reference_sha256": "4c4fc0442593a3b6268cc644d1d8f6932074176c257aa0fc505c31e36985b6a2",
+    "quality_gates": false,
+    "physical_print": "not_run",
+    "status": "reinspected",
+    "stages": {
+      "before": {
+        "watertight": true,
+        "normals_consistent": true,
+        "component_count": 1,
+        "boundary_edge_count": 0,
+        "non_manifold_edge_count": 0,
+        "non_manifold_vertex_count": 0,
+        "face_count": 1425876,
+        "dimensions": [
+          133.30369567871094,
+          59.15953254699707,
+          150.25210571289062
+        ],
+        "self_intersection_faces": 255,
+        "thin_faces": 554149,
+        "thin_face_area_mm2": 35239.34495630989
+      },
+      "automatic_topology_repair": {
+        "removed_duplicate_or_degenerate_faces": 1,
+        "boundary_loops_filled_before_self_intersections": 1,
+        "boundary_loops_filled_after_self_intersections": 0,
+        "collision_pairs_before": 383,
+        "collision_pairs_after": 1939,
+        "sha256": "21bd7c591676b5dc374790ba08ee4155522086a8965e103297f2969335d590d7"
+      },
+      "before_wall_offset": {
+        "watertight": false,
+        "normals_consistent": true,
+        "component_count": 10,
+        "boundary_edge_count": 0,
+        "non_manifold_edge_count": 1,
+        "non_manifold_vertex_count": 2,
+        "face_count": 1418870,
+        "dimensions": [
+          133.30369567871094,
+          59.15953254699707,
+          150.25210571289062
+        ],
+        "self_intersection_faces": 1178,
+        "thin_faces": 547564,
+        "thin_face_area_mm2": 34843.4305208041
+      },
+      "automatic_wall_offset": {
+        "measured_thin_faces": 75057,
+        "vertices_with_offset": 106150,
+        "maximum_offset_mm": 0.38999986695945266,
+        "offset_target_mm": 0.8,
+        "sha256": "c657c442f1f35a2a706fdf2e79b2f2d13a11f973c83a20cff52aff015469ba50"
+      },
+      "after": {
+        "watertight": false,
+        "normals_consistent": true,
+        "component_count": 10,
+        "boundary_edge_count": 0,
+        "non_manifold_edge_count": 1,
+        "non_manifold_vertex_count": 2,
+        "face_count": 1418870,
+        "dimensions": [
+          133.51759338378906,
+          59.54249954223633,
+          150.9549330174923
+        ],
+        "self_intersection_faces": 236342,
+        "thin_faces": 488355,
+        "thin_face_area_mm2": 35999.58431092138
+      },
+      "comparison": {
+        "compared_to_round04": {
+          "accepted": true,
+          "structure": true,
+          "views": {
+            "xz": {
+              "checked": 32,
+              "damaged": 0,
+              "iou": 0.9928254741241805
+            },
+            "yz": {
+              "checked": 0,
+              "damaged": 0,
+              "iou": 0.9898823353069025
+            }
+          }
+        },
+        "compared_to_original": {
+          "accepted": true,
+          "structure": true,
+          "views": {
+            "xz": {
+              "checked": 32,
+              "damaged": 0,
+              "iou": 0.9928450055013379
+            },
+            "yz": {
+              "checked": 0,
+              "damaged": 0,
+              "iou": 0.9898823353069025
+            }
+          }
+        },
+        "floor_geometry_unchanged": false,
+        "final_min_z_mm": -0.3899153172969818
+      }
+    },
+    "source_unchanged": true
+  },
+  "baseline_k2": {
+    "stl_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "print_sent": false,
+    "physical_print": "not_run",
+    "gcode_present": true,
+    "wall_direction_errors_in_log": 0,
+    "z_filler_clip_log_count": 2,
+    "gcode_sha256": "fc74d4bee27bfa0208c297fb5009a4ffe8ff3ec7b49799c571641c272402c3fb",
+    "settings": {
+      "filament used [g]": "205.37",
+      "estimated printing time (normal mode)": "19h 0m 36s",
+      "enable_support": "1",
+      "filament_type": "PLA",
+      "layer_height": "0.2",
+      "nozzle_diameter": "0.4",
+      "printer_model": "Creality K2"
+    },
+    "model_layers": 751,
+    "outer_wall_layers": 751,
+    "first_model_z_mm": 0.2,
+    "last_model_z_mm": 150.2,
+    "gaps_over_0_201mm": [],
+    "first_layer_model_extrusions": 3407,
+    "support_extrusions": 594372
+  },
+  "after_k2": {
+    "stl_sha256": "c657c442f1f35a2a706fdf2e79b2f2d13a11f973c83a20cff52aff015469ba50",
+    "print_sent": false,
+    "physical_print": "not_run",
+    "gcode_present": true,
+    "wall_direction_errors_in_log": 0,
+    "z_filler_clip_log_count": 0,
+    "gcode_sha256": "c74427d0a48abff009303396977b08b44cbc239cb83e79ad91eaa9fd30f3163d",
+    "settings": {
+      "filament used [g]": "210.12",
+      "estimated printing time (normal mode)": "19h 44m 19s",
+      "enable_support": "1",
+      "filament_type": "PLA",
+      "layer_height": "0.2",
+      "nozzle_diameter": "0.4",
+      "printer_model": "Creality K2"
+    },
+    "model_layers": 755,
+    "outer_wall_layers": 755,
+    "first_model_z_mm": 0.2,
+    "last_model_z_mm": 151.0,
+    "gaps_over_0_201mm": [],
+    "first_layer_model_extrusions": 490,
+    "support_extrusions": 604555
+  },
+  "initial_localization": {
+    "collision_pairs": 383,
+    "self_targets": [
+      {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          55.878,
+          6.079,
+          66.784
+        ],
+        "layers_mm": [
+          66.8,
+          67.0
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      },
+      {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          55.881,
+          6.083,
+          66.779
+        ],
+        "layers_mm": [
+          66.8,
+          67.0
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      },
+      {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          38.09,
+          -12.058,
+          44.359
+        ],
+        "layers_mm": [
+          44.4,
+          44.6
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      },
+      {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          38.099,
+          -12.056,
+          44.352
+        ],
+        "layers_mm": [
+          44.4,
+          44.6
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      },
+      {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          23.83,
+          -18.569,
+          28.815
+        ],
+        "layers_mm": [
+          28.8,
+          29.0
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      }
+    ],
+    "measured_thin_faces": 76805,
+    "thin_probes_considered": 2019,
+    "wall_targets": [
+      {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          -59.036,
+          13.141,
+          13.448
+        ],
+        "layers_mm": [
+          13.4,
+          13.6
+        ],
+        "evidence": "missing_two_layers"
+      },
+      {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          6.844,
+          4.153,
+          116.019
+        ],
+        "layers_mm": [
+          116.0,
+          116.2
+        ],
+        "evidence": "missing_two_layers"
+      },
+      {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          30.518,
+          -6.523,
+          42.53
+        ],
+        "layers_mm": [
+          42.6,
+          42.8
+        ],
+        "evidence": "missing_two_layers"
+      },
+      {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          47.052,
+          -16.817,
+          21.875
+        ],
+        "layers_mm": [
+          21.8,
+          22.0
+        ],
+        "evidence": "missing_two_layers"
+      },
+      {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          -24.436,
+          -23.905,
+          18.117
+        ],
+        "layers_mm": [
+          18.2,
+          18.4
+        ],
+        "evidence": "missing_two_layers"
+      }
+    ]
+  },
+  "initial_guarded_repair_attempts": [
+    {
+      "target": {
+        "operation": "relax_intersection",
+        "xyz_mm": [
+          55.878,
+          6.079,
+          66.784
+        ],
+        "layers_mm": [
+          66.8,
+          67.0
+        ],
+        "evidence": "intersection_in_uncovered_section"
+      },
+      "status": "rolled_back",
+      "reason": "局部松弛翻转或退化了原三角面",
+      "code": "INVALID_ARGUMENT"
+    },
+    {
+      "target": {
+        "operation": "thicken_wall",
+        "xyz_mm": [
+          -59.036,
+          13.141,
+          13.448
+        ],
+        "layers_mm": [
+          13.4,
+          13.6
+        ],
+        "evidence": "missing_two_layers"
+      },
+      "status": "rolled_back",
+      "reason": "局部外推不满足位移、网格方向或自交约束，保留输入版本",
+      "code": "INVALID_ARGUMENT"
+    }
+  ],
+  "related_tests": {
+    "passed": 19
+  },
+  "decision": "retain_existing_workflow",
+  "print_ready": false
+}
