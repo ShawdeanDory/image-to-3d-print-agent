@@ -60,14 +60,45 @@ def measure_thin_regions(data):
     regions = [[face, measured[face]] for face in sorted(measured)]
     return regions, [probes[face] for face, _ in regions]
 
+def union_wall_patches(body, patches):
+    """在毫米坐标中融合有界的椭球补料。"""
+    from mathutils import Matrix
+
+    for patch in patches:
+        transverse = Vector((*patch['normal_xy'], 0)).normalized()
+        tangent = Vector((-transverse.y, transverse.x, 0))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, location=patch['center_mm'])
+        operand = bpy.context.object
+        operand.rotation_euler = Matrix((transverse, tangent, Vector((0, 0, 1)))).transposed().to_euler()
+        operand.scale = patch['half_axes_mm']
+        bpy.ops.object.select_all(action='DESELECT')
+        body.select_set(True)
+        bpy.context.view_layer.objects.active = body
+        modifier = body.modifiers.new('Local wall patch', 'BOOLEAN')
+        modifier.operation = 'UNION'
+        modifier.solver = 'MANIFOLD'
+        modifier.object = operand
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        bpy.data.objects.remove(operand, do_unlink=True)
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export','thin_wall_samples','wall_probe_recheck'],required=True)
+    parser.add_argument('--operation',choices=['inspect','simplify','preview','pbr_export','thin_wall_samples','wall_probe_recheck','wall_patch'],required=True)
     parser.add_argument('--input',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--addon-dir',type=Path,required=True)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     data=json.loads(args.input.read_text());parameters=data['parameters']
     result={'operation':args.operation,'blender_version':'.'.join(map(str,bpy.app.version)), 'blender_build':bpy.app.build_hash.decode(), 'toolbox_revision':'b42d68627734cb18af0e6f41537063984313a284','gpu_used':False}
+    if args.operation=='wall_patch':
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.wm.stl_import(filepath=str(args.output.with_name('wall-patch-input.stl')), use_mesh_validate=True)
+        body=bpy.context.object
+        union_wall_patches(body, parameters['patches'])
+        bpy.ops.wm.stl_export(filepath=str(args.output.with_name('wall-patch-raw.stl')), export_selected_objects=True)
+        result['algorithm']='blender_manifold_wall_patch_v1'
+        args.output.write_text(json.dumps(result,allow_nan=False)+'\n',encoding='utf-8')
+        return
     if args.operation=='thin_wall_samples':
         result['regions'], probes = measure_thin_regions(data)
         if parameters.get('report_midpoints'):

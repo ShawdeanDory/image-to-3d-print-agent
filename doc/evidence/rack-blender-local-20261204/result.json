@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-04",
+  "source_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+  "source_gcode_sha256": "fc74d4bee27bfa0208c297fb5009a4ffe8ff3ec7b49799c571641c272402c3fb",
+  "tool": {
+    "version": "4.5.14",
+    "operation": "blender_manifold_wall_patch_v1",
+    "gpu_geometry_used": false
+  },
+  "target_patches": [
+    {
+      "center_mm": [
+        -59.035987854003906,
+        13.141169548034668,
+        13.4478178024292
+      ],
+      "normal_xy": [
+        0.5149465203285217,
+        0.8504161834716797
+      ],
+      "half_axes_mm": [
+        0.52,
+        2.65,
+        1.15
+      ],
+      "source_thickness_mm": 0.30207978019714354
+    },
+    {
+      "center_mm": [
+        6.843894958496094,
+        4.1525187492370605,
+        116.01921844482422
+      ],
+      "normal_xy": [
+        -0.7502714991569519,
+        -0.654895007610321
+      ],
+      "half_axes_mm": [
+        0.57,
+        2.95,
+        1.2
+      ],
+      "source_thickness_mm": 0.059828078544139865
+    }
+  ],
+  "registration": {
+    "training_layers": 10,
+    "baseline_fit": [
+      {
+        "initial_angle_deg": 0.0,
+        "bare_error_mm": 1.4354111206005091,
+        "fit": [
+          -0.024703672355272217,
+          -1.9999032391492517,
+          0.7731019139563116
+        ],
+        "fit_error_mm": 0.6101082209134876
+      },
+      {
+        "initial_angle_deg": 90.0,
+        "bare_error_mm": 30.631761830848273,
+        "fit": [
+          1.6173669422426689,
+          -0.29917179989081955,
+          1.999869639577177
+        ],
+        "fit_error_mm": 29.741360215657615
+      },
+      {
+        "initial_angle_deg": 180.0,
+        "bare_error_mm": 0.1497448540668435,
+        "fit": [
+          3.1189642186381716,
+          0.235860954876024,
+          0.4874068077570316
+        ],
+        "fit_error_mm": 0.027447765396178027
+      },
+      {
+        "initial_angle_deg": -90.0,
+        "bare_error_mm": 30.7199959407714,
+        "fit": [
+          -1.5107992906710825,
+          -0.29804753509542464,
+          -1.948571941692372
+        ],
+        "fit_error_mm": 29.75884548483348
+      }
+    ],
+    "candidate_fit": [
+      {
+        "initial_angle_deg": 180.0,
+        "bare_error_mm": 0.1517852994955287,
+        "fit": [
+          3.1190309570840897,
+          0.23048788216089408,
+          0.48330601483939084
+        ],
+        "fit_error_mm": 0.02628477559638013
+      }
+    ]
+  },
+  "aligned_k2_target_paths": {
+    "baseline": [
+      {
+        "layers_mm": [
+          13.4,
+          13.6
+        ],
+        "gap_mm": [
+          0.011746436322619541,
+          -0.005107646168162283
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "span_mm": [
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "layers_mm": [
+          116.0,
+          116.2
+        ],
+        "gap_mm": [
+          0.08236403338487722,
+          0.029418812758841006
+        ],
+        "coverage": [
+          false,
+          true
+        ],
+        "span_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "strict": [
+      {
+        "layers_mm": [
+          13.4,
+          13.6
+        ],
+        "gap_mm": [
+          -0.12133815397253521,
+          -0.12937595178305197
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "span_mm": [
+          1.04,
+          1.0
+        ]
+      },
+      {
+        "layers_mm": [
+          116.0,
+          116.2
+        ],
+        "gap_mm": [
+          -0.17565744477548076,
+          -0.17747699363370117
+        ],
+        "coverage": [
+          true,
+          true
+        ],
+        "span_mm": [
+          1.6400000000000001,
+          1.6400000000000001
+        ]
+      }
+    ]
+  },
+  "horizontal_cross_section_widths_mm": {
+    "baseline": [
+      [
+        0.27162879036848275,
+        0.3079779464472167
+      ],
+      [
+        0.025224372698040804,
+        0.06761349582686099
+      ]
+    ],
+    "strict": [
+      [
+        1.026833860763088,
+        1.0353515186818263
+      ],
+      [
+        2.6431544442081116,
+        2.6216208293674192
+      ]
+    ]
+  },
+  "source_inspection": {
+    "self_intersection_faces": 255,
+    "thin_face_count": 554149,
+    "thin_face_area_mm2": 35239.34495630989
+  },
+  "candidate_geometry": {
+    "sha256": "5de2d10e21c0d212ee89ad64cd5a196e042740a60c993a644010076805f7fa49",
+    "source_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "topology": {
+      "watertight": true,
+      "normals_consistent": true,
+      "component_count": 1,
+      "boundary_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 0,
+      "face_count": 1427968
+    },
+    "shape": {
+      "accepted": true,
+      "structure": true,
+      "views": {
+        "xz": {
+          "checked": 32,
+          "damaged": 0,
+          "iou": 0.9997312356604392
+        },
+        "yz": {
+          "checked": 0,
+          "damaged": 0,
+          "iou": 1.0
+        }
+      }
+    },
+    "floor": true,
+    "outside_radius_mm": 3.65,
+    "outside_removed_triangles": 0,
+    "outside_added_triangles": 0
+  },
+  "candidate_inspection": {
+    "sha256": "5de2d10e21c0d212ee89ad64cd5a196e042740a60c993a644010076805f7fa49",
+    "blender": "4.5.14",
+    "gpu_used": false,
+    "self_intersection_faces": 255,
+    "thin_face_count": 554504,
+    "thin_face_area_mm2": 35298.206282875246,
+    "thickness_at_probes_mm": [
+      1.0410685539245605,
+      2.652539610862732
+    ]
+  },
+  "candidate_k2_slice": {
+    "passed": true,
+    "model_layers": 751,
+    "outer_wall_layers": 751,
+    "first_layer_segments": 3841,
+    "support_moves": 594563,
+    "xy_shift_mm": [
+      128.40579223632812,
+      130.38977909088135
+    ],
+    "settings": {
+      "enable_support": "1",
+      "filament_type": "PLA",
+      "layer_height": "0.2",
+      "nozzle_diameter": "0.4",
+      "printer_model": "Creality K2",
+      "z_offset": "0"
+    },
+    "stl_sha256": "5de2d10e21c0d212ee89ad64cd5a196e042740a60c993a644010076805f7fa49",
+    "gcode_sha256": "47cf32fe59688bea18806cd03bca300e3df3717373420577fac61b0990057358",
+    "direction_errors": 0,
+    "z_filler_clip_messages": 2,
+    "profile_sha256": {
+      "Creality K2 0.4 nozzle": "3a80130b123ad7248caca855efa48914f06d3fb0e6464901f39b76b2724d88d8",
+      "0.20mm Standard @Creality K2 0.4 nozzle": "61ffbec77f7a6eb23bfadeec5422d7d55a4e38ee2fe2baebd1daea9bbefa04a9",
+      "CR-PLA @Creality K2 0.4 nozzle": "052e468487c50a09e792cae3f3d7d5505ce08dcae6d96b68e655c8d6148fe7ff",
+      "process-support": "5986c164860fe792c35a93a9d864c746736345077732f799cf0a8c28f45a094b"
+    }
+  },
+  "worker_replay": {
+    "worker": {
+      "operation": "wall_patch",
+      "blender_version": "4.5.14",
+      "blender_build": "62c1db4208e8",
+      "toolbox_revision": "b42d68627734cb18af0e6f41537063984313a284",
+      "gpu_used": false,
+      "algorithm": "blender_manifold_wall_patch_v1"
+    },
+    "candidate_sha256": "66e8cddaf575290236197e511686032b2adc5f6d00776354a39a4d8002643d47",
+    "reference_sha256": "5de2d10e21c0d212ee89ad64cd5a196e042740a60c993a644010076805f7fa49",
+    "source_unchanged": true
+  },
+  "worker_geometry_equivalence": {
+    "oriented_triangle_sets_equal": true,
+    "face_counts": [
+      1427968,
+      1427968
+    ],
+    "different_triangles": [
+      0,
+      0
+    ],
+    "max_bidirectional_vertex_gap_mm": 0.0,
+    "watertight_implementation": true,
+    "winding_consistent": true
+  },
+  "adapter_replay": {
+    "operation": "wall_patch",
+    "blender_version": "4.5.14",
+    "blender_build": "62c1db4208e8",
+    "toolbox_revision": "b42d68627734cb18af0e6f41537063984313a284",
+    "gpu_used": false,
+    "algorithm": "blender_manifold_wall_patch_v1",
+    "input_sha256": "c45cb67e373145f9260b01f2d19ba4c0f2658f33309dab3efc0fdb6b0aa4d744",
+    "output_sha256": "2fd8cee53cdc000ee657bee0dbde962e50cd3ef1c12febc38fdf1143875e65a9",
+    "matches_sliced_oriented_triangles": true
+  },
+  "local_acceptance": true,
+  "repository_algorithm_replaced": true,
+  "online_deployment": "not_run",
+  "print_certified": false,
+  "physical_print": "not_run"
+}
